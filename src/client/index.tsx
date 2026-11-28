@@ -7,7 +7,7 @@ import type {} from '@deepseek-ai/dsh-client-ui-layout/client'
 import type {} from '@deepseek-ai/dsh-client-ui-sidebar/client'
 import { createGameState, playGameMove, snapshotGame, undoGameMove, type GameSnapshot, type GameStateHandle } from '../shared/games.js'
 import { API_PREFIX, GAME_LABELS, PANEL_ID, type GameId, type ModelOption, type ReviewReply } from '../shared/protocol.js'
-import { adjustBoardZoom, DEFAULT_BOARD_ZOOM, MAX_BOARD_ZOOM, MIN_BOARD_ZOOM, stepBoardZoom } from './board-zoom.js'
+import { accumulateWheelZoom, BOARD_ZOOM_STEP, clampBoardZoom, DEFAULT_BOARD_ZOOM, MAX_BOARD_ZOOM, MIN_BOARD_ZOOM, stepBoardZoom, wheelDeltaPixels } from './board-zoom.js'
 
 export const name = 'dsh-board-club'
 export const inject = ['slots']
@@ -86,6 +86,7 @@ function BoardClubPage(): ReactNode {
   const busyRef = useRef(false)
   const boardRef = useRef<HTMLDivElement | null>(null)
   const boardWrapRef = useRef<HTMLDivElement | null>(null)
+  const boardZoomRef = useRef(DEFAULT_BOARD_ZOOM)
   const promotionOptionRef = useRef<HTMLButtonElement | null>(null)
   const hadPromotionRef = useRef(false)
   const promotionTargetRef = useRef('')
@@ -277,12 +278,44 @@ function BoardClubPage(): ReactNode {
   }, [focusedCell, isHumanTurn, busy, snapshot.over])
 
   useEffect(() => {
+    boardZoomRef.current = boardZoom
+  }, [boardZoom])
+
+  useEffect(() => {
     const wrap = boardWrapRef.current
     if (!wrap) return
+    let accumulated = 0
+    const scrollPage = (deltaY: number) => {
+      let node = wrap.parentElement
+      while (node && node !== document.body) {
+        const overflowY = getComputedStyle(node).overflowY
+        if ((overflowY === 'auto' || overflowY === 'scroll') && node.scrollHeight > node.clientHeight + 1) {
+          node.scrollTop += deltaY
+          return
+        }
+        node = node.parentElement
+      }
+      window.scrollBy(0, deltaY)
+    }
     const onWheel = (event: WheelEvent) => {
-      if (!event.ctrlKey && !event.metaKey) return
+      const pixels = wheelDeltaPixels(event.deltaY, event.deltaMode)
+      if (pixels === 0) return
       event.preventDefault()
-      setBoardZoom(current => adjustBoardZoom(current, event.deltaY, true))
+      if (event.shiftKey) {
+        accumulated = 0
+        scrollPage(pixels)
+        return
+      }
+      const zoom = boardZoomRef.current
+      if ((pixels < 0 && zoom >= MAX_BOARD_ZOOM) || (pixels > 0 && zoom <= MIN_BOARD_ZOOM)) {
+        accumulated = 0
+        scrollPage(pixels)
+        return
+      }
+      const wheel = accumulateWheelZoom(accumulated, event.deltaY, event.deltaMode)
+      accumulated = wheel.accumulated
+      if (wheel.steps === 0) return
+      setBoardZoom(current => clampBoardZoom(current + wheel.steps * BOARD_ZOOM_STEP))
     }
     wrap.addEventListener('wheel', onWheel, { passive: false })
     return () => wrap.removeEventListener('wheel', onWheel)
@@ -382,7 +415,7 @@ function BoardClubPage(): ReactNode {
           <span className="bc-zoom-value" aria-live="polite">{boardZoomPercent}%</span>
           <button type="button" className="bc-button" onClick={zoomIn} disabled={boardZoom >= MAX_BOARD_ZOOM} aria-label="放大棋盘">＋</button>
           <button type="button" className="bc-button" onClick={resetBoardZoom} disabled={boardZoom === DEFAULT_BOARD_ZOOM}>重置缩放</button>
-          <span className="bc-zoom-hint">Ctrl/⌘ + 滚轮缩放</span>
+          <span className="bc-zoom-hint">滚轮缩放 · Shift+滚轮滚动</span>
         </div>
         <div className="bc-board-wrap" ref={boardWrapRef}><div ref={boardRef} tabIndex={-1} className="bc-board" role="grid" aria-label={`${GAME_LABELS[game]}棋盘，共${snapshot.board.length}行${boardColumns}列`} aria-rowcount={snapshot.board.length} aria-colcount={boardColumns} style={boardStyle}>
           {snapshot.board.map((row, rowIndex) => <div className="bc-row" role="row" key={`row-${rowIndex}`} style={rowStyle}>{row.map((cell, colIndex) => {

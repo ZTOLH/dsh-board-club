@@ -3,6 +3,9 @@ export const MAX_BOARD_ZOOM = 1.5
 export const DEFAULT_BOARD_ZOOM = 1
 export const BOARD_ZOOM_STEP = 0.1
 
+/** Wheel travel, in pixels, that adds or removes one zoom step. */
+export const BOARD_ZOOM_WHEEL_STEP = 100
+
 /** Clamp a zoom factor into the supported range and round it to whole percents. */
 export function clampBoardZoom(value: number): number {
   if (!Number.isFinite(value)) return DEFAULT_BOARD_ZOOM
@@ -14,8 +17,34 @@ export function stepBoardZoom(current: number, direction: 1 | -1): number {
   return clampBoardZoom(current + direction * BOARD_ZOOM_STEP)
 }
 
-/** Return the bounded zoom for Ctrl/Cmd+wheel; ordinary wheel events are ignored. */
-export function adjustBoardZoom(current: number, deltaY: number, ctrlKey: boolean): number {
-  if (!ctrlKey || !Number.isFinite(deltaY) || deltaY === 0) return current
-  return stepBoardZoom(current, deltaY < 0 ? 1 : -1)
+/**
+ * Convert a wheel delta into pixels. Line and page delta modes are rare for
+ * wheel events, but Firefox can report lines, so normalise them here instead
+ * of treating three lines as three pixels.
+ */
+export function wheelDeltaPixels(deltaY: number, deltaMode = 0): number {
+  if (!Number.isFinite(deltaY) || deltaY === 0) return 0
+  const scale = deltaMode === 1 ? 16 : deltaMode === 2 ? 100 : 1
+  return deltaY * scale
+}
+
+export interface WheelZoomAccumulation {
+  /** Wheel travel still waiting to become a full step; between -100 and 100. */
+  accumulated: number
+  /** Whole zoom steps to apply: positive zooms in (wheel up), negative zooms out. */
+  steps: number
+}
+
+/**
+ * Accumulate wheel travel so high-resolution trackpads zoom at a steady rate
+ * instead of one step per event. Scrolling up (negative deltaY) zooms in.
+ */
+export function accumulateWheelZoom(accumulated: number, deltaY: number, deltaMode = 0): WheelZoomAccumulation {
+  const base = Number.isFinite(accumulated) ? accumulated : 0
+  const pixels = wheelDeltaPixels(deltaY, deltaMode)
+  if (pixels === 0) return { accumulated: base, steps: 0 }
+  const next = base + pixels
+  if (Math.abs(next) < BOARD_ZOOM_WHEEL_STEP) return { accumulated: next, steps: 0 }
+  const steps = Math.trunc(-next / BOARD_ZOOM_WHEEL_STEP)
+  return { accumulated: next + steps * BOARD_ZOOM_WHEEL_STEP, steps }
 }

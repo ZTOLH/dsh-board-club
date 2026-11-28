@@ -21,9 +21,11 @@
 
 ### 1.3 棋盘滚轮缩放
 
-- 在棋盘区域按住 Ctrl/⌘ + 鼠标滚轮即可缩放，范围 75%–150%，默认 100%，每次 10%。
+- 鼠标滚轮**直接**在棋盘区域缩放（无需 Ctrl/⌘），范围 75%–150%，默认 100%，每 100px 滚轮行程缩放 10%。
 - 新增“缩小 / 百分比 / 放大 / 重置缩放”控件，键盘可操作；到达上下限时对应按钮禁用。
-- 缩放通过 CSS 变量 `--bc-zoom` 同时作用于棋盘宽度、网格最小列宽和棋子字号；只拦截 Ctrl/⌘ + 滚轮，普通滚轮滚动页面/棋盘的行为不变。
+- 滚轮行程会累积（`accumulateWheelZoom`），触控板的小幅高频滚动不会一格一格乱跳；向上滚放大、向下滚缩小。
+- Shift+滚轮滚动页面；缩放到 75%/150% 边界后继续朝同方向滚动，也会改为滚动页面，避免滚轮被“卡住”。
+- 缩放通过 CSS 变量 `--bc-zoom` 同时作用于棋盘宽度、网格最小列宽和棋子字号；只拦截棋盘区域内的滚轮。
 
 ### 1.4 国际象棋升变选择器 stale closure 修复
 
@@ -34,8 +36,8 @@
 | 门禁 | 命令 | 结果 |
 | --- | --- | --- |
 | 类型检查 | `node node_modules/typescript/bin/tsc --noEmit -p tsconfig.json` | 通过（exit 0） |
-| 单元/集成测试 | `node node_modules/vitest/vitest.mjs run` | 4 个文件 27 个用例全部通过（client-bundle 1、board-zoom 3、games 9、host 14） |
-| 构建 | `node scripts/build.mjs` | 通过；Host `lib/index.js` 26.75 kB，Client `lib/client.js` 128.03 kB（minified） |
+| 单元/集成测试 | `node node_modules/vitest/vitest.mjs run` | 4 个文件 30 个用例全部通过（client-bundle 1、board-zoom 6、games 9、host 14） |
+| 构建 | `node scripts/build.mjs` | 通过；Host `lib/index.js` 26.75 kB，Client `lib/client.js` 128.73 kB（minified） |
 | 插件静态自检 | `node C:\Users\Administrator\.dsh\skills\dsh-plugin-dev\scripts\check-plugin.mjs --plugin "E:\poject GO"` | 通过 ✅（1 条 `engines` 根字段提醒为脚本误报，真实版本约束在 `dsh.engines.dsh`） |
 | frozen lockfile | `pnpm install --frozen-lockfile --lockfile-only --offline --config.node-linker=hoisted` | 通过（pnpm 11.28.5，lockfile 与 package.json 一致） |
 | 打包内容 | `pnpm pack --dry-run` | 通过；tarball 含 lib 入口/声明、cordis.patch.yml、LICENSE、THIRD-PARTY-NOTICES.md、src、scripts |
@@ -45,7 +47,7 @@
 - 单个 provider 失败/超时 → 仍返回已发现模型 + `complete: false`；全部失败且零模型 → `503`。
 - `?refresh=1` 确实绕过 15 秒缓存（第二次带 refresh 的请求会重新调用 `listProviders`）；不带参数时仍走缓存。
 - 部分目录下仍可用已发现模型发起 `/move`。
-- 缩放下限 75%、上限 150%、默认 100%、按钮步进与重置（`test/board-zoom.test.ts`）。
+- 缩放下限 75%、上限 150%、默认 100%、按钮步进与重置；滚轮 100px=一步、行/页 deltaMode 归一化、触控板小增量累积与余量保留（`test/board-zoom.test.ts`）。
 
 未在此环境完成的验证：
 
@@ -70,6 +72,6 @@
 
 ## 5. 后续建议
 
-1. 退出并重开 DSH，打开“棋友会”面板，实测：模型下拉在有部分 provider 失败时仍列出模型并显示提示、点击“刷新模型目录”能重新扫描、Ctrl/⌘ + 滚轮缩放与重置按钮正常。
+1. 退出并重开 DSH，打开“棋友会”面板，实测：模型下拉在有部分 provider 失败时仍列出模型并显示提示、点击“刷新模型目录”能重新扫描、滚轮在棋盘上直接缩放（Shift+滚轮滚动页面）与重置按钮正常。
 2. GitHub 发布需用户先完成安全认证并提供仓库/remote；在此之前保持本地开发目录安装（`dsh plugin --profile desktop add "link:E:/poject GO"`）。
 3. 如需发布 npm 包，确认 `dsh.engines.dsh` 版本范围与目标 DSH 一致后再 `pnpm publish`。
