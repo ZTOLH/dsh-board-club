@@ -21,17 +21,20 @@ async function readJson<T>(response: Response): Promise<T> {
   const body = await response.json() as unknown
   if (!response.ok) {
     const error = typeof body === 'object' && body !== null && 'error' in body && typeof body.error === 'string' ? body.error : ''
+    const detail = typeof body === 'object' && body !== null && 'detail' in body && typeof body.detail === 'string' ? body.detail : ''
     const message: Record<string, string> = {
       'model-not-available': '所选模型当前不可用，请重新选择。',
       'model-returned-invalid-move': '模型没有返回合法着法，请再试一次。',
       'model-timeout': '模型响应超时，请重试或更换模型。',
+      'model-call-failed': '模型调用失败，请稍后重试。',
       'model-catalog-unavailable': '模型目录暂时无法完整读取，请刷新后重试。',
       'too-many-model-calls': '模型调用繁忙，请稍后重试。',
       'too-many-requests': '当前对局请求较多，请稍后重试。',
       'invalid-review-request': '棋谱不足，暂时无法复盘。',
       'request-failed': '模型请求失败，请稍后重试。',
     }
-    throw new Error(message[error] ?? '请求失败，请稍后重试。')
+    const text = message[error] ?? '请求失败，请稍后重试。'
+    throw new Error(detail ? `${text}（${detail}）` : text)
   }
   return body as T
 }

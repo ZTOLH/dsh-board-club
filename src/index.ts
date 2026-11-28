@@ -72,7 +72,7 @@ function rejectRequest(ctx: RuntimeContext, req: IncomingMessage, res: ServerRes
 }
 
 class RequestFailure extends Error {
-  constructor(readonly status: number, message: string) { super(message) }
+  constructor(readonly status: number, message: string, readonly detail?: string) { super(message) }
 }
 
 function rejectAndClose(req: IncomingMessage, res: ServerResponse, status: number, error: string): void {
@@ -271,28 +271,37 @@ function reviewPrompt(request: ReviewRequest): string {
   return JSON.stringify({ game: GAME_LABELS[request.game], position: request.position, history: request.history })
 }
 
+/** Keep a short, single-line provider failure for the client without leaking a full stack. */
+function failureDetail(reason: unknown): string {
+  const raw = reason instanceof Error ? reason.message : typeof reason === 'string' ? reason : 'unknown-error'
+  return raw.replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 200)
+}
+
 async function complete(ctx: RuntimeContext, provider: string, model: string, system: string, user: string, signal: AbortSignal): Promise<string> {
-  const prepared = await ctx.llm.prepareCall({ provider, model }, signal)
-  const stream = await prepared.stream({
+  // Sampling controls belong to the prepared call: the DSH LLM layer dispatches
+  // exactly the config it resolved, so overriding maxTokens/temperature here
+  // would make prepared.stream reject with INVALID_PREPARED_CALL.
+  const prepared = await ctx.llm.prepareCall({ provider, model }, signal, () => ({ temperature: 0.35 }))
+  const stream = prepared.stream({
     ...prepared.config,
     system,
     messages: [createUserMessage({ content: [{ type: 'text', text: user }], source: { kind: 'user' } })],
     signal,
-    maxTokens: 700,
-    temperature: 0.35,
   })
   let output = ''
   let finishKind: string | undefined
+  let finishFailure: string | undefined
   for await (const chunk of stream) {
     if (chunk.type === 'text-delta') {
       if (chunk.text.length > MAX_OUTPUT - output.length) throw new Error('model-output-too-large')
       output += chunk.text
     } else if (chunk.type === 'finish') {
       finishKind = chunk.reason.kind
-      if (finishKind !== 'stop') throw new Error('model-call-failed')
+      if (chunk.reason.kind === 'error' || chunk.reason.kind === 'aborted') finishFailure = chunk.reason.failure.code
+      if (finishKind !== 'stop') throw new Error(`model-finish-${finishKind}${finishFailure ? ` (${finishFailure})` : ''}`)
     }
   }
-  if (finishKind !== 'stop') throw new Error('model-finish-not-complete')
+  if (finishKind !== 'stop') throw new Error(`model-finish-${finishKind ?? 'missing'}`)
   return output.trim()
 }
 
@@ -345,7 +354,9 @@ function jsonRoute(ctx: RuntimeContext, path: string, handler: (req: IncomingMes
       }, ROUTE_TIMEOUT_MS)
       try { await handler(req, res, controller) }
       catch (reason) {
-        if (reason instanceof RequestFailure && !controller.signal.aborted && !res.headersSent) sendJson(res, reason.status, { error: reason.message })
+        if (reason instanceof RequestFailure && !controller.signal.aborted && !res.headersSent) {
+          sendJson(res, reason.status, { error: reason.message, ...reason.detail === undefined ? {} : { detail: reason.detail } })
+        }
         else if (!controller.signal.aborted && !res.headersSent) sendJson(res, 502, { error: 'request-failed' })
       } finally {
         clearTimeout(deadline)
@@ -396,7 +407,10 @@ export function apply(context: Context): void {
           if (signal.aborted) return
           if (activeModelCalls >= MAX_ACTIVE_MODEL_CALLS) { res.setHeader('retry-after', '5'); sendJson(res, 429, { error: 'too-many-model-calls' }); return }
           activeModelCalls++
-          const modelTask = complete(ctx, body.provider, body.model, MOVE_SYSTEM, movePrompt(body), signal).finally(() => { activeModelCalls-- })
+          const modelTask = complete(ctx, body.provider, body.model, MOVE_SYSTEM, movePrompt(body), signal).catch((reason: unknown) => {
+            if (signal.aborted) throw reason
+            throw new RequestFailure(502, 'model-call-failed', failureDetail(reason))
+          }).finally(() => { activeModelCalls-- })
           const modelTimer = setTimeout(() => { sendJson(res, 504, { error: 'model-timeout' }); controller.abort() }, 45_000)
           try {
             const output = await withTimeout(modelTask, 46_000)
@@ -424,7 +438,10 @@ export function apply(context: Context): void {
         if (signal.aborted) return
         if (activeModelCalls >= MAX_ACTIVE_MODEL_CALLS) { res.setHeader('retry-after', '5'); sendJson(res, 429, { error: 'too-many-model-calls' }); return }
         activeModelCalls++
-        const modelTask = complete(ctx, body.provider, body.model, REVIEW_SYSTEM, reviewPrompt(body), signal).finally(() => { activeModelCalls-- })
+        const modelTask = complete(ctx, body.provider, body.model, REVIEW_SYSTEM, reviewPrompt(body), signal).catch((reason: unknown) => {
+          if (signal.aborted) throw reason
+          throw new RequestFailure(502, 'model-call-failed', failureDetail(reason))
+        }).finally(() => { activeModelCalls-- })
         const modelTimer = setTimeout(() => { sendJson(res, 504, { error: 'model-timeout' }); controller.abort() }, 45_000)
         try {
           const output = await withTimeout(modelTask, 46_000)

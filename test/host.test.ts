@@ -46,7 +46,18 @@ function createFakeHost(options: { providerCount?: number; reject?: boolean; con
         if (options.failedProviders?.includes(provider)) throw new Error('provider-unavailable')
         return [{ provider, id: 'model-1', name: 'Model One' }]
       },
-      async prepareCall(_config: unknown, signal?: AbortSignal) { return { config: {}, async stream() { return onPrepareCall(signal) } } },
+      async prepareCall(config: { provider: string; model: string }, signal?: AbortSignal) {
+        // Mirror the DSH LLM layer: the config resolved during prepare is the one
+        // the adapter accepts, so any later override must be rejected.
+        const prepared = { provider: config.provider, model: config.model, maxTokens: 8192 }
+        return {
+          config: prepared,
+          stream(options: { provider?: string; model?: string; maxTokens?: number; temperature?: number }) {
+            if (options.provider !== prepared.provider || options.model !== prepared.model || options.maxTokens !== prepared.maxTokens || options.temperature !== undefined) throw new Error('INVALID_PREPARED_CALL')
+            return onPrepareCall(signal)
+          },
+        }
+      },
       setStream(factory: (signal?: AbortSignal) => AsyncIterable<unknown>) { onPrepareCall = factory },
       setProviders(items: Array<{ id: string; name: string }>) { providers.splice(0, providers.length, ...items) },
     },
@@ -251,6 +262,18 @@ describe('Host HTTP routes', () => {
       const illegal = await fetch(`${origin}/api/board-club/move`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) })
       expect(illegal.status).toBe(502)
       expect(await illegal.json()).toEqual({ error: 'model-returned-invalid-move' })
+    })
+  })
+
+  it('surfaces the provider failure code when the model stream fails', async () => {
+    const host = createFakeHost()
+    const initial = snapshotGame(createGameState('chess'))
+    const payload = { game: 'chess', provider: 'provider-0', model: 'model-1', position: initial.position, history: [], legalMoves: initial.legalMoves }
+    host.setStream(() => (async function* () { yield { type: 'finish', reason: { kind: 'error', failure: { code: 'AUTH', message: 'invalid api key' } } } })())
+    await withServer(host, async origin => {
+      const response = await fetch(`${origin}/api/board-club/move`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) })
+      expect(response.status).toBe(502)
+      expect(await response.json()).toEqual({ error: 'model-call-failed', detail: 'model-finish-error (AUTH)' })
     })
   })
 

@@ -3,9 +3,9 @@
 **更新日期：** 2026-11-28（Asia/Shanghai）  
 **工作区：** `E:\poject GO`  
 **当前分支：** `main`  
-**本轮状态：** 4 项改动已完成代码实现，完整门禁已在本机实跑通过（见第 2 节）。
+**本轮状态：** 5 项改动已完成代码实现，完整门禁已在本机实跑通过（见第 2 节）。
 
-## 1. 本轮 4 项修复
+## 1. 本轮 5 项修复
 
 ### 1.1 模型目录部分可用（Host + Client）
 
@@ -31,13 +31,21 @@
 
 - `handleCell` 的 `useCallback` 依赖数组补上 `promotionMoves`。升变选择器打开时点击其他己方棋子，选择器现在会正确关闭，不再残留旧的选择状态。
 
+### 1.5 真实模型调用失败修复（“模型请求失败，请稍后重试”）
+
+- 现象：重启后模型目录与滚轮缩放正常，但 AI 走子后界面报“模型请求失败，请稍后重试。”（`request-failed`），每次真实调用都失败；此前的测试使用宽松的假 LLM，因此没有暴露。
+- 根因：DSH LLM 层的 `prepareCall()` 会把适配器默认值（该 provider 的 `defaultMaxTokens: 8192`）物化进已解析配置；`PreparedLlmCall.stream(options)` 在分发前用 `callConfigEquals` 逐字段比较 `provider/model/reasoningEffort/temperature/maxTokens/stop`，一旦不一致就抛 `LlmError('prepared LLM call config changed before adapter dispatch', 'INVALID_PREPARED_CALL')`。插件旧实现先在 `stream()` 里覆盖 `maxTokens: 700`、`temperature: 0.35`，因此每次都命中该错误。
+- 修复：采样控制改为在 `prepareCall({ provider, model }, signal, () => ({ temperature: 0.35 }))` 的 configure 回调里声明，`stream()` 只展开 `prepared.config` 并附 `system/messages/signal`，不再覆盖任何已解析字段。
+- 诊断信息：模型流以 `finish.reason.kind = error/aborted` 结束时，错误会带上 `failure.code`（如 `model-finish-error (AUTH)`）；`/move`、`/review` 统一返回 `502 { error: 'model-call-failed', detail }`，客户端把 detail 附在中文提示后，并新增 `model-call-failed` 的错误码映射。
+- 测试加固：`test/host.test.ts` 的假 LLM 现在模拟真实语义——`prepareCall` 返回物化后的配置，`stream()` 对 `provider/model/maxTokens` 不一致或额外 `temperature` 直接抛 `INVALID_PREPARED_CALL`，未来再覆盖配置会被测试抓住；另新增流式失败返回 `model-call-failed` 且 detail 含失败码的用例。
+
 ## 2. 验证结果（2026-11-28 实跑）
 
 | 门禁 | 命令 | 结果 |
 | --- | --- | --- |
 | 类型检查 | `node node_modules/typescript/bin/tsc --noEmit -p tsconfig.json` | 通过（exit 0） |
-| 单元/集成测试 | `node node_modules/vitest/vitest.mjs run` | 4 个文件 30 个用例全部通过（client-bundle 1、board-zoom 6、games 9、host 14） |
-| 构建 | `node scripts/build.mjs` | 通过；Host `lib/index.js` 26.75 kB，Client `lib/client.js` 128.73 kB（minified） |
+| 单元/集成测试 | `node node_modules/vitest/vitest.mjs run` | 4 个文件 31 个用例全部通过（client-bundle 1、board-zoom 6、games 9、host 15） |
+| 构建 | `node scripts/build.mjs` | 通过；Host `lib/index.js` 27.68 kB，Client `lib/client.js` 128.89 kB（minified） |
 | 插件静态自检 | `node C:\Users\Administrator\.dsh\skills\dsh-plugin-dev\scripts\check-plugin.mjs --plugin "E:\poject GO"` | 通过 ✅（1 条 `engines` 根字段提醒为脚本误报，真实版本约束在 `dsh.engines.dsh`） |
 | frozen lockfile | `pnpm install --frozen-lockfile --lockfile-only --offline --config.node-linker=hoisted` | 通过（pnpm 11.28.5，lockfile 与 package.json 一致） |
 | 打包内容 | `pnpm pack --dry-run` | 通过；tarball 含 lib 入口/声明、cordis.patch.yml、LICENSE、THIRD-PARTY-NOTICES.md、src、scripts |
@@ -47,6 +55,7 @@
 - 单个 provider 失败/超时 → 仍返回已发现模型 + `complete: false`；全部失败且零模型 → `503`。
 - `?refresh=1` 确实绕过 15 秒缓存（第二次带 refresh 的请求会重新调用 `listProviders`）；不带参数时仍走缓存。
 - 部分目录下仍可用已发现模型发起 `/move`。
+- 真实 prepared-call 语义下的 `/move` 成功路径（假 LLM 会拒绝任何覆盖已解析配置的调用）；模型流失败时返回 `502 model-call-failed` 并附失败码。
 - 缩放下限 75%、上限 150%、默认 100%、按钮步进与重置；滚轮 100px=一步、行/页 deltaMode 归一化、触控板小增量累积与余量保留（`test/board-zoom.test.ts`）。
 
 未在此环境完成的验证：
@@ -72,6 +81,6 @@
 
 ## 5. 后续建议
 
-1. 退出并重开 DSH，打开“棋友会”面板，实测：模型下拉在有部分 provider 失败时仍列出模型并显示提示、点击“刷新模型目录”能重新扫描、滚轮在棋盘上直接缩放（Shift+滚轮滚动页面）与重置按钮正常。
+1. 退出并重开 DSH（Host 代码在启动时加载），打开“棋友会”面板实测：先走一步，AI 应正常应招；若 provider 出现鉴权/额度/超时问题，错误提示会带上简短原因，可点“重试 AI”。同时确认模型下拉在部分 provider 失败时仍列出模型并显示提示、点击“刷新模型目录”能重新扫描、滚轮在棋盘上直接缩放（Shift+滚轮滚动页面）与重置按钮正常。
 2. GitHub 发布需用户先完成安全认证并提供仓库/remote；在此之前保持本地开发目录安装（`dsh plugin --profile desktop add "link:E:/poject GO"`）。
 3. 如需发布 npm 包，确认 `dsh.engines.dsh` 版本范围与目标 DSH 一致后再 `pnpm publish`。
