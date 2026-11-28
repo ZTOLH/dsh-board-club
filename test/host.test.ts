@@ -1,0 +1,263 @@
+import { createServer, request as httpRequest, type IncomingMessage, type ServerResponse } from 'node:http'
+import { connect } from 'node:net'
+import type { AddressInfo } from 'node:net'
+import type { WebRoute } from '@deepseek-ai/dsh-host-webserver'
+import { afterEach, describe, expect, it } from 'vitest'
+import { apply } from '../src/index.js'
+import { createGameState, snapshotGame } from '../src/shared/games.js'
+
+interface FakeContext {
+  routes: Map<string, WebRoute>
+  listeners: Map<string, Set<() => void>>
+  dispose: () => void
+  readonly requestCount: number
+  startupError?: unknown
+  emit: (name: string) => void
+  setStream: (factory: (signal?: AbortSignal) => AsyncIterable<unknown>) => void
+  setProviders: (items: Array<{ id: string; name: string }>) => void
+}
+
+function createFakeHost(options: { providerCount?: number; reject?: boolean; conflict?: string } = {}): FakeContext {
+  const routes = new Map<string, WebRoute>()
+  const listeners = new Map<string, Set<() => void>>()
+  const cleanups: Array<() => void> = []
+  let requestCount = 0
+  const providers = Array.from({ length: options.providerCount ?? 1 }, (_, index) => ({ id: `provider-${index}`, name: `Provider ${index}` }))
+  let onPrepareCall: (signal?: AbortSignal) => AsyncIterable<unknown> = () => (async function* () { yield { type: 'text-delta', text: '{"move":"e2e4","explanation":"控制中心"}' }; yield { type: 'finish', reason: { kind: 'stop' } } })()
+  const ctx = {
+    routes,
+    requestCount,
+    webServer: {
+      register(route: WebRoute) {
+        expect(route.kind).toBe('exact')
+        if (route.path === options.conflict || routes.has(route.path)) throw new Error(`duplicate route: ${route.path}`)
+        routes.set(route.path, route)
+        return () => { routes.delete(route.path) }
+      },
+    },
+    connection: {
+      requestRejection(req: { headers: IncomingMessage['headers'] }) {
+        return options.reject || req.headers['x-test-reject'] ? 403 as const : undefined
+      },
+    },
+    llm: {
+      listProviders() { requestCount++; return providers },
+      async listModels(provider: string) { return [{ provider, id: 'model-1', name: 'Model One' }] },
+      async prepareCall(_config: unknown, signal?: AbortSignal) { return { config: {}, async stream() { return onPrepareCall(signal) } } },
+      setStream(factory: (signal?: AbortSignal) => AsyncIterable<unknown>) { onPrepareCall = factory },
+      setProviders(items: Array<{ id: string; name: string }>) { providers.splice(0, providers.length, ...items) },
+    },
+    on(name: string, listener: () => void) {
+      const entries = listeners.get(name) ?? new Set()
+      entries.add(listener)
+      listeners.set(name, entries)
+      return () => entries.delete(listener)
+    },
+    effect(fn: () => void | (() => void)) {
+      const cleanup = fn()
+      if (cleanup) cleanups.push(cleanup)
+      return () => {}
+    },
+  }
+  try { apply(ctx as never) } catch (error) {
+    return { routes, listeners, requestCount, startupError: error, emit(name: string) { for (const listener of listeners.get(name) ?? []) listener() }, setStream(factory) { onPrepareCall = factory }, setProviders(items) { providers.splice(0, providers.length, ...items) }, dispose() { for (const cleanup of cleanups.splice(0).reverse()) cleanup() } }
+  }
+  return {
+    routes,
+    listeners,
+    get requestCount() { return requestCount },
+    emit(name) { for (const listener of listeners.get(name) ?? []) listener() },
+    setStream(factory) { onPrepareCall = factory },
+    setProviders(items) { providers.splice(0, providers.length, ...items) },
+    dispose() { for (const cleanup of cleanups.splice(0).reverse()) cleanup() },
+  }
+}
+
+async function withServer(host: FakeContext, run: (origin: string) => Promise<void>): Promise<void> {
+  const server = createServer((req: IncomingMessage, res: ServerResponse) => {
+    const route = host.routes.get(new URL(req.url ?? '/', 'http://127.0.0.1').pathname)
+    if (!route) { res.statusCode = 404; res.end(); return }
+    void route.handler(req, res)
+  })
+  await new Promise<void>((resolve, reject) => {
+    server.once('error', reject)
+    server.listen(0, '127.0.0.1', () => { server.off('error', reject); resolve() })
+  })
+  const address = server.address() as AddressInfo
+  try { await run(`http://127.0.0.1:${address.port}`) }
+  finally {
+    host.dispose()
+    await new Promise<void>((resolve, reject) => server.close(error => error ? reject(error) : resolve()))
+  }
+}
+
+afterEach(() => {
+  // Each Host effect is disposed in withServer so module-level catalog state is invalidated.
+})
+
+describe('Host HTTP routes', () => {
+  it('registers exact routes, serves configured models and unregisters on dispose', async () => {
+    const host = createFakeHost()
+    expect([...host.routes.values()].map(route => route.path)).toEqual(['/api/board-club/models', '/api/board-club/move', '/api/board-club/review'])
+    await withServer(host, async origin => {
+      const response = await fetch(`${origin}/api/board-club/models`)
+      expect(response.status).toBe(200)
+      expect(await response.json()).toEqual({ models: [{ provider: 'provider-0', providerName: 'Provider 0', id: 'model-1', name: 'Model One' }] })
+      expect((await fetch(`${origin}/api/board-club/models/extra`)).status).toBe(404)
+    })
+    expect(host.routes.size).toBe(0)
+  })
+
+  it('rejects untrusted requests before reading model services', async () => {
+    const host = createFakeHost()
+    await withServer(host, async origin => {
+      const response = await fetch(`${origin}/api/board-club/models`, { headers: { 'x-test-reject': '1' } })
+      expect(response.status).toBe(403)
+      expect(host.requestCount).toBe(0)
+    })
+  })
+
+  it.each([
+    { name: 'authentication', path: '/api/board-club/move', method: 'POST', headers: { 'content-type': 'application/json', 'x-test-reject': '1' }, status: 403, error: '' },
+    { name: 'move method', path: '/api/board-club/move', method: 'GET', headers: { 'content-type': 'application/json' }, status: 405, error: 'method-not-allowed' },
+    { name: 'models method', path: '/api/board-club/models', method: 'POST', headers: { 'content-type': 'application/json' }, status: 405, error: 'method-not-allowed' },
+    { name: 'content type', path: '/api/board-club/move', method: 'POST', headers: { 'content-type': 'text/plain' }, status: 415, error: 'content-type-must-be-json' },
+  ])('closes an upload connection rejected for $name', async ({ path, method, headers, status, error }) => {
+    const host = createFakeHost()
+    await withServer(host, async origin => {
+      const { port } = new URL(origin)
+      const response = await new Promise<{ status?: number; connection?: string; body: string; complete: boolean; socketClosed: boolean }>((resolve, reject) => {
+        let closeSocket!: () => void
+        const socketClosed = new Promise<void>(done => { closeSocket = done })
+        const req = httpRequest({
+          host: '127.0.0.1', port: Number(port), path, method,
+          headers: { origin: 'http://127.0.0.1', 'content-length': String(8 * 1024 * 1024), ...headers },
+        }, res => {
+          const chunks: Buffer[] = []
+          res.on('data', chunk => chunks.push(Buffer.from(chunk)))
+          res.on('end', async () => {
+            let closeTimer: ReturnType<typeof setTimeout> | undefined
+            const closed = await Promise.race([socketClosed.then(() => true), new Promise<boolean>(done => { closeTimer = setTimeout(() => done(false), 1_000) })])
+            if (closeTimer) clearTimeout(closeTimer)
+            resolve({ status: res.statusCode, connection: res.headers.connection, body: Buffer.concat(chunks).toString('utf8'), complete: res.complete, socketClosed: closed })
+          })
+        })
+        req.on('socket', socket => socket.once('close', closeSocket))
+        req.setTimeout(2_000, () => req.destroy(new Error('rejected upload did not close')))
+        req.on('error', reject)
+        req.write('partial upload')
+      })
+      expect(response.status).toBe(status)
+      expect(response.connection?.toLowerCase()).toBe('close')
+      expect(response.complete).toBe(true)
+      expect(response.socketClosed).toBe(true)
+      if (error) expect(JSON.parse(response.body)).toEqual({ error })
+      expect(host.requestCount).toBe(0)
+    })
+  })
+
+  it('returns retryable 503 when the model directory is truncated', async () => {
+    const host = createFakeHost({ providerCount: 9 })
+    await withServer(host, async origin => {
+      const response = await fetch(`${origin}/api/board-club/models`)
+      expect(response.status).toBe(503)
+      expect(await response.json()).toEqual({ error: 'model-catalog-unavailable' })
+    })
+  })
+
+  it('rolls back earlier routes and event handlers after a registration conflict', () => {
+    const host = createFakeHost({ conflict: '/api/board-club/move' })
+    expect(host.startupError).toBeInstanceOf(Error)
+    expect(host.routes.size).toBe(0)
+    expect(host.listeners.get('llm/adapters-updated')?.size ?? 0).toBe(0)
+    expect(host.listeners.get('llm/models-updated')?.size ?? 0).toBe(0)
+  })
+
+  it('invalidates the catalog when LLM model metadata changes', async () => {
+    const host = createFakeHost()
+    await withServer(host, async origin => {
+      const first = await fetch(`${origin}/api/board-club/models`)
+      expect(first.status).toBe(200)
+      await first.arrayBuffer()
+      expect(host.requestCount).toBe(1)
+      host.emit('llm/models-updated')
+      const second = await fetch(`${origin}/api/board-club/models`)
+      expect(second.status).toBe(200)
+      await second.arrayBuffer()
+      expect(host.requestCount).toBe(2)
+    })
+  })
+
+  it('accepts only a legal candidate move produced by the model', async () => {
+    const host = createFakeHost()
+    const initial = snapshotGame(createGameState('chess'))
+    const payload = { game: 'chess', provider: 'provider-0', model: 'model-1', position: initial.position, history: [], legalMoves: initial.legalMoves }
+    await withServer(host, async origin => {
+      const missingModel = await fetch(`${origin}/api/board-club/move`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...payload, model: 'missing' }) })
+      expect(missingModel.status).toBe(400)
+      expect(await missingModel.json()).toEqual({ error: 'model-not-available' })
+      const response = await fetch(`${origin}/api/board-club/move`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) })
+      expect(response.status).toBe(200)
+      expect(await response.json()).toEqual({ move: 'e2e4', explanation: '控制中心' })
+      host.setStream(() => (async function* () { yield { type: 'text-delta', text: '{"move":"e2e5","explanation":"非法"}' }; yield { type: 'finish', reason: { kind: 'stop' } } })())
+      const illegal = await fetch(`${origin}/api/board-club/move`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) })
+      expect(illegal.status).toBe(502)
+      expect(await illegal.json()).toEqual({ error: 'model-returned-invalid-move' })
+    })
+  })
+
+  it('rejects oversized Content-Length before trying to parse the body', async () => {
+    const host = createFakeHost()
+    await withServer(host, async origin => {
+      const address = new URL(origin)
+      const port = Number(address.port)
+      const response = await new Promise<{ status?: number; connection?: string; body: string; complete: boolean }>((resolve, reject) => {
+        const req = httpRequest({
+          host: '127.0.0.1', port, path: '/api/board-club/move', method: 'POST',
+          headers: { origin: 'http://127.0.0.1', 'content-type': 'application/json', 'content-length': String(65 * 1024) },
+        }, res => {
+          const chunks: Buffer[] = []
+          res.on('data', chunk => chunks.push(Buffer.from(chunk)))
+          res.on('end', () => resolve({ status: res.statusCode, connection: res.headers.connection, body: Buffer.concat(chunks).toString('utf8'), complete: res.complete }))
+        })
+        req.setTimeout(2_000, () => req.destroy(new Error('raw HTTP request timed out')))
+        req.on('error', reject)
+        req.end(Buffer.alloc(65 * 1024, 0x61))
+      })
+      expect(response.status).toBe(413)
+      expect(response.connection?.toLowerCase()).toBe('close')
+      expect(response.complete).toBe(true)
+      expect(JSON.parse(response.body)).toEqual({ error: 'request-too-large' })
+
+      const chunkedResponse = await new Promise<string>((resolve, reject) => {
+        const socket = connect(port, '127.0.0.1')
+        let data = ''
+        socket.setTimeout(2_000, () => { socket.destroy(); reject(new Error('chunked HTTP request timed out')) })
+        socket.on('data', chunk => { data += chunk.toString('latin1') })
+        socket.on('close', () => resolve(data))
+        socket.on('error', reject)
+        socket.on('connect', () => {
+          socket.write([
+            'POST /api/board-club/move HTTP/1.1',
+            `Host: 127.0.0.1:${port}`,
+            'Origin: http://127.0.0.1',
+            'Content-Type: application/json',
+            'Transfer-Encoding: chunked',
+            '',
+            '10000',
+            'x'.repeat(0x10_000),
+            '10000',
+            'x'.repeat(0x10_000),
+            '0',
+            '',
+            '',
+          ].join('\r\n'))
+        })
+      })
+      const [chunkedHeaders, chunkedBody] = chunkedResponse.split('\r\n\r\n')
+      expect(chunkedHeaders?.split('\r\n')[0]).toBe('HTTP/1.1 413 Payload Too Large')
+      expect(chunkedHeaders?.toLowerCase()).toContain('connection: close')
+      expect(JSON.parse(chunkedBody ?? '')).toEqual({ error: 'request-too-large' })
+    })
+  })
+})
