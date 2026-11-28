@@ -3,9 +3,9 @@
 **更新日期：** 2026-11-28（Asia/Shanghai）  
 **工作区：** `E:\poject GO`  
 **当前分支：** `main`  
-**本轮状态：** 8 项改动已完成代码实现，完整门禁已在本机实跑通过（见第 2 节）。
+**本轮状态：** 9 项改动已完成代码实现，完整门禁已在本机实跑通过（见第 2 节）。
 
-## 1. 本轮 8 项修复
+## 1. 本轮 9 项修复
 
 ### 1.1 模型目录部分可用（Host + Client）
 
@@ -66,13 +66,23 @@
 - 体积变化：Client bundle 从 129.56 kB 增至 349.29 kB（图片以 base64 内嵌，gzip 约 208 kB）；如果后续更在意首屏体积，可把雪碧图降采样到 160px 或改为受鉴权保护的静态资源路由。
 - 视觉自检：用 headless Chrome 渲染 `.build/artwork/preview.png`（已 gitignore），确认木纹、贴图、背景与缩放控件正常；尚未在真实 DSH 面板中截图验证。
 
+### 1.9 五子棋走子提示词与战术检查（Host）
+
+- 触发：用户反馈“优化提示词，ai 太傻了”。原提示词只把 15×15 原始局面数组与最多 225 个合法点交给模型，没有指出“先看什么”，模型容易漏掉一步成五或对手活四。
+- 新增 `src/shared/ai-hints.ts`：`analyzeGomoku(board, side)` 对每个空点分别按己方/对手落子、沿四个方向统计连子长度与开放端，输出 `winningMoves`、`blockingMoves`、`openFourMoves`、`opponentOpenFourMoves`、`doubleThreatMoves`；候选按“自己成五 > 挡对手成五 > 活四 > 挡活四 > 冲四 > 活三 > 双威胁 > 眠三 > 活二 > 邻子数/中心”评分，取前 12 个写入提示词。
+- `buildMovePrompt()` 生成可读棋盘（列 A–O、行 15–1、●/○/·）、最近着法与棋谱、`tactical` 要点、`decisionOrder` 与排好序的 `candidates`；坐标说明明确 `move` 是 0 起始的“行,列”，A1 只用于阅读。国际象棋/中国象棋提示词也加入“先查自己一步将杀/得子，再查对手威胁，最后从合法着法选择”的顺序。
+- `guardGomokuReply()` 做最小本地兜底：己方存在一步成五而模型没走，改为走成五点；对手存在一步成五而模型没挡，改为封堵点；其余情况原样返回。没有实现完整五子棋引擎，活四/双威胁仍由模型在候选里判断，避免把启发式当成规则真值。
+- `src/index.ts`：`MOVE_SYSTEM` 加入强制战术检查步骤；删除只输出 JSON 的旧 `movePrompt`；`/move` 改用 `prepared.prompt`，解析后按 `prepared.gomoku` 兜底再返回。
+- 新增 `test/ai-hints.test.ts` 8 个用例：己方四连/对手四连的成五与封堵识别、活四、提示词中的棋盘与决策顺序、两种兜底改写、无威胁时不改写、空盘候选中心点。
+- 已知边界：候选评分是启发式，不保证棋力；本次只消除“漏掉一步成五/必挡”这一类明显失误。若仍嫌弱，下一步可加入对手双活三/活四的强制防守搜索或接入专用五子棋引擎。
+
 ## 2. 验证结果（2026-11-28 实跑）
 
 | 门禁 | 命令 | 结果 |
 | --- | --- | --- |
 | 类型检查 | `node node_modules/typescript/bin/tsc --noEmit -p tsconfig.json` | 通过（exit 0） |
-| 单元/集成测试 | `node node_modules/vitest/vitest.mjs run` | 6 个文件 43 个用例全部通过（client-bundle 1、board-zoom 6、model-selection 4、pieces 4、games 9、host 19） |
-| 构建 | `node scripts/build.mjs` | 通过；Host `lib/index.js` 29.10 kB，Client `lib/client.js` 349.29 kB（minified，含内嵌贴图与背景） |
+| 单元/集成测试 | `node node_modules/vitest/vitest.mjs run` | 7 个文件 51 个用例全部通过（client-bundle 1、board-zoom 6、ai-hints 8、model-selection 4、pieces 4、games 9、host 19） |
+| 构建 | `node scripts/build.mjs` | 通过；Host `lib/index.js` 40.02 kB（40,015 bytes），Client `lib/client.js` 349.14 kB（349,292 bytes，minified，含内嵌贴图与背景） |
 | 插件静态自检 | `node C:\Users\Administrator\.dsh\skills\dsh-plugin-dev\scripts\check-plugin.mjs --plugin "E:\poject GO"` | 通过 ✅（1 条 `engines` 根字段提醒为脚本误报，真实版本约束在 `dsh.engines.dsh`） |
 | frozen lockfile | `pnpm install --frozen-lockfile --lockfile-only --offline --config.node-linker=hoisted` | 通过（pnpm 11.28.5，lockfile 与 package.json 一致） |
 | 打包内容 | `pnpm pack --dry-run --config.node-linker=hoisted` | 通过（exit 0）；tarball 含 lib 入口/声明、cordis.patch.yml、LICENSE、THIRD-PARTY-NOTICES.md、src（含 artwork.ts/pieces.ts）、scripts |
@@ -87,6 +97,7 @@
 - 缩放下限 75%、上限 150%、默认 100%、按钮步进与重置；滚轮 100px=一步、行/页 deltaMode 归一化、触控板小增量累积与余量保留（`test/board-zoom.test.ts`）。
 - 普通滚轮不被棋盘拦截，面板自身 `overflow-y:auto`，可上下滚动；只有 Ctrl/⌘ + 滚轮进入缩放分支。
 - 默认模型偏好出现在 `/models` 响应；`currentSelection()` 抛错时仍返回模型；provider 失败详情保留 code/status/message；Client 选择逻辑与同名标签（`test/model-selection.test.ts`）。
+- 五子棋提示词包含可读棋盘、决策顺序、战术要点与排序候选；己方/对手一步成五都能被识别并兜底；无即时威胁时不改写模型选择；空盘候选落在中心（`test/ai-hints.test.ts`）。
 
 未在此环境完成的验证：
 
@@ -114,3 +125,4 @@
 1. 退出并重开 DSH（Host 代码在启动时加载），打开“棋友会”面板实测：默认应选中 DSH 默认的 `deepseek-account/deepseek-flash`，先走一步 AI 应正常应招，不再出现 AUTH；长局（接近或超过 19 手）走子应在 90 秒内返回，不再报“模型响应超时”。若 provider 出现鉴权/额度/超时问题，错误提示会带上 code/status/message，可点“重试 AI”。同时确认模型下拉在部分 provider 失败时仍列出模型并显示提示、点击“刷新模型目录”能重新扫描、普通滚轮上下滚动页面、Ctrl/⌘+滚轮缩放棋盘与重置按钮正常。再切到中国象棋，确认木纹棋盘、红黑贴图棋子、宣纸背景和缩放下的棋子清晰度；若贴图白边或体积不可接受，再调整雪碧图分辨率或 matte。
 2. GitHub 发布需用户先完成安全认证并提供仓库/remote；在此之前保持本地开发目录安装（`dsh plugin --profile desktop add "link:E:/poject GO"`）。
 3. 如需发布 npm 包，确认 `dsh.engines.dsh` 版本范围与目标 DSH 一致后再 `pnpm publish`。
+4. 五子棋再与 AI 打一局，重点看 AI 是否会在己方/对手一步成五时立即走/挡，以及是否处理活四/双威胁；提示词与排序候选在 `src/shared/ai-hints.ts`，若要更强可继续加双活三防守搜索或接入专用五子棋引擎。
