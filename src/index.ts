@@ -30,7 +30,7 @@ const MAX_MOVES = 260
 const MAX_OUTPUT = 4_000
 const MODEL_CATALOG_TIMEOUT_MS = 8_000
 const MODEL_CATALOG_TOTAL_TIMEOUT_MS = 16_000
-const MAX_MODEL_PROVIDERS = 8
+const MAX_MODEL_PROVIDERS = 64
 const MODEL_LOOKUP_CONCURRENCY = 4
 const BODY_TIMEOUT_MS = 10_000
 const ROUTE_TIMEOUT_MS = 60_000
@@ -38,7 +38,7 @@ const MAX_ACTIVE_AI_REQUESTS = 3
 let activeAiRequests = 0
 const MODEL_CATALOG_TTL_MS = 15_000
 let modelCatalogRevision = 0
-let modelCatalogCache: { expires: number; value: ModelOption[] } | undefined
+let modelCatalogCache: { expires: number; value: ModelOption[]; complete: boolean } | undefined
 let modelCatalogPending: { revision: number; promise: Promise<{ value: ModelOption[]; complete: boolean }> } | undefined
 const modelLookups = new Map<string, Promise<LlmModelInfo[]>>()
 let activeModelLookups = 0
@@ -202,8 +202,9 @@ async function queryModels(ctx: RuntimeContext): Promise<{ value: ModelOption[];
       if (!text(provider.id, 160) || !text(provider.name, 240)) { complete = false; continue }
       try {
         const list = await providerModels(ctx, provider.id)
-        results[index] = list.filter(model => text(model.id, 240) && text(model.name, 240) && model.provider === provider.id)
-          .slice(0, 100).map(model => ({ provider: provider.id, providerName: provider.name, id: model.id, name: model.name }))
+        const validModels = list.filter(model => text(model.id, 240) && text(model.name, 240) && model.provider === provider.id)
+        if (validModels.length > 100) complete = false
+        results[index] = validModels.slice(0, 100).map(model => ({ provider: provider.id, providerName: provider.name, id: model.id, name: model.name }))
       } catch { complete = false }
     }
   }
@@ -219,15 +220,22 @@ function invalidateModelCatalog(): void {
   modelLookups.clear()
 }
 
+/** Drop the cached snapshot but keep in-flight per-provider lookups shared, so a manual refresh reuses them instead of doubling calls. */
+function refreshModelCatalog(): void {
+  modelCatalogRevision++
+  modelCatalogCache = undefined
+  modelCatalogPending = undefined
+}
+
 async function models(ctx: RuntimeContext): Promise<{ value: ModelOption[]; complete: boolean }> {
   for (let attempt = 0; attempt < 3; attempt++) {
-    if (modelCatalogCache && modelCatalogCache.expires > Date.now()) return { value: modelCatalogCache.value, complete: true }
+    if (modelCatalogCache && modelCatalogCache.expires > Date.now()) return { value: modelCatalogCache.value, complete: modelCatalogCache.complete }
     const revision = modelCatalogRevision
     const existing = modelCatalogPending?.revision === revision ? modelCatalogPending.promise : undefined
     let pending = existing
     if (!pending) {
       pending = queryModels(ctx).then(result => {
-        if (result.complete && modelCatalogRevision === revision) modelCatalogCache = { value: result.value, expires: Date.now() + MODEL_CATALOG_TTL_MS }
+        if ((result.complete || result.value.length > 0) && modelCatalogRevision === revision) modelCatalogCache = { value: result.value, complete: result.complete, expires: Date.now() + MODEL_CATALOG_TTL_MS }
         return result
       }).finally(() => {
         if (modelCatalogPending?.promise === pending) modelCatalogPending = undefined
@@ -245,8 +253,10 @@ async function currentModel(ctx: RuntimeContext, providerId: string, modelId: st
     const revision = modelCatalogRevision
     const catalog = await models(ctx)
     if (revision !== modelCatalogRevision) continue
+    const available = catalog.value.some(item => item.provider === providerId && item.id === modelId)
+    if (available) return true
     if (!catalog.complete) throw new RequestFailure(503, 'model-catalog-unavailable')
-    return catalog.value.some(item => item.provider === providerId && item.id === modelId)
+    return false
   }
   return false
 }
@@ -364,9 +374,11 @@ export function apply(context: Context): void {
       jsonRoute(ctx, `${base}/models`, async (req, res, controller) => {
         const signal = controller.signal
         if (req.method !== 'GET') { closeRejectedRequest(req, res); res.setHeader('allow', 'GET'); sendJson(res, 405, { error: 'method-not-allowed' }); return }
+        const requestUrl = new URL(req.url ?? '/', 'http://127.0.0.1')
+        if (requestUrl.searchParams.has('refresh')) refreshModelCatalog()
         const catalog = await models(ctx)
-        if (!catalog.complete) throw new RequestFailure(503, 'model-catalog-unavailable')
-        if (!signal.aborted) sendJson(res, 200, { models: catalog.value })
+        if (!catalog.complete && catalog.value.length === 0) throw new RequestFailure(503, 'model-catalog-unavailable')
+        if (!signal.aborted) sendJson(res, 200, { models: catalog.value, complete: catalog.complete })
       }),
       jsonRoute(ctx, `${base}/move`, async (req, res, controller) => {
         const signal = controller.signal

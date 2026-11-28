@@ -17,7 +17,7 @@ interface FakeContext {
   setProviders: (items: Array<{ id: string; name: string }>) => void
 }
 
-function createFakeHost(options: { providerCount?: number; reject?: boolean; conflict?: string } = {}): FakeContext {
+function createFakeHost(options: { providerCount?: number; reject?: boolean; conflict?: string; failedProviders?: string[] } = {}): FakeContext {
   const routes = new Map<string, WebRoute>()
   const listeners = new Map<string, Set<() => void>>()
   const cleanups: Array<() => void> = []
@@ -42,7 +42,10 @@ function createFakeHost(options: { providerCount?: number; reject?: boolean; con
     },
     llm: {
       listProviders() { requestCount++; return providers },
-      async listModels(provider: string) { return [{ provider, id: 'model-1', name: 'Model One' }] },
+      async listModels(provider: string) {
+        if (options.failedProviders?.includes(provider)) throw new Error('provider-unavailable')
+        return [{ provider, id: 'model-1', name: 'Model One' }]
+      },
       async prepareCall(_config: unknown, signal?: AbortSignal) { return { config: {}, async stream() { return onPrepareCall(signal) } } },
       setStream(factory: (signal?: AbortSignal) => AsyncIterable<unknown>) { onPrepareCall = factory },
       setProviders(items: Array<{ id: string; name: string }>) { providers.splice(0, providers.length, ...items) },
@@ -102,7 +105,7 @@ describe('Host HTTP routes', () => {
     await withServer(host, async origin => {
       const response = await fetch(`${origin}/api/board-club/models`)
       expect(response.status).toBe(200)
-      expect(await response.json()).toEqual({ models: [{ provider: 'provider-0', providerName: 'Provider 0', id: 'model-1', name: 'Model One' }] })
+      expect(await response.json()).toEqual({ models: [{ provider: 'provider-0', providerName: 'Provider 0', id: 'model-1', name: 'Model One' }], complete: true })
       expect((await fetch(`${origin}/api/board-club/models/extra`)).status).toBe(404)
     })
     expect(host.routes.size).toBe(0)
@@ -156,8 +159,21 @@ describe('Host HTTP routes', () => {
     })
   })
 
-  it('returns retryable 503 when the model directory is truncated', async () => {
-    const host = createFakeHost({ providerCount: 9 })
+  it('returns discovered models when one provider fails and marks the catalog partial', async () => {
+    const host = createFakeHost({ providerCount: 9, failedProviders: ['provider-1'] })
+    await withServer(host, async origin => {
+      const response = await fetch(`${origin}/api/board-club/models`)
+      expect(response.status).toBe(200)
+      const body = await response.json() as { models: Array<{ provider: string; id: string }>; complete: boolean }
+      expect(body.complete).toBe(false)
+      expect(body.models).toHaveLength(8)
+      expect(body.models.some(model => model.provider === 'provider-1')).toBe(false)
+      expect(body.models.some(model => model.id === 'model-1')).toBe(true)
+    })
+  })
+
+  it('returns retryable 503 when every provider lookup fails', async () => {
+    const host = createFakeHost({ failedProviders: ['provider-0'] })
     await withServer(host, async origin => {
       const response = await fetch(`${origin}/api/board-club/models`)
       expect(response.status).toBe(503)
@@ -185,6 +201,38 @@ describe('Host HTTP routes', () => {
       expect(second.status).toBe(200)
       await second.arrayBuffer()
       expect(host.requestCount).toBe(2)
+    })
+  })
+
+  it('rescans the catalog when the client explicitly asks for a refresh', async () => {
+    const host = createFakeHost()
+    await withServer(host, async origin => {
+      const first = await fetch(`${origin}/api/board-club/models`)
+      expect(first.status).toBe(200)
+      await first.arrayBuffer()
+      expect(host.requestCount).toBe(1)
+      const cached = await fetch(`${origin}/api/board-club/models`)
+      expect(cached.status).toBe(200)
+      await cached.arrayBuffer()
+      expect(host.requestCount).toBe(1)
+      const forced = await fetch(`${origin}/api/board-club/models?refresh=1`)
+      expect(forced.status).toBe(200)
+      expect(await forced.json()).toEqual({ models: [{ provider: 'provider-0', providerName: 'Provider 0', id: 'model-1', name: 'Model One' }], complete: true })
+      expect(host.requestCount).toBe(2)
+    })
+  })
+
+  it('accepts a model that exists in a partial catalog', async () => {
+    const host = createFakeHost({ providerCount: 2, failedProviders: ['provider-1'] })
+    const initial = snapshotGame(createGameState('chess'))
+    const payload = { game: 'chess', provider: 'provider-0', model: 'model-1', position: initial.position, history: [], legalMoves: initial.legalMoves }
+    await withServer(host, async origin => {
+      const catalog = await fetch(`${origin}/api/board-club/models`)
+      expect(catalog.status).toBe(200)
+      expect((await catalog.json() as { complete: boolean }).complete).toBe(false)
+      const response = await fetch(`${origin}/api/board-club/move`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) })
+      expect(response.status).toBe(200)
+      expect(await response.json()).toEqual({ move: 'e2e4', explanation: '控制中心' })
     })
   })
 
