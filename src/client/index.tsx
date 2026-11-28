@@ -145,6 +145,11 @@ function BoardClubPage(): ReactNode {
         legalMoves: current.legalMoves, provider: model.provider, model: model.id,
       }, controller.signal)
       if (generationRef.current !== generation || gameRef.current !== current.game || sideRef.current !== side || handleRef.current !== target) return
+      const latest = snapshotGame(target)
+      if (latest.position !== current.position || latest.history.length !== current.history.length || latest.history.some((move, index) => move !== current.history[index]) || latest.legalMoves.length !== current.legalMoves.length || latest.legalMoves.some((move, index) => move !== current.legalMoves[index])) {
+        setError('局面已变化，AI 着法已取消，请重新尝试。')
+        return
+      }
       playGameMove(target, result.move)
       refresh(target)
       setExplanation(result.explanation)
@@ -205,7 +210,7 @@ function BoardClubPage(): ReactNode {
   }, [isHumanTurn, refresh, snapshot.over])
 
   const handleCell = useCallback((cell: GameSnapshot['board'][number][number], row: number, col: number) => {
-    if (!isHumanTurn || snapshot.over || busy) return
+    if (busyRef.current || !isHumanTurn || snapshot.over || busy) return
     if (game === 'gomoku') {
       setFocusedCell(cell.label)
       if (!cell.piece) userMove(`${row},${col}`)
