@@ -14,10 +14,21 @@ export const inject = ['webServer', 'connection', 'llm', 'agentDefaultModel']
 interface ConnectionService {
   requestRejection(request: { readonly headers: IncomingMessage['headers'] }): 401 | 403 | undefined
 }
+type ReasoningEffort = NonNullable<GenerateOptions['reasoningEffort']>
+interface LlmCallControls {
+  reasoningEffort?: ReasoningEffort
+  temperature?: number
+  maxTokens?: number
+  stop?: string[]
+}
+interface LlmResolvedModelInfo {
+  reasoning?: { efforts: ReadonlyArray<{ id: string; name?: string }> }
+}
+type ConfigureCall = (controls: Readonly<LlmCallControls>, model: Readonly<LlmResolvedModelInfo>) => LlmCallControls
 interface LlmService {
   listProviders(): LlmProviderInfo[]
   listModels(provider: string): Promise<LlmModelInfo[]>
-  prepareCall(config: { provider: string; model: string }, signal?: AbortSignal): Promise<{ config: GenerateOptions; stream(options: GenerateOptions): AsyncIterable<StreamChunk> }>
+  prepareCall(config: { provider: string; model: string }, signal?: AbortSignal, configure?: ConfigureCall): Promise<{ config: GenerateOptions; stream(options: GenerateOptions): AsyncIterable<StreamChunk> }>
 }
 interface AgentDefaultModelService {
   currentSelection(): { provider: string; model: string } | undefined
@@ -39,7 +50,8 @@ const MODEL_CATALOG_TOTAL_TIMEOUT_MS = 16_000
 const MAX_MODEL_PROVIDERS = 64
 const MODEL_LOOKUP_CONCURRENCY = 4
 const BODY_TIMEOUT_MS = 10_000
-const ROUTE_TIMEOUT_MS = 60_000
+const ROUTE_TIMEOUT_MS = 120_000
+const MODEL_CALL_TIMEOUT_MS = 90_000
 const MAX_ACTIVE_AI_REQUESTS = 3
 let activeAiRequests = 0
 const MODEL_CATALOG_TTL_MS = 15_000
@@ -309,7 +321,18 @@ async function complete(ctx: RuntimeContext, provider: string, model: string, sy
   // Sampling controls belong to the prepared call: the DSH LLM layer dispatches
   // exactly the config it resolved, so overriding maxTokens/temperature here
   // would make prepared.stream reject with INVALID_PREPARED_CALL.
-  const prepared = await ctx.llm.prepareCall({ provider, model }, signal, () => ({ temperature: 0.35 }))
+  const prepared = await ctx.llm.prepareCall({ provider, model }, signal, (controls, info) => {
+    // A chess move is a short, bounded answer: ask the route for its least
+    // expensive selectable reasoning tier instead of the model's default, which
+    // can spend far longer than the panel's response budget. Routes without a
+    // selectable effort keep their own default.
+    const low = info.reasoning?.efforts.find(item => item.id === 'low')
+    return {
+      ...controls,
+      temperature: 0.35,
+      ...(low ? { reasoningEffort: low.id as ReasoningEffort } : {}),
+    }
+  })
   const stream = prepared.stream({
     ...prepared.config,
     system,
@@ -447,9 +470,9 @@ export function apply(context: Context): void {
             if (signal.aborted) throw reason
             throw new RequestFailure(502, 'model-call-failed', failureDetail(reason))
           }).finally(() => { activeModelCalls-- })
-          const modelTimer = setTimeout(() => { sendJson(res, 504, { error: 'model-timeout' }); controller.abort() }, 45_000)
+          const modelTimer = setTimeout(() => { sendJson(res, 504, { error: 'model-timeout' }); controller.abort() }, MODEL_CALL_TIMEOUT_MS)
           try {
-            const output = await withTimeout(modelTask, 46_000)
+            const output = await withTimeout(modelTask, MODEL_CALL_TIMEOUT_MS + 1_000)
             if (signal.aborted) return
             const reply = parseAiReply(output, body.legalMoves)
             if (!reply) { sendJson(res, 502, { error: 'model-returned-invalid-move' }); return }
@@ -478,9 +501,9 @@ export function apply(context: Context): void {
           if (signal.aborted) throw reason
           throw new RequestFailure(502, 'model-call-failed', failureDetail(reason))
         }).finally(() => { activeModelCalls-- })
-        const modelTimer = setTimeout(() => { sendJson(res, 504, { error: 'model-timeout' }); controller.abort() }, 45_000)
+        const modelTimer = setTimeout(() => { sendJson(res, 504, { error: 'model-timeout' }); controller.abort() }, MODEL_CALL_TIMEOUT_MS)
         try {
-          const output = await withTimeout(modelTask, 46_000)
+          const output = await withTimeout(modelTask, MODEL_CALL_TIMEOUT_MS + 1_000)
           if (signal.aborted) return
           const review = output.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, '').slice(0, 1200)
           if (!review) { sendJson(res, 502, { error: 'empty-review' }); return }

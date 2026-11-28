@@ -11,16 +11,18 @@ interface FakeContext {
   listeners: Map<string, Set<() => void>>
   dispose: () => void
   readonly requestCount: number
+  readonly configs: Array<Record<string, unknown>>
   startupError?: unknown
   emit: (name: string) => void
   setStream: (factory: (signal?: AbortSignal) => AsyncIterable<unknown>) => void
   setProviders: (items: Array<{ id: string; name: string }>) => void
 }
 
-function createFakeHost(options: { providerCount?: number; reject?: boolean; conflict?: string; failedProviders?: string[]; defaultModel?: { provider: string; model: string }; defaultModelError?: boolean; noDefaultModel?: boolean } = {}): FakeContext {
+function createFakeHost(options: { providerCount?: number; reject?: boolean; conflict?: string; failedProviders?: string[]; defaultModel?: { provider: string; model: string }; defaultModelError?: boolean; noDefaultModel?: boolean; efforts?: Array<{ id: string; name: string }> } = {}): FakeContext {
   const routes = new Map<string, WebRoute>()
   const listeners = new Map<string, Set<() => void>>()
   const cleanups: Array<() => void> = []
+  const configs: Array<Record<string, unknown>> = []
   let requestCount = 0
   const providers = Array.from({ length: options.providerCount ?? 1 }, (_, index) => ({ id: `provider-${index}`, name: `Provider ${index}` }))
   let onPrepareCall: (signal?: AbortSignal) => AsyncIterable<unknown> = () => (async function* () { yield { type: 'text-delta', text: '{"move":"e2e4","explanation":"控制中心"}' }; yield { type: 'finish', reason: { kind: 'stop' } } })()
@@ -46,14 +48,19 @@ function createFakeHost(options: { providerCount?: number; reject?: boolean; con
         if (options.failedProviders?.includes(provider)) throw new Error('provider-unavailable')
         return [{ provider, id: 'model-1', name: 'Model One' }]
       },
-      async prepareCall(config: { provider: string; model: string }, signal?: AbortSignal) {
-        // Mirror the DSH LLM layer: the config resolved during prepare is the one
-        // the adapter accepts, so any later override must be rejected.
-        const prepared = { provider: config.provider, model: config.model, maxTokens: 8192 }
+      async prepareCall(config: { provider: string; model: string }, signal?: AbortSignal, configure?: (controls: { maxTokens?: number; temperature?: number; reasoningEffort?: string }, model: { reasoning?: { efforts: ReadonlyArray<{ id: string; name: string }> } }) => { maxTokens?: number; temperature?: number; reasoningEffort?: string }) {
+        // Mirror the DSH LLM layer: configure() resolves sampling controls during
+        // prepare, and the adapter only accepts that exact config afterwards.
+        const efforts = options.efforts ?? [{ id: 'off', name: 'Off' }, { id: 'low', name: 'Low' }, { id: 'high', name: 'High' }]
+        const resolved = configure?.({ maxTokens: 8192 }, { reasoning: { efforts } }) ?? { maxTokens: 8192 }
+        const prepared = { provider: config.provider, model: config.model, ...resolved }
+        configs.push(prepared)
         return {
           config: prepared,
-          stream(options: { provider?: string; model?: string; maxTokens?: number; temperature?: number }) {
-            if (options.provider !== prepared.provider || options.model !== prepared.model || options.maxTokens !== prepared.maxTokens || options.temperature !== undefined) throw new Error('INVALID_PREPARED_CALL')
+          stream(options2: { provider?: string; model?: string; maxTokens?: number; temperature?: number; reasoningEffort?: string }) {
+            for (const key of ['provider', 'model', 'maxTokens', 'temperature', 'reasoningEffort'] as const) {
+              if (options2[key] !== prepared[key as keyof typeof prepared]) throw new Error('INVALID_PREPARED_CALL')
+            }
             return onPrepareCall(signal)
           },
         }
@@ -82,11 +89,12 @@ function createFakeHost(options: { providerCount?: number; reject?: boolean; con
     },
   }
   try { apply(ctx as never) } catch (error) {
-    return { routes, listeners, requestCount, startupError: error, emit(name: string) { for (const listener of listeners.get(name) ?? []) listener() }, setStream(factory) { onPrepareCall = factory }, setProviders(items) { providers.splice(0, providers.length, ...items) }, dispose() { for (const cleanup of cleanups.splice(0).reverse()) cleanup() } }
+    return { routes, listeners, requestCount, configs, startupError: error, emit(name: string) { for (const listener of listeners.get(name) ?? []) listener() }, setStream(factory) { onPrepareCall = factory }, setProviders(items) { providers.splice(0, providers.length, ...items) }, dispose() { for (const cleanup of cleanups.splice(0).reverse()) cleanup() } }
   }
   return {
     routes,
     listeners,
+    configs,
     get requestCount() { return requestCount },
     emit(name) { for (const listener of listeners.get(name) ?? []) listener() },
     setStream(factory) { onPrepareCall = factory },
@@ -294,6 +302,28 @@ describe('Host HTTP routes', () => {
       const illegal = await fetch(`${origin}/api/board-club/move`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) })
       expect(illegal.status).toBe(502)
       expect(await illegal.json()).toEqual({ error: 'model-returned-invalid-move' })
+    })
+  })
+
+  it('prepares the move call with a low reasoning tier and a sampling temperature', async () => {
+    const host = createFakeHost()
+    const initial = snapshotGame(createGameState('chess'))
+    const payload = { game: 'chess', provider: 'provider-0', model: 'model-1', position: initial.position, history: [], legalMoves: initial.legalMoves }
+    await withServer(host, async origin => {
+      const response = await fetch(`${origin}/api/board-club/move`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) })
+      expect(response.status).toBe(200)
+      expect(host.configs.at(-1)).toMatchObject({ provider: 'provider-0', model: 'model-1', maxTokens: 8192, temperature: 0.35, reasoningEffort: 'low' })
+    })
+  })
+
+  it('keeps the route default reasoning tier when it has no low effort', async () => {
+    const host = createFakeHost({ efforts: [{ id: 'high', name: 'High' }] })
+    const initial = snapshotGame(createGameState('chess'))
+    const payload = { game: 'chess', provider: 'provider-0', model: 'model-1', position: initial.position, history: [], legalMoves: initial.legalMoves }
+    await withServer(host, async origin => {
+      const response = await fetch(`${origin}/api/board-club/move`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) })
+      expect(response.status).toBe(200)
+      expect(host.configs.at(-1)).not.toHaveProperty('reasoningEffort')
     })
   })
 
