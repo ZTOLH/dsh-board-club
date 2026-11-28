@@ -4,6 +4,36 @@ import { createGame, legalPoints, playMove, undoMove, type GameState, type Point
 import type { GameId } from './protocol.js'
 
 export type BoardCell = { label: string; piece: string; color: string }
+export type TacticalMove = {
+  move: string
+  san?: string
+  piece: string
+  captured?: string
+  value: number
+  defended?: boolean
+  defenders?: number
+  netValue?: number
+  check: boolean
+  mate: boolean
+  promotion?: string
+}
+export type HangingPiece = {
+  square: string
+  piece: string
+  value: number
+  attackers: number
+  defenders: number
+}
+export type BoardTactics = {
+  inCheck: boolean
+  material: number
+  captures: TacticalMove[]
+  checks: TacticalMove[]
+  mates: TacticalMove[]
+  promotions: TacticalMove[]
+  hanging: HangingPiece[]
+  opponentHanging: HangingPiece[]
+}
 export type GameSnapshot = {
   game: GameId
   position: string
@@ -14,6 +44,7 @@ export type GameSnapshot = {
   over: boolean
   result: string
   lastMove: { from: string | null; to: string } | null
+  tactics?: BoardTactics
 }
 
 type ChessState = { engine: Chess; history: string[] }
@@ -23,6 +54,8 @@ export type GameStateHandle = { id: GameId; state: ChessState | XiangqiState | G
 
 const chessPieceNames: Record<string, string> = { p: '兵', n: '马', b: '象', r: '车', q: '后', k: '王' }
 const xiangqiPieceNames: Record<string, string> = { pawn: '兵', cannon: '炮', chariot: '车', horse: '马', elephant: '象', advisor: '士', king: '将' }
+const chessValues: Record<string, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 }
+const xiangqiValues: Record<string, number> = { pawn: 1, cannon: 4.5, chariot: 9, horse: 4, elephant: 2, advisor: 2, king: 0 }
 
 export function createGameState(id: GameId): GameStateHandle {
   switch (id) {
@@ -49,6 +82,7 @@ function chessSnapshot(state: ChessState): GameSnapshot {
     turn: engine.turn() === 'w' ? '白方' : '黑方', over: engine.isGameOver(),
     result: engine.isCheckmate() ? '将死' : engine.isDraw() ? '和棋' : engine.isCheck() ? '将军' : '',
     lastMove: (() => { const move = engine.history({ verbose: true }).at(-1); return move ? { from: move.from, to: move.to } : null })(),
+    tactics: chessTactics(engine),
   }
 }
 
@@ -75,6 +109,7 @@ function xiangqiSnapshot(state: XiangqiState): GameSnapshot {
     turn: engine.turn === 'red' ? '红方' : '黑方', over,
     result: outcome ? outcome.winner ? `${outcome.winner === 'red' ? '红方' : '黑方'}胜` : '和棋' : engine.isCheck() ? '将军' : '',
     lastMove,
+    tactics: xiangqiTactics(engine),
   }
 }
 
@@ -88,6 +123,150 @@ function getXiangqiMoves(engine: Xiangqi): string[] {
     for (const to of destinations) moves.push(makeUci({ from, to }))
   }
   return moves
+}
+
+function chessMaterial(engine: Chess, side: 'w' | 'b'): number {
+  let material = 0
+  for (const row of engine.board()) {
+    for (const piece of row) {
+      if (!piece) continue
+      const value = chessValues[piece.type] ?? 0
+      material += piece.color === side ? value : -value
+    }
+  }
+  return material
+}
+
+function chessHanging(engine: Chess, side: 'w' | 'b', opponent: 'w' | 'b'): HangingPiece[] {
+  const pieces: HangingPiece[] = []
+  for (const row of engine.board()) {
+    for (const piece of row) {
+      if (!piece || piece.color !== side || piece.type === 'k') continue
+      const attackers = engine.attackers(piece.square, opponent).length
+      const defenders = engine.attackers(piece.square, side).length
+      if (attackers === 0 || defenders > 0) continue
+      pieces.push({
+        square: piece.square,
+        piece: chessPieceNames[piece.type] ?? piece.type,
+        value: chessValues[piece.type] ?? 0,
+        attackers,
+        defenders,
+      })
+    }
+  }
+  return pieces.sort((a, b) => b.value - a.value).slice(0, 8)
+}
+
+function sortTacticalMoves(moves: TacticalMove[], limit: number): TacticalMove[] {
+  return [...moves]
+    .sort((a, b) => Number(b.mate) - Number(a.mate) || b.value - a.value || Number(b.check) - Number(a.check))
+    .slice(0, limit)
+}
+
+function sortCaptures(moves: TacticalMove[], limit: number): TacticalMove[] {
+  return [...moves]
+    .sort((a, b) => Number(b.mate) - Number(a.mate) || (b.netValue ?? b.value) - (a.netValue ?? a.value) || b.value - a.value)
+    .slice(0, limit)
+}
+
+function chessTactics(engine: Chess): BoardTactics {
+  const side = engine.turn()
+  const opponent = side === 'w' ? 'b' : 'w'
+  const moves = engine.moves({ verbose: true }).map(move => {
+    const next = new Chess(move.after)
+    const mate = next.isCheckmate()
+    const check = mate || next.isCheck()
+    const captured = move.captured ? chessPieceNames[move.captured] ?? move.captured : undefined
+    const value = move.captured ? chessValues[move.captured] ?? 0 : 0
+    const defenders = move.captured ? engine.attackers(move.to, opponent).length : 0
+    const attackerValue = chessValues[move.piece] ?? 0
+    return {
+      move: `${move.from}${move.to}${move.promotion ?? ''}`,
+      san: move.san,
+      piece: chessPieceNames[move.piece] ?? move.piece,
+      ...(captured ? { captured } : {}),
+      value,
+      ...(move.captured ? { defended: defenders > 0, defenders, netValue: value - (defenders > 0 ? attackerValue : 0) } : {}),
+      check,
+      mate,
+      ...(move.promotion ? { promotion: chessPieceNames[move.promotion] ?? move.promotion } : {}),
+    } satisfies TacticalMove
+  })
+  return {
+    inCheck: engine.isCheck(),
+    material: chessMaterial(engine, side),
+    captures: sortCaptures(moves.filter(move => move.captured !== undefined), 12),
+    checks: sortTacticalMoves(moves.filter(move => move.check), 8),
+    mates: sortTacticalMoves(moves.filter(move => move.mate), 8),
+    promotions: sortTacticalMoves(moves.filter(move => move.promotion !== undefined), 8),
+    hanging: chessHanging(engine, side, opponent),
+    opponentHanging: chessHanging(engine, opponent, side),
+  }
+}
+
+function xiangqiMaterial(engine: Xiangqi, side: 'red' | 'black'): number {
+  let material = 0
+  for (const [, piece] of engine.board) {
+    if (piece.role === 'king') continue
+    const value = xiangqiValues[piece.role] ?? 0
+    material += piece.color === side ? value : -value
+  }
+  return material
+}
+
+function xiangqiHanging(engine: Xiangqi, side: 'red' | 'black', opponent: 'red' | 'black'): HangingPiece[] {
+  const pieces: HangingPiece[] = []
+  for (const [square, piece] of engine.board) {
+    if (piece.color !== side || piece.role === 'king') continue
+    const attackers = engine.attackers(square, opponent, engine.board.occupied).size()
+    const defenders = engine.attackers(square, side, engine.board.occupied).size()
+    if (attackers === 0 || defenders > 0) continue
+    pieces.push({
+      square: makeSquare(square),
+      piece: xiangqiPieceNames[piece.role] ?? piece.role,
+      value: xiangqiValues[piece.role] ?? 0,
+      attackers,
+      defenders,
+    })
+  }
+  return pieces.sort((a, b) => b.value - a.value).slice(0, 8)
+}
+
+function xiangqiTactics(engine: Xiangqi): BoardTactics {
+  const side = engine.turn
+  const opponent = side === 'red' ? 'black' : 'red'
+  const moves = getXiangqiMoves(engine).flatMap(uci => {
+    const parsed = parseUci(uci)
+    if (!parsed) return []
+    const piece = engine.board.get(parsed.from)
+    const captured = engine.board.get(parsed.to)
+    const next = engine.clone()
+    next.play(parsed)
+    const mate = next.isCheckmate()
+    const check = mate || next.isCheck()
+    const value = captured ? xiangqiValues[captured.role] ?? 0 : 0
+    const defenders = captured ? engine.attackers(parsed.to, opponent, engine.board.occupied).size() : 0
+    const attackerValue = piece ? xiangqiValues[piece.role] ?? 0 : 0
+    return [{
+      move: uci,
+      piece: piece ? xiangqiPieceNames[piece.role] ?? piece.role : '',
+      ...(captured ? { captured: xiangqiPieceNames[captured.role] ?? captured.role } : {}),
+      value,
+      ...(captured ? { defended: defenders > 0, defenders, netValue: value - (defenders > 0 ? attackerValue : 0) } : {}),
+      check,
+      mate,
+    } satisfies TacticalMove]
+  })
+  return {
+    inCheck: engine.isCheck(),
+    material: xiangqiMaterial(engine, side),
+    captures: sortCaptures(moves.filter(move => move.captured !== undefined), 12),
+    checks: sortTacticalMoves(moves.filter(move => move.check), 8),
+    mates: sortTacticalMoves(moves.filter(move => move.mate), 8),
+    promotions: [],
+    hanging: xiangqiHanging(engine, side, opponent),
+    opponentHanging: xiangqiHanging(engine, opponent, side),
+  }
 }
 
 function gomokuSnapshot(state: GomokuState): GameSnapshot {

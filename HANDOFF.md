@@ -3,9 +3,9 @@
 **更新日期：** 2026-11-28（Asia/Shanghai）  
 **工作区：** `E:\poject GO`  
 **当前分支：** `main`  
-**本轮状态：** 9 项改动已完成代码实现，完整门禁已在本机实跑通过（见第 2 节）。
+**本轮状态：** 10 项改动已完成代码实现，完整门禁已在本机实跑通过（见第 2 节）。
 
-## 1. 本轮 9 项修复
+## 1. 本轮 10 项修复
 
 ### 1.1 模型目录部分可用（Host + Client）
 
@@ -70,19 +70,31 @@
 
 - 触发：用户反馈“优化提示词，ai 太傻了”。原提示词只把 15×15 原始局面数组与最多 225 个合法点交给模型，没有指出“先看什么”，模型容易漏掉一步成五或对手活四。
 - 新增 `src/shared/ai-hints.ts`：`analyzeGomoku(board, side)` 对每个空点分别按己方/对手落子、沿四个方向统计连子长度与开放端，输出 `winningMoves`、`blockingMoves`、`openFourMoves`、`opponentOpenFourMoves`、`doubleThreatMoves`；候选按“自己成五 > 挡对手成五 > 活四 > 挡活四 > 冲四 > 活三 > 双威胁 > 眠三 > 活二 > 邻子数/中心”评分，取前 12 个写入提示词。
-- `buildMovePrompt()` 生成可读棋盘（列 A–O、行 15–1、●/○/·）、最近着法与棋谱、`tactical` 要点、`decisionOrder` 与排好序的 `candidates`；坐标说明明确 `move` 是 0 起始的“行,列”，A1 只用于阅读。国际象棋/中国象棋提示词也加入“先查自己一步将杀/得子，再查对手威胁，最后从合法着法选择”的顺序。
+- `buildMovePrompt()` 生成可读棋盘（列 A–O、行 15–1、●/○/·）、最近着法与棋谱、`tactical` 要点、`decisionOrder` 与排好序的 `candidates`；坐标说明明确 `move` 是 0 起始的“行,列”，A1 只用于阅读。国际象棋/中国象棋的提示词在本轮 1.10 中进一步扩展为带 `tactics` 摘要的决策顺序。
 - `guardGomokuReply()` 做最小本地兜底：己方存在一步成五而模型没走，改为走成五点；对手存在一步成五而模型没挡，改为封堵点；其余情况原样返回。没有实现完整五子棋引擎，活四/双威胁仍由模型在候选里判断，避免把启发式当成规则真值。
 - `src/index.ts`：`MOVE_SYSTEM` 加入强制战术检查步骤；删除只输出 JSON 的旧 `movePrompt`；`/move` 改用 `prepared.prompt`，解析后按 `prepared.gomoku` 兜底再返回。
 - 新增 `test/ai-hints.test.ts` 8 个用例：己方四连/对手四连的成五与封堵识别、活四、提示词中的棋盘与决策顺序、两种兜底改写、无威胁时不改写、空盘候选中心点。
 - 已知边界：候选评分是启发式，不保证棋力；本次只消除“漏掉一步成五/必挡”这一类明显失误。若仍嫌弱，下一步可加入对手双活三/活四的强制防守搜索或接入专用五子棋引擎。
+
+### 1.10 国际象棋/中国象棋战术摘要（Host + 提示词）
+
+- 触发：五子棋提示词改造后，用户要求“把象棋和国际象棋也改一下”。此前两种棋只把 FEN 与合法着法交给模型，模型容易漏掉一步将杀、被将军或明显得子机会。
+- 新增数据：`TacticalMove`（move、san、piece、captured、value、defended、defenders、netValue、check、mate、promotion）、`HangingPiece`（square、piece、value、attackers、defenders）、`BoardTactics`（inCheck、material、captures、checks、mates、promotions、hanging、opponentHanging）；`GameSnapshot.tactics` 为可选字段，五子棋不计算。
+- 国际象棋：用 chess.js 的 `moves({verbose:true})` 与 `new Chess(move.after)` 逐个验证将杀/将军；`attackers()` 统计目标格攻防数量，目标有保护时 `netValue = 目标价值 - 出手棋子价值`，无保护时按目标价值计。悬子定义为“被对方攻击且无己方保护”，排除王。
+- 中国象棋：用 elephantops 的 `getXiangqiMoves`、`clone().play()`、`isCheckmate()/isCheck()` 与 `attackers()` 做同样计算；吃子价值在 clone/play 之前读取，悬子排除将/帅。
+- 子力值：国际象棋 p1/n3/b3/r5/q9/k0；中国象棋 兵1/炮4.5/车9/马4/象2/士2/将0。
+- 提示词：非五子棋的 payload 增加 `tacticalNote`、`tactics` 与 `candidates`；候选只取“将杀 → 升变 → 净得子吃子 → 将军”，每项带 netValue；`decisionOrder` 明确“净得子优先、负 netValue 不贪吃、己方悬子先自救、不为将军送子”。没有 `tactics` 的手工 snapshot 继续使用原通用决策顺序。
+- `MOVE_SYSTEM` 增加战术字段核对要求；真正落子仍必须逐字匹配 `legalMoves`/`candidates`。
+- 新增 `test/tactics.test.ts` 4 个用例：学者将杀（含 Qh4#）、国际象棋悬子与子力差、中国象棋开局亏损吃子标记（b3b10，netValue -0.5）且不进入候选、中国象棋被将军局面。
+- 已知边界：这是“一手战术摘要”，不是完整搜索/评估引擎；不做多步交换搜索，netValue 是粗略值，最终仍由模型在合法着法中选择。
 
 ## 2. 验证结果（2026-11-28 实跑）
 
 | 门禁 | 命令 | 结果 |
 | --- | --- | --- |
 | 类型检查 | `node node_modules/typescript/bin/tsc --noEmit -p tsconfig.json` | 通过（exit 0） |
-| 单元/集成测试 | `node node_modules/vitest/vitest.mjs run` | 7 个文件 51 个用例全部通过（client-bundle 1、board-zoom 6、ai-hints 8、model-selection 4、pieces 4、games 9、host 19） |
-| 构建 | `node scripts/build.mjs` | 通过；Host `lib/index.js` 40.02 kB（40,015 bytes），Client `lib/client.js` 349.14 kB（349,292 bytes，minified，含内嵌贴图与背景） |
+| 单元/集成测试 | `node node_modules/vitest/vitest.mjs run` | 8 个文件 55 个用例全部通过（client-bundle 1、ai-hints 8、board-zoom 6、model-selection 4、pieces 4、tactics 4、games 9、host 19） |
+| 构建 | `node scripts/build.mjs` | 通过；Host `lib/index.js` 48.84 kB（48,837 bytes），Client `lib/client.js` 351.94 kB（352,095 bytes，minified，含内嵌贴图与背景） |
 | 插件静态自检 | `node C:\Users\Administrator\.dsh\skills\dsh-plugin-dev\scripts\check-plugin.mjs --plugin "E:\poject GO"` | 通过 ✅（1 条 `engines` 根字段提醒为脚本误报，真实版本约束在 `dsh.engines.dsh`） |
 | frozen lockfile | `pnpm install --frozen-lockfile --lockfile-only --offline --config.node-linker=hoisted` | 通过（pnpm 11.28.5，lockfile 与 package.json 一致） |
 | 打包内容 | `pnpm pack --dry-run --config.node-linker=hoisted` | 通过（exit 0）；tarball 含 lib 入口/声明、cordis.patch.yml、LICENSE、THIRD-PARTY-NOTICES.md、src（含 artwork.ts/pieces.ts）、scripts |
@@ -98,6 +110,7 @@
 - 普通滚轮不被棋盘拦截，面板自身 `overflow-y:auto`，可上下滚动；只有 Ctrl/⌘ + 滚轮进入缩放分支。
 - 默认模型偏好出现在 `/models` 响应；`currentSelection()` 抛错时仍返回模型；provider 失败详情保留 code/status/message；Client 选择逻辑与同名标签（`test/model-selection.test.ts`）。
 - 五子棋提示词包含可读棋盘、决策顺序、战术要点与排序候选；己方/对手一步成五都能被识别并兜底；无即时威胁时不改写模型选择；空盘候选落在中心（`test/ai-hints.test.ts`）。
+- 国际象棋/中国象棋会识别一步将杀、将军、净得子与悬子；亏损吃子标记 netValue 且不进入候选，被将军时 inCheck 为 true（`test/tactics.test.ts`）。
 
 未在此环境完成的验证：
 
@@ -126,3 +139,4 @@
 2. GitHub 发布需用户先完成安全认证并提供仓库/remote；在此之前保持本地开发目录安装（`dsh plugin --profile desktop add "link:E:/poject GO"`）。
 3. 如需发布 npm 包，确认 `dsh.engines.dsh` 版本范围与目标 DSH 一致后再 `pnpm publish`。
 4. 五子棋再与 AI 打一局，重点看 AI 是否会在己方/对手一步成五时立即走/挡，以及是否处理活四/双威胁；提示词与排序候选在 `src/shared/ai-hints.ts`，若要更强可继续加双活三防守搜索或接入专用五子棋引擎。
+5. 国际象棋/中国象棋各开一局实测，重点看 AI 是否先走一步将杀、被将军时是否解将、是否避免用大子吃有保护的小子；战术摘要逻辑在 `src/shared/games.ts` 与 `src/shared/ai-hints.ts`，如需更强可接入 Stockfish/Pikafish 等引擎只读评估。
