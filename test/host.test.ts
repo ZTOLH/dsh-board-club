@@ -17,7 +17,7 @@ interface FakeContext {
   setProviders: (items: Array<{ id: string; name: string }>) => void
 }
 
-function createFakeHost(options: { providerCount?: number; reject?: boolean; conflict?: string; failedProviders?: string[] } = {}): FakeContext {
+function createFakeHost(options: { providerCount?: number; reject?: boolean; conflict?: string; failedProviders?: string[]; defaultModel?: { provider: string; model: string }; defaultModelError?: boolean; noDefaultModel?: boolean } = {}): FakeContext {
   const routes = new Map<string, WebRoute>()
   const listeners = new Map<string, Set<() => void>>()
   const cleanups: Array<() => void> = []
@@ -61,6 +61,14 @@ function createFakeHost(options: { providerCount?: number; reject?: boolean; con
       setStream(factory: (signal?: AbortSignal) => AsyncIterable<unknown>) { onPrepareCall = factory },
       setProviders(items: Array<{ id: string; name: string }>) { providers.splice(0, providers.length, ...items) },
     },
+    ...(options.noDefaultModel ? {} : {
+      agentDefaultModel: {
+        currentSelection() {
+          if (options.defaultModelError) throw new Error('default-model-unavailable')
+          return options.defaultModel ?? { provider: 'provider-0', model: 'model-1' }
+        },
+      },
+    }),
     on(name: string, listener: () => void) {
       const entries = listeners.get(name) ?? new Set()
       entries.add(listener)
@@ -116,7 +124,7 @@ describe('Host HTTP routes', () => {
     await withServer(host, async origin => {
       const response = await fetch(`${origin}/api/board-club/models`)
       expect(response.status).toBe(200)
-      expect(await response.json()).toEqual({ models: [{ provider: 'provider-0', providerName: 'Provider 0', id: 'model-1', name: 'Model One' }], complete: true })
+      expect(await response.json()).toEqual({ models: [{ provider: 'provider-0', providerName: 'Provider 0', id: 'model-1', name: 'Model One' }], complete: true, preferred: { provider: 'provider-0', model: 'model-1' } })
       expect((await fetch(`${origin}/api/board-club/models/extra`)).status).toBe(404)
     })
     expect(host.routes.size).toBe(0)
@@ -228,9 +236,33 @@ describe('Host HTTP routes', () => {
       expect(host.requestCount).toBe(1)
       const forced = await fetch(`${origin}/api/board-club/models?refresh=1`)
       expect(forced.status).toBe(200)
-      expect(await forced.json()).toEqual({ models: [{ provider: 'provider-0', providerName: 'Provider 0', id: 'model-1', name: 'Model One' }], complete: true })
+      expect(await forced.json()).toEqual({ models: [{ provider: 'provider-0', providerName: 'Provider 0', id: 'model-1', name: 'Model One' }], complete: true, preferred: { provider: 'provider-0', model: 'model-1' } })
       expect(host.requestCount).toBe(2)
     })
+  })
+
+  it('uses the host default model as the catalog preference', async () => {
+    const host = createFakeHost({ providerCount: 2, defaultModel: { provider: 'provider-1', model: 'model-1' } })
+    await withServer(host, async origin => {
+      const response = await fetch(`${origin}/api/board-club/models`)
+      expect(response.status).toBe(200)
+      const body = await response.json() as { preferred?: { provider: string; model: string }; models: unknown[] }
+      expect(body.preferred).toEqual({ provider: 'provider-1', model: 'model-1' })
+      expect(body.models).toHaveLength(2)
+    })
+  })
+
+  it('keeps serving models when the default-model service is missing or fails', async () => {
+    for (const options of [{ noDefaultModel: true }, { defaultModelError: true }]) {
+      const host = createFakeHost(options)
+      await withServer(host, async origin => {
+        const response = await fetch(`${origin}/api/board-club/models`)
+        expect(response.status).toBe(200)
+        const body = await response.json() as { preferred?: unknown; models: unknown[] }
+        expect(body.preferred).toBeUndefined()
+        expect(body.models).toHaveLength(1)
+      })
+    }
   })
 
   it('accepts a model that exists in a partial catalog', async () => {
@@ -269,11 +301,11 @@ describe('Host HTTP routes', () => {
     const host = createFakeHost()
     const initial = snapshotGame(createGameState('chess'))
     const payload = { game: 'chess', provider: 'provider-0', model: 'model-1', position: initial.position, history: [], legalMoves: initial.legalMoves }
-    host.setStream(() => (async function* () { yield { type: 'finish', reason: { kind: 'error', failure: { code: 'AUTH', message: 'invalid api key' } } } })())
+    host.setStream(() => (async function* () { yield { type: 'finish', reason: { kind: 'error', failure: { code: 'AUTH', status: 401, message: 'invalid api key' } } } })())
     await withServer(host, async origin => {
       const response = await fetch(`${origin}/api/board-club/move`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) })
       expect(response.status).toBe(502)
-      expect(await response.json()).toEqual({ error: 'model-call-failed', detail: 'model-finish-error (AUTH)' })
+      expect(await response.json()).toEqual({ error: 'model-call-failed', detail: 'model-finish-error (AUTH 401): invalid api key' })
     })
   })
 

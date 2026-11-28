@@ -6,8 +6,9 @@ import type {} from '@deepseek-ai/dsh-client-ui-slots'
 import type {} from '@deepseek-ai/dsh-client-ui-layout/client'
 import type {} from '@deepseek-ai/dsh-client-ui-sidebar/client'
 import { createGameState, playGameMove, snapshotGame, undoGameMove, type GameSnapshot, type GameStateHandle } from '../shared/games.js'
-import { API_PREFIX, GAME_LABELS, PANEL_ID, type GameId, type ModelOption, type ReviewReply } from '../shared/protocol.js'
-import { accumulateWheelZoom, BOARD_ZOOM_STEP, clampBoardZoom, DEFAULT_BOARD_ZOOM, MAX_BOARD_ZOOM, MIN_BOARD_ZOOM, stepBoardZoom, wheelDeltaPixels } from './board-zoom.js'
+import { API_PREFIX, GAME_LABELS, PANEL_ID, type GameId, type ModelCatalogResponse, type ModelOption, type ModelPreference, type ReviewReply } from '../shared/protocol.js'
+import { accumulateWheelZoom, BOARD_ZOOM_STEP, clampBoardZoom, DEFAULT_BOARD_ZOOM, MAX_BOARD_ZOOM, MIN_BOARD_ZOOM, stepBoardZoom } from './board-zoom.js'
+import { buildModelLabels, selectModel } from './model-selection.js'
 
 export const name = 'dsh-board-club'
 export const inject = ['slots']
@@ -33,18 +34,24 @@ async function readJson<T>(response: Response): Promise<T> {
       'invalid-review-request': '棋谱不足，暂时无法复盘。',
       'request-failed': '模型请求失败，请稍后重试。',
     }
-    const text = message[error] ?? '请求失败，请稍后重试。'
+    const authFailure = ['AUTH', 'MISSING_CREDENTIAL', 'INVALID_CREDENTIAL', 'ACCOUNT_SIGN_IN_REQUIRED', 'ACCOUNT_TOKEN_INVALID'].some(code => detail.includes(code))
+    const text = authFailure ? '模型鉴权失败：当前模型的提供方凭据不可用。请在 DSH 设置中检查登录或 API Key，或切换 AI 模型。' : message[error] ?? '请求失败，请稍后重试。'
     throw new Error(detail ? `${text}（${detail}）` : text)
   }
   return body as T
 }
 
-interface ModelCatalogResponse { models: ModelOption[]; complete: boolean }
+function parsePreferred(value: unknown): ModelPreference | undefined {
+  if (typeof value !== 'object' || value === null) return undefined
+  const item = value as Partial<ModelPreference>
+  return typeof item.provider === 'string' && typeof item.model === 'string' ? { provider: item.provider, model: item.model } : undefined
+}
 
 async function loadModels(signal: AbortSignal, refresh = false): Promise<ModelCatalogResponse> {
   const query = refresh ? '?refresh=1' : ''
   const response = await fetch(`${CLIENT_API_PREFIX}/models${query}`, { headers: { accept: 'application/json' }, cache: 'no-store', signal })
-  const data = await readJson<{ models: unknown; complete?: unknown }>(response)
+  const data = await readJson<{ models: unknown; complete?: unknown; preferred?: unknown }>(response)
+  const preferred = parsePreferred(data.preferred)
   return {
     models: Array.isArray(data.models) ? data.models.filter((item): item is ModelOption => {
       if (typeof item !== 'object' || item === null) return false
@@ -52,6 +59,7 @@ async function loadModels(signal: AbortSignal, refresh = false): Promise<ModelCa
       return typeof model.provider === 'string' && typeof model.providerName === 'string' && typeof model.id === 'string' && typeof model.name === 'string'
     }) : [],
     complete: data.complete !== false,
+    ...(preferred ? { preferred } : {}),
   }
 }
 
@@ -101,6 +109,7 @@ function BoardClubPage(): ReactNode {
   const requestControllerRef = useRef<AbortController | null>(null)
 
   const activeModel = useMemo(() => models.find(item => `${item.provider}\0${item.id}` === selectedModel), [models, selectedModel])
+  const modelLabels = useMemo(() => buildModelLabels(models), [models])
   const isHumanTurn = useMemo(() => {
     const firstLabels: Record<GameId, string> = { chess: '白方', xiangqi: '红方', gomoku: '黑方' }
     return side === 'first' ? snapshot.turn === firstLabels[game] : snapshot.turn !== firstLabels[game]
@@ -122,7 +131,7 @@ function BoardClubPage(): ReactNode {
       if (controller.signal.aborted || modelRequestIdRef.current !== requestId) return
       setModels(items.models)
       setModelCatalogPartial(!items.complete)
-      setSelectedModel(current => items.models.some(item => `${item.provider}\0${item.id}` === current) ? current : items.models[0] ? `${items.models[0].provider}\0${items.models[0].id}` : '')
+      setSelectedModel(current => selectModel(items.models, current, items.preferred))
       setError(items.models.length ? '' : '没有发现已配置的可用模型，请在 DSH 设置中启用一个模型。')
     }).catch(reason => {
       if (!controller.signal.aborted && modelRequestIdRef.current === requestId) { setModelCatalogPartial(false); setError(reason instanceof Error ? reason.message : '无法读取模型目录。') }
@@ -288,37 +297,25 @@ function BoardClubPage(): ReactNode {
     const wrap = boardWrapRef.current
     if (!wrap) return
     let accumulated = 0
-    const scrollPage = (deltaY: number) => {
-      let node = wrap.parentElement
-      while (node && node !== document.body) {
-        const overflowY = getComputedStyle(node).overflowY
-        if ((overflowY === 'auto' || overflowY === 'scroll') && node.scrollHeight > node.clientHeight + 1) {
-          node.scrollTop += deltaY
-          return
-        }
-        node = node.parentElement
-      }
-      window.scrollBy(0, deltaY)
-    }
     const onWheel = (event: WheelEvent) => {
-      const pixels = wheelDeltaPixels(event.deltaY, event.deltaMode)
-      if (pixels === 0) return
+      // A plain wheel belongs to the page and the scroll container. Only the
+      // explicit zoom gesture is intercepted so the board never traps scrolling.
+      if (!event.ctrlKey && !event.metaKey) {
+        accumulated = 0
+        return
+      }
+      if (event.deltaY === 0) return
       event.preventDefault()
-      if (event.shiftKey) {
-        accumulated = 0
-        scrollPage(pixels)
-        return
-      }
-      const zoom = boardZoomRef.current
-      if ((pixels < 0 && zoom >= MAX_BOARD_ZOOM) || (pixels > 0 && zoom <= MIN_BOARD_ZOOM)) {
-        accumulated = 0
-        scrollPage(pixels)
-        return
-      }
       const wheel = accumulateWheelZoom(accumulated, event.deltaY, event.deltaMode)
       accumulated = wheel.accumulated
       if (wheel.steps === 0) return
-      setBoardZoom(current => clampBoardZoom(current + wheel.steps * BOARD_ZOOM_STEP))
+      const zoom = boardZoomRef.current
+      const next = clampBoardZoom(zoom + wheel.steps * BOARD_ZOOM_STEP)
+      if (next === MIN_BOARD_ZOOM || next === MAX_BOARD_ZOOM) accumulated = 0
+      if (next !== zoom) {
+        boardZoomRef.current = next
+        setBoardZoom(next)
+      }
     }
     wrap.addEventListener('wheel', onWheel, { passive: false })
     return () => wrap.removeEventListener('wheel', onWheel)
@@ -418,7 +415,7 @@ function BoardClubPage(): ReactNode {
           <span className="bc-zoom-value" aria-live="polite">{boardZoomPercent}%</span>
           <button type="button" className="bc-button" onClick={zoomIn} disabled={boardZoom >= MAX_BOARD_ZOOM} aria-label="放大棋盘">＋</button>
           <button type="button" className="bc-button" onClick={resetBoardZoom} disabled={boardZoom === DEFAULT_BOARD_ZOOM}>重置缩放</button>
-          <span className="bc-zoom-hint">滚轮缩放 · Shift+滚轮滚动</span>
+          <span className="bc-zoom-hint">滚轮滚动 · Ctrl/⌘ + 滚轮缩放</span>
         </div>
         <div className="bc-board-wrap" ref={boardWrapRef}><div ref={boardRef} tabIndex={-1} className="bc-board" role="grid" aria-label={`${GAME_LABELS[game]}棋盘，共${snapshot.board.length}行${boardColumns}列`} aria-rowcount={snapshot.board.length} aria-colcount={boardColumns} style={boardStyle}>
           {snapshot.board.map((row, rowIndex) => <div className="bc-row" role="row" key={`row-${rowIndex}`} style={rowStyle}>{row.map((cell, colIndex) => {
@@ -437,7 +434,7 @@ function BoardClubPage(): ReactNode {
           <select id="bc-model" className="bc-select" value={selectedModel} onChange={event => { setSelectedModel(event.target.value); setError('') }} disabled={loadingModels || busy || !models.length}>
             {loadingModels && <option value="">正在读取模型…</option>}
             {!loadingModels && !models.length && <option value="">暂无可用模型</option>}
-            {models.map(item => <option key={`${item.provider}-${item.id}`} value={`${item.provider}\0${item.id}`}>{item.name} · {item.providerName}</option>)}
+            {models.map((item, index) => <option key={`${item.provider}-${item.id}`} value={`${item.provider}\0${item.id}`}>{modelLabels[index] ?? `${item.name} · ${item.providerName}`}</option>)}
           </select>
           {!loadingModels && modelCatalogPartial && <div className="bc-partial" role="status">模型目录部分可用：个别提供方读取失败或超时，已列出可用模型。<button type="button" className="bc-button" onClick={retryModels} disabled={loadingModels || busy}>重新扫描</button></div>}
           <label className="bc-label" htmlFor="bc-side">执棋方</label>

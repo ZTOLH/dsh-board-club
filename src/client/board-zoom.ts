@@ -36,8 +36,9 @@ export interface WheelZoomAccumulation {
 }
 
 /**
- * Accumulate wheel travel so high-resolution trackpads zoom at a steady rate
- * instead of one step per event. Scrolling up (negative deltaY) zooms in.
+ * Accumulate Ctrl/⌘ + wheel travel so high-resolution trackpads zoom at a
+ * steady rate instead of one step per event. Scrolling up zooms in; a plain
+ * wheel is left to the browser so it scrolls the page.
  */
 export function accumulateWheelZoom(accumulated: number, deltaY: number, deltaMode = 0): WheelZoomAccumulation {
   const base = Number.isFinite(accumulated) ? accumulated : 0

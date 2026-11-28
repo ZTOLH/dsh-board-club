@@ -24,6 +24,16 @@ export interface ModelOption {
   id: string
   name: string
 }
+/** The provider/model the host opens for a new agent, used as the panel default. */
+export interface ModelPreference {
+  provider: string
+  model: string
+}
+export interface ModelCatalogResponse {
+  models: ModelOption[]
+  complete: boolean
+  preferred?: ModelPreference
+}
 export interface AiReply {
   move?: string
   explanation: string

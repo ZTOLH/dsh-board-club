@@ -3,11 +3,13 @@ import type { IncomingMessage, ServerResponse } from 'node:http'
 import type { WebRoute } from '@deepseek-ai/dsh-host-webserver'
 import type { LlmModelInfo, LlmProviderInfo, GenerateOptions, StreamChunk } from '@deepseek-ai/dsh-llm'
 import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import { API_PREFIX, GAME_LABELS, type AiReply, type GameId, type ModelOption, type MoveRequest, type ReviewReply, type ReviewRequest } from './shared/protocol.js'
+import { API_PREFIX, GAME_LABELS, type AiReply, type GameId, type ModelOption, type ModelPreference, type MoveRequest, type ReviewReply, type ReviewRequest } from './shared/protocol.js'
 import { createGameState, playGameMove, snapshotGame } from './shared/games.js'
 
 export const name = 'dsh-board-club'
-export const inject = ['webServer', 'connection', 'llm']
+// agentDefaultModel is a core DSH 0.2.2-rc.5 service (dsh-agent-default-model).
+// The read stays defensive so a broken selection cannot fail the catalog route.
+export const inject = ['webServer', 'connection', 'llm', 'agentDefaultModel']
 
 interface ConnectionService {
   requestRejection(request: { readonly headers: IncomingMessage['headers'] }): 401 | 403 | undefined
@@ -17,10 +19,14 @@ interface LlmService {
   listModels(provider: string): Promise<LlmModelInfo[]>
   prepareCall(config: { provider: string; model: string }, signal?: AbortSignal): Promise<{ config: GenerateOptions; stream(options: GenerateOptions): AsyncIterable<StreamChunk> }>
 }
+interface AgentDefaultModelService {
+  currentSelection(): { provider: string; model: string } | undefined
+}
 type RuntimeContext = Context & {
   webServer: { register(route: WebRoute): () => void }
   connection: ConnectionService
   llm: LlmService
+  agentDefaultModel: AgentDefaultModelService
 }
 const MAX_BODY_BYTES = 64 * 1024
 const MAX_TEXT = 12_000
@@ -227,6 +233,21 @@ function refreshModelCatalog(): void {
   modelCatalogPending = undefined
 }
 
+/**
+ * The model DSH itself opens for a new agent. Reading it from the host service
+ * keeps the panel aligned with the route the user actually signed in to; a
+ * failing service only omits the preference instead of breaking the board.
+ */
+function preferredModel(ctx: RuntimeContext): ModelPreference | undefined {
+  try {
+    const selection = ctx.agentDefaultModel.currentSelection()
+    if (!selection || !text(selection.provider, 160) || !text(selection.model, 240)) return undefined
+    return { provider: selection.provider, model: selection.model }
+  } catch {
+    return undefined
+  }
+}
+
 async function models(ctx: RuntimeContext): Promise<{ value: ModelOption[]; complete: boolean }> {
   for (let attempt = 0; attempt < 3; attempt++) {
     if (modelCatalogCache && modelCatalogCache.expires > Date.now()) return { value: modelCatalogCache.value, complete: modelCatalogCache.complete }
@@ -277,6 +298,13 @@ function failureDetail(reason: unknown): string {
   return raw.replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 200)
 }
 
+/** Preserve the provider's own status and message so the panel can explain an AUTH failure. */
+function modelFinishDetail(kind: string, failure?: { code: string; status?: number; message?: string }): string {
+  if (!failure) return `model-finish-${kind}`
+  const status = failure.status === undefined ? '' : ` ${failure.status}`
+  return `model-finish-${kind} (${failure.code}${status})${failure.message ? `: ${failure.message}` : ''}`
+}
+
 async function complete(ctx: RuntimeContext, provider: string, model: string, system: string, user: string, signal: AbortSignal): Promise<string> {
   // Sampling controls belong to the prepared call: the DSH LLM layer dispatches
   // exactly the config it resolved, so overriding maxTokens/temperature here
@@ -290,18 +318,25 @@ async function complete(ctx: RuntimeContext, provider: string, model: string, sy
   })
   let output = ''
   let finishKind: string | undefined
-  let finishFailure: string | undefined
+  let finishFailure: { code: string; status?: number; message?: string } | undefined
   for await (const chunk of stream) {
     if (chunk.type === 'text-delta') {
       if (chunk.text.length > MAX_OUTPUT - output.length) throw new Error('model-output-too-large')
       output += chunk.text
     } else if (chunk.type === 'finish') {
       finishKind = chunk.reason.kind
-      if (chunk.reason.kind === 'error' || chunk.reason.kind === 'aborted') finishFailure = chunk.reason.failure.code
-      if (finishKind !== 'stop') throw new Error(`model-finish-${finishKind}${finishFailure ? ` (${finishFailure})` : ''}`)
+      if (chunk.reason.kind === 'error' || chunk.reason.kind === 'aborted') {
+        const failure = chunk.reason.failure
+        finishFailure = {
+          code: failure.code,
+          ...(failure.status === undefined ? {} : { status: failure.status }),
+          ...(failure.message ? { message: failure.message } : {}),
+        }
+      }
+      if (finishKind !== 'stop') throw new Error(modelFinishDetail(finishKind, finishFailure))
     }
   }
-  if (finishKind !== 'stop') throw new Error(`model-finish-${finishKind ?? 'missing'}`)
+  if (finishKind !== 'stop') throw new Error(modelFinishDetail(finishKind ?? 'missing', finishFailure))
   return output.trim()
 }
 
@@ -389,7 +424,8 @@ export function apply(context: Context): void {
         if (requestUrl.searchParams.has('refresh')) refreshModelCatalog()
         const catalog = await models(ctx)
         if (!catalog.complete && catalog.value.length === 0) throw new RequestFailure(503, 'model-catalog-unavailable')
-        if (!signal.aborted) sendJson(res, 200, { models: catalog.value, complete: catalog.complete })
+        const preferred = preferredModel(ctx)
+        if (!signal.aborted) sendJson(res, 200, { models: catalog.value, complete: catalog.complete, ...(preferred ? { preferred } : {}) })
       }),
       jsonRoute(ctx, `${base}/move`, async (req, res, controller) => {
         const signal = controller.signal
