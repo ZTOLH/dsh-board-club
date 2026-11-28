@@ -3,9 +3,9 @@
 **更新日期：** 2026-11-28（Asia/Shanghai）  
 **工作区：** `E:\poject GO`  
 **当前分支：** `main`  
-**本轮状态：** 7 项改动已完成代码实现，完整门禁已在本机实跑通过（见第 2 节）。
+**本轮状态：** 8 项改动已完成代码实现，完整门禁已在本机实跑通过（见第 2 节）。
 
-## 1. 本轮 7 项修复
+## 1. 本轮 8 项修复
 
 ### 1.1 模型目录部分可用（Host + Client）
 
@@ -55,16 +55,28 @@
 - 滚动修复：`.bc-page` 从 `min-height:100%` 改为 `height:100%; min-height:0; overflow-y:auto; overscroll-behavior:contain`，面板成为独立纵向滚动容器；普通滚轮本来就已不 `preventDefault`，现在即使 DSH 外层容器是 `overflow:hidden` 也不会被截断。仅 Ctrl/⌘ + 滚轮仍缩放棋盘。
 - 测试加固：假 LLM 的 `prepareCall` 现在真正执行 `configure` 回调，并把解析后的配置记录到 `host.configs`；新增“走子请求 low 推理档位 + 温度 0.35”和“路由没有 low 档位时保持默认”两个用例，未来采样配置回归会被抓住。
 
+### 1.8 中国象棋视觉皮肤（贴图棋子 + 宣纸背景）
+
+- 用户提供 14 枚红黑棋子贴图（红排 帅/仕/相/马/车/炮/兵，黑排 将/士/象/马/车/炮/卒）。按源图像素边界裁出 14 个圆形棋子，生成 7×2、每格 224px 的雪碧图；对最外圈做白底 matte，减轻贴图白边。
+- 使用 DSH 图像生成得到一张 1536×1024 的宣纸水墨背景（左侧远山、右侧竹叶、中部留白），缩为 1280×853 WebP 后嵌入。
+- 两个资产都以 data URL 形式写入新增的 `src/client/artwork.ts`（`PIECE_SHEET`、`PAGE_BACKGROUND`），Client bundle 自包含，不新增 Host 静态资源路由或外部请求。
+- 新增 `src/client/pieces.ts`：`pieceArtIndex(piece, color)` 将红黑 14 种棋子映射到雪碧图索引，`pieceArtPosition(index)` 计算 700%×200% 背景位置；空位、未知棋子和错色棋子返回 `-1`，继续显示原字符，不会破坏无贴图场景。
+- `src/client/index.tsx`：棋盘增加 `bc-xiangqi` 类，有子格渲染 `span.bc-piece-art` 并在无贴图时回退文字；CSS 增加木纹棋盘、宣纸背景、暖色卡片、楷体标题、金色上一步环和选中描边；CSS 变量 `--bc-zoom` 继续同时驱动棋盘宽度、列宽与棋子字号。
+- 新增 `test/pieces.test.ts` 4 个用例：14 种棋子映射、空/未知/错色回退、背景位置、data URL 完整性。
+- 体积变化：Client bundle 从 129.56 kB 增至 349.29 kB（图片以 base64 内嵌，gzip 约 208 kB）；如果后续更在意首屏体积，可把雪碧图降采样到 160px 或改为受鉴权保护的静态资源路由。
+- 视觉自检：用 headless Chrome 渲染 `.build/artwork/preview.png`（已 gitignore），确认木纹、贴图、背景与缩放控件正常；尚未在真实 DSH 面板中截图验证。
+
 ## 2. 验证结果（2026-11-28 实跑）
 
 | 门禁 | 命令 | 结果 |
 | --- | --- | --- |
 | 类型检查 | `node node_modules/typescript/bin/tsc --noEmit -p tsconfig.json` | 通过（exit 0） |
-| 单元/集成测试 | `node node_modules/vitest/vitest.mjs run` | 5 个文件 39 个用例全部通过（client-bundle 1、board-zoom 6、model-selection 4、games 9、host 19） |
-| 构建 | `node scripts/build.mjs` | 通过；Host `lib/index.js` 29.10 kB，Client `lib/client.js` 129.56 kB（minified） |
+| 单元/集成测试 | `node node_modules/vitest/vitest.mjs run` | 6 个文件 43 个用例全部通过（client-bundle 1、board-zoom 6、model-selection 4、pieces 4、games 9、host 19） |
+| 构建 | `node scripts/build.mjs` | 通过；Host `lib/index.js` 29.10 kB，Client `lib/client.js` 349.29 kB（minified，含内嵌贴图与背景） |
 | 插件静态自检 | `node C:\Users\Administrator\.dsh\skills\dsh-plugin-dev\scripts\check-plugin.mjs --plugin "E:\poject GO"` | 通过 ✅（1 条 `engines` 根字段提醒为脚本误报，真实版本约束在 `dsh.engines.dsh`） |
 | frozen lockfile | `pnpm install --frozen-lockfile --lockfile-only --offline --config.node-linker=hoisted` | 通过（pnpm 11.28.5，lockfile 与 package.json 一致） |
-| 打包内容 | `pnpm pack --dry-run` | 通过；tarball 含 lib 入口/声明、cordis.patch.yml、LICENSE、THIRD-PARTY-NOTICES.md、src、scripts |
+| 打包内容 | `pnpm pack --dry-run --config.node-linker=hoisted` | 通过（exit 0）；tarball 含 lib 入口/声明、cordis.patch.yml、LICENSE、THIRD-PARTY-NOTICES.md、src（含 artwork.ts/pieces.ts）、scripts |
+| 视觉预览 | Chrome headless 渲染 `.build/artwork/preview.html` | 通过（仅静态页面预览，非真实 DSH 面板） |
 
 门禁覆盖的关键行为：
 
@@ -78,7 +90,7 @@
 
 未在此环境完成的验证：
 
-- 真实 UI 交互（浏览器桥未连接）——需要重开 DSH 后在“棋友会”面板实测超时、滚轮滚动与缩放三处行为。
+- 真实 UI 交互（浏览器桥未连接）——需要重开 DSH 后在“棋友会”面板实测超时、滚轮滚动、缩放，以及中国象棋贴图/背景的实际渲染；静态预览只能验证 CSS 与贴图本身。
 - 对运行中的 Host 直接请求 `/api/board-club/models` 需要连接鉴权（返回 401），因此以 Host 集成测试代替。
 - 已安装 profile 通过 `link:E:/poject GO` 指向本目录；`lib/` 已重建，但 Electron 主进程在启动时加载 Host 代码，**需退出并重开 DSH** 才能生效（仅刷新页面只会更新 Client 面板）。
 
@@ -87,7 +99,7 @@
 - Node（绝对路径，v24.21.0）：
   `C:\Users\Administrator\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\node\bin\node.exe`
 - pnpm 11.28.5：`...\dependencies\pnpm\bin\pnpm.cjs`；本工作区在 exFAT 上，安装必须带 `--config.node-linker=hoisted`。
-- 运行 `pnpm pack --dry-run` / `prepack` 时，需要把上述 Node 目录加入 PATH，否则 `prepack` 里的 `node scripts/build.mjs` 找不到 `node`。
+- 运行 `pnpm pack --dry-run` / `prepack` 时，需要把上述 Node 目录加入 PATH，否则 `prepack` 里的 `node scripts/build.mjs` 找不到 `node`；在 exFAT 上直接跑 `pnpm pack --dry-run` 会因自动安装尝试创建 symlink 而报 `ERR_PNPM_EISDIR`，必须带 `--config.node-linker=hoisted`。
 - 类型检查/测试/构建建议用上述绝对路径 Node 直接调用，不依赖 PATH。
 - **不要修改 DSH 安装目录**（`D:\deep seek\resources\...`）；只改本工作区 `E:\poject GO`。
 - 本机 Git 为 MinGit：`C:\Users\Administrator\AppData\Local\MinGit\cmd\git.exe`，命令需带 `-c safe.directory='E:/poject GO'`。
@@ -99,6 +111,6 @@
 
 ## 5. 后续建议
 
-1. 退出并重开 DSH（Host 代码在启动时加载），打开“棋友会”面板实测：默认应选中 DSH 默认的 `deepseek-account/deepseek-flash`，先走一步 AI 应正常应招，不再出现 AUTH；长局（接近或超过 19 手）走子应在 90 秒内返回，不再报“模型响应超时”。若 provider 出现鉴权/额度/超时问题，错误提示会带上 code/status/message，可点“重试 AI”。同时确认模型下拉在部分 provider 失败时仍列出模型并显示提示、点击“刷新模型目录”能重新扫描、普通滚轮上下滚动页面、Ctrl/⌘+滚轮缩放棋盘与重置按钮正常。
+1. 退出并重开 DSH（Host 代码在启动时加载），打开“棋友会”面板实测：默认应选中 DSH 默认的 `deepseek-account/deepseek-flash`，先走一步 AI 应正常应招，不再出现 AUTH；长局（接近或超过 19 手）走子应在 90 秒内返回，不再报“模型响应超时”。若 provider 出现鉴权/额度/超时问题，错误提示会带上 code/status/message，可点“重试 AI”。同时确认模型下拉在部分 provider 失败时仍列出模型并显示提示、点击“刷新模型目录”能重新扫描、普通滚轮上下滚动页面、Ctrl/⌘+滚轮缩放棋盘与重置按钮正常。再切到中国象棋，确认木纹棋盘、红黑贴图棋子、宣纸背景和缩放下的棋子清晰度；若贴图白边或体积不可接受，再调整雪碧图分辨率或 matte。
 2. GitHub 发布需用户先完成安全认证并提供仓库/remote；在此之前保持本地开发目录安装（`dsh plugin --profile desktop add "link:E:/poject GO"`）。
 3. 如需发布 npm 包，确认 `dsh.engines.dsh` 版本范围与目标 DSH 一致后再 `pnpm publish`。
