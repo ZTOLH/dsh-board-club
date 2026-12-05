@@ -11,6 +11,23 @@ export type MoveRequest = {
   provider: string
   model: string
 }
+export type OpeningMoveStat = {
+  move: string
+  san?: string
+  count: number
+  white: number
+  draws: number
+  black: number
+}
+export type OpeningReference = {
+  source: 'Lichess Masters'
+  sourceUrl: 'https://database.lichess.org/'
+  sampleCount: number
+  match: 'exact-position'
+  currentSide: 'white' | 'black'
+  opening?: { eco: string; name: string }
+  moves: OpeningMoveStat[]
+}
 export type ReviewRequest = {
   game: GameId
   position: string

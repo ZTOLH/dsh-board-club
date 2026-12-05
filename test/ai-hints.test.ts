@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { analyzeGomoku, buildMovePrompt, guardGomokuReply, type GomokuBoard } from '../src/shared/ai-hints.js'
+import { createGameState, snapshotGame } from '../src/shared/games.js'
 import type { GameSnapshot } from '../src/shared/games.js'
+import type { OpeningReference } from '../src/shared/protocol.js'
 
 function emptyBoard(): GomokuBoard {
   return Array.from({ length: 15 }, () => Array<GomokuBoard[number][number]>(15).fill(null))
@@ -102,5 +104,41 @@ describe('gomoku prompt and safety net', () => {
     }
     const result = buildMovePrompt(request, snapshot(board))
     expect(result.gomoku?.candidates[0]?.move).toBe('7,7')
+  })
+})
+describe('opening reference prompt', () => {
+  const opening: OpeningReference = {
+    source: 'Lichess Masters',
+    sourceUrl: 'https://database.lichess.org/',
+    sampleCount: 1200,
+    match: 'exact-position',
+    currentSide: 'white',
+    opening: { eco: 'C20', name: 'King Pawn Game' },
+    moves: [
+      { move: 'e2e4', san: 'e4', count: 700, white: 400, draws: 150, black: 150 },
+      { move: 'd2d4', san: 'd4', count: 500, white: 250, draws: 100, black: 150 },
+    ],
+  }
+
+  it('adds master statistics only for chess', () => {
+    const chess = snapshotGame(createGameState('chess'))
+    const result = buildMovePrompt({
+      game: 'chess', position: chess.position, history: [], legalMoves: chess.legalMoves,
+      provider: 'p', model: 'm',
+    }, chess, opening)
+    expect(result.prompt).toContain('"openingReference"')
+    expect(result.prompt).toContain('Lichess Masters')
+    expect(result.prompt).toContain('e2e4')
+    expect(result.prompt).toContain('King Pawn Game')
+  })
+
+  it('does not inject chess statistics into a xiangqi prompt', () => {
+    const xiangqi = snapshotGame(createGameState('xiangqi'))
+    const result = buildMovePrompt({
+      game: 'xiangqi', position: xiangqi.position, history: [], legalMoves: xiangqi.legalMoves,
+      provider: 'p', model: 'm',
+    }, xiangqi, opening)
+    expect(result.prompt).not.toContain('openingReference')
+    expect(result.prompt).toContain('中国象棋')
   })
 })

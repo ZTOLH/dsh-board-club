@@ -1,4 +1,4 @@
-import { GAME_LABELS, type AiReply, type MoveRequest } from './protocol.js'
+import { GAME_LABELS, type AiReply, type MoveRequest, type OpeningReference } from './protocol.js'
 import type { BoardTactics, GameSnapshot, HangingPiece, TacticalMove } from './games.js'
 
 export type GomokuColor = 'black' | 'white'
@@ -302,7 +302,7 @@ function boardDecisionOrder(tactics: BoardTactics | undefined): string[] {
 }
 
 /** Build a compact, decision-oriented prompt payload from the verified position. */
-export function buildMovePrompt(request: MoveRequest, snapshot: GameSnapshot): MovePrompt {
+export function buildMovePrompt(request: MoveRequest, snapshot: GameSnapshot, opening?: OpeningReference): MovePrompt {
   if (request.game === 'gomoku') {
     const side: GomokuColor = snapshot.turn === '白方' ? 'white' : 'black'
     const hints = analyzeGomoku(gomokuBoardFromSnapshot(snapshot), side)
@@ -350,6 +350,7 @@ export function buildMovePrompt(request: MoveRequest, snapshot: GameSnapshot): M
     board: renderBoard(snapshot),
     lastMove: formatLastMove(snapshot),
     recentHistory: formatHistory(request.history, request.game),
+    ...(opening && request.game === 'chess' ? { openingReference: opening } : {}),
     ...(tactics ? {
       tacticalNote: 'materialBalance 为正值表示己方子力领先；hanging 是己方被攻击且无保护的棋子，opponentHanging 是对方被攻击且无保护的棋子；captures 中 defended 表示目标有保护，netValue 是吃子后的粗略净得子（目标价值减己方出手棋子价值）；notation 是给人看的着法名，真正落子必须用 move。',
       tactics: tacticalPayload(tactics),

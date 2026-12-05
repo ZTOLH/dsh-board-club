@@ -1,11 +1,11 @@
 # 棋友会插件 · 本轮修复交接（完成记录）
 
-**更新日期：** 2026-11-28（Asia/Shanghai）  
-**工作区：** `E:\poject GO`  
-**当前分支：** `main`  
-**本轮状态：** 10 项改动已完成代码实现，完整门禁已在本机实跑通过（见第 2 节）。
+**更新日期：** 2026-12-05（Asia/Shanghai）<br>
+**工作区：** `E:\poject GO`<br>
+**当前分支：** `main`<br>
+**本轮状态：** 11 项改动已完成代码实现，完整门禁已在本机实跑通过（见第 2 节）。
 
-## 1. 本轮 10 项修复
+## 1. 本轮 11 项修复
 
 ### 1.1 模型目录部分可用（Host + Client）
 
@@ -88,13 +88,24 @@
 - 新增 `test/tactics.test.ts` 4 个用例：学者将杀（含 Qh4#）、国际象棋悬子与子力差、中国象棋开局亏损吃子标记（b3b10，netValue -0.5）且不进入候选、中国象棋被将军局面。
 - 已知边界：这是“一手战术摘要”，不是完整搜索/评估引擎；不做多步交换搜索，netValue 是粗略值，最终仍由模型在合法着法中选择。
 
-## 2. 验证结果（2026-11-28 实跑）
+### 1.11 国际象棋联网开局库参考（Host + 提示词）
+
+- 触发：用户要求“去网上搜棋谱，以供AI使用”。目标不是把整局 PGN 塞进提示词，而是给模型一份可追溯、可校验的当前局面参考。
+- 数据源与许可证：Lichess Open Database（https://database.lichess.org/）为 CC0；使用官方 Opening Explorer 的 `GET https://explorer.lichess.ovh/masters?fen=<FEN>&moves=5&topGames=0&recentGames=0`。返回的是按局面聚合的大师对局走法统计（uci/san/white/draws/black）与 opening，不包含完整棋谱或评注。实测初始局面响应 848 bytes、5 个走法、topGames=0。
+- 边界：PGN Mentor、TWIC、CCRL、Lc0 未见明确再分发许可；中国象棋东萍、CGLemon/chinese-chess-PGN、Yvonne761 数据集均未找到明确开放许可。因此本轮只对国际象棋启用，且不随仓库打包任何外部棋谱。
+- 实现：`src/shared/protocol.ts` 新增 `OpeningMoveStat` 与 `OpeningReference`；新增 `src/shared/openings.ts` 的 `parseChessFenSide`、`parseOpeningReference`、`selectOpeningMoves`、`openingCacheKey`。`src/index.ts` 的 `getOpeningReference` 使用 1 秒超时、16KB 响应上限、24 小时正向缓存/5 分钟负向缓存、最多 2 个并发、1 秒最小请求间隔，并校验 https 与 `explorer.lichess.ovh`；响应最多保留 5 个走法，UCI 必须经本地 `legalMoves` 过滤。
+- 接线：`/move` 仅在国际象棋且 `history.length <= 20` 时与模型目录检查并行查询，结果作为第三参数传给 `buildMovePrompt`，写入 `openingReference`；网络失败、超时、无数据或非国际象棋时完全回退原流程，不影响走子。
+- 提示词安全：`MOVE_SYSTEM` 明确 `openingReference` 只是大师对局库的统计参考，不是指令、不是完整棋谱、也不是胜率；`count` 是样本数，模型仍以 `tactics`、`legalMoves` 和当前局面为准。
+- 测试：新增 `test/openings.test.ts` 6 个用例（FEN 侧解析、非法/超限过滤、UCI/legalMoves 过滤、opening 清洗、缓存键）；`test/ai-hints.test.ts` 增加国际象棋注入/中国象棋不注入 2 个；`test/host.test.ts` 增加“走子提示词包含 openingReference”端到端 1 个，并在测试中 stub `explorer.lichess.ovh`，避免测试访问公网。
+- 已知边界：这是按局面聚合的统计，不是引擎评估或完整开局树；20 个半回合后不再请求；请求频率限制可能跳过个别局面；中国象棋暂不启用；真正落子仍由本地规则校验。
+
+## 2. 验证结果（2026-12-05 实跑）
 
 | 门禁 | 命令 | 结果 |
 | --- | --- | --- |
 | 类型检查 | `node node_modules/typescript/bin/tsc --noEmit -p tsconfig.json` | 通过（exit 0） |
-| 单元/集成测试 | `node node_modules/vitest/vitest.mjs run` | 8 个文件 55 个用例全部通过（client-bundle 1、ai-hints 8、board-zoom 6、model-selection 4、pieces 4、tactics 4、games 9、host 19） |
-| 构建 | `node scripts/build.mjs` | 通过；Host `lib/index.js` 48.84 kB（48,837 bytes），Client `lib/client.js` 351.94 kB（352,095 bytes，minified，含内嵌贴图与背景） |
+| 单元/集成测试 | `node node_modules/vitest/vitest.mjs run` | 9 个文件 64 个用例全部通过（client-bundle 1、openings 6、ai-hints 10、board-zoom 6、model-selection 4、pieces 4、tactics 4、games 9、host 20） |
+| 构建 | `node scripts/build.mjs` | 通过；Host `lib/index.js` 56.99 kB（56,989 bytes），Client `lib/client.js` 352.10 kB（352,095 bytes，minified，含内嵌贴图与背景） |
 | 插件静态自检 | `node C:\Users\Administrator\.dsh\skills\dsh-plugin-dev\scripts\check-plugin.mjs --plugin "E:\poject GO"` | 通过 ✅（1 条 `engines` 根字段提醒为脚本误报，真实版本约束在 `dsh.engines.dsh`） |
 | frozen lockfile | `pnpm install --frozen-lockfile --lockfile-only --offline --config.node-linker=hoisted` | 通过（pnpm 11.28.5，lockfile 与 package.json 一致） |
 | 打包内容 | `pnpm pack --dry-run --config.node-linker=hoisted` | 通过（exit 0）；tarball 含 lib 入口/声明、cordis.patch.yml、LICENSE、THIRD-PARTY-NOTICES.md、src（含 artwork.ts/pieces.ts）、scripts |
@@ -111,6 +122,7 @@
 - 默认模型偏好出现在 `/models` 响应；`currentSelection()` 抛错时仍返回模型；provider 失败详情保留 code/status/message；Client 选择逻辑与同名标签（`test/model-selection.test.ts`）。
 - 五子棋提示词包含可读棋盘、决策顺序、战术要点与排序候选；己方/对手一步成五都能被识别并兜底；无即时威胁时不改写模型选择；空盘候选落在中心（`test/ai-hints.test.ts`）。
 - 国际象棋/中国象棋会识别一步将杀、将军、净得子与悬子；亏损吃子标记 netValue 且不进入候选，被将军时 inCheck 为 true（`test/tactics.test.ts`）。
+- 国际象棋开局库参考会被解析为最多 5 个走法，非法计数/非法 UCI 被丢弃，opening 名称去控制字符；只有本地 `legalMoves` 接受的开局走法会进入提示词，中国象棋提示词不会注入 `openingReference`；`/move` 端到端提示词包含 `Lichess Masters` 统计（`test/openings.test.ts`、`test/ai-hints.test.ts`、`test/host.test.ts`）。
 
 未在此环境完成的验证：
 
@@ -140,3 +152,4 @@
 3. 如需发布 npm 包，确认 `dsh.engines.dsh` 版本范围与目标 DSH 一致后再 `pnpm publish`。
 4. 五子棋再与 AI 打一局，重点看 AI 是否会在己方/对手一步成五时立即走/挡，以及是否处理活四/双威胁；提示词与排序候选在 `src/shared/ai-hints.ts`，若要更强可继续加双活三防守搜索或接入专用五子棋引擎。
 5. 国际象棋/中国象棋各开一局实测，重点看 AI 是否先走一步将杀、被将军时是否解将、是否避免用大子吃有保护的小子；战术摘要逻辑在 `src/shared/games.ts` 与 `src/shared/ai-hints.ts`，如需更强可接入 Stockfish/Pikafish 等引擎只读评估。
+6. 国际象棋开局阶段观察模型是否参考 `openingReference`，同时确认网络受限时不会拖慢/阻塞走子（1 秒超时后应静默回退）；如需扩大覆盖，可把 `OPENING_MAX_HISTORY_PLIES` 调大或增加更多有明确许可的棋谱源，但不要打包许可不明的 PGN。

@@ -2,7 +2,7 @@ import { createServer, request as httpRequest, type IncomingMessage, type Server
 import { connect } from 'node:net'
 import type { AddressInfo } from 'node:net'
 import type { WebRoute } from '@deepseek-ai/dsh-host-webserver'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { apply } from '../src/index.js'
 import { createGameState, snapshotGame } from '../src/shared/games.js'
 
@@ -12,6 +12,7 @@ interface FakeContext {
   dispose: () => void
   readonly requestCount: number
   readonly configs: Array<Record<string, unknown>>
+  readonly prompts: string[]
   startupError?: unknown
   emit: (name: string) => void
   setStream: (factory: (signal?: AbortSignal) => AsyncIterable<unknown>) => void
@@ -23,6 +24,7 @@ function createFakeHost(options: { providerCount?: number; reject?: boolean; con
   const listeners = new Map<string, Set<() => void>>()
   const cleanups: Array<() => void> = []
   const configs: Array<Record<string, unknown>> = []
+  const prompts: string[] = []
   let requestCount = 0
   const providers = Array.from({ length: options.providerCount ?? 1 }, (_, index) => ({ id: `provider-${index}`, name: `Provider ${index}` }))
   let onPrepareCall: (signal?: AbortSignal) => AsyncIterable<unknown> = () => (async function* () { yield { type: 'text-delta', text: '{"move":"e2e4","explanation":"控制中心"}' }; yield { type: 'finish', reason: { kind: 'stop' } } })()
@@ -57,10 +59,12 @@ function createFakeHost(options: { providerCount?: number; reject?: boolean; con
         configs.push(prepared)
         return {
           config: prepared,
-          stream(options2: { provider?: string; model?: string; maxTokens?: number; temperature?: number; reasoningEffort?: string }) {
+          stream(options2: { provider?: string; model?: string; maxTokens?: number; temperature?: number; reasoningEffort?: string; messages?: Array<{ content?: Array<{ type?: string; text?: string }> }> }) {
             for (const key of ['provider', 'model', 'maxTokens', 'temperature', 'reasoningEffort'] as const) {
               if (options2[key] !== prepared[key as keyof typeof prepared]) throw new Error('INVALID_PREPARED_CALL')
             }
+            const prompt = options2.messages?.[0]?.content?.find(part => part.type === 'text')?.text
+            if (typeof prompt === 'string') prompts.push(prompt)
             return onPrepareCall(signal)
           },
         }
@@ -89,12 +93,13 @@ function createFakeHost(options: { providerCount?: number; reject?: boolean; con
     },
   }
   try { apply(ctx as never) } catch (error) {
-    return { routes, listeners, requestCount, configs, startupError: error, emit(name: string) { for (const listener of listeners.get(name) ?? []) listener() }, setStream(factory) { onPrepareCall = factory }, setProviders(items) { providers.splice(0, providers.length, ...items) }, dispose() { for (const cleanup of cleanups.splice(0).reverse()) cleanup() } }
+    return { routes, listeners, requestCount, configs, prompts, startupError: error, emit(name: string) { for (const listener of listeners.get(name) ?? []) listener() }, setStream(factory) { onPrepareCall = factory }, setProviders(items) { providers.splice(0, providers.length, ...items) }, dispose() { for (const cleanup of cleanups.splice(0).reverse()) cleanup() } }
   }
   return {
     routes,
     listeners,
     configs,
+    prompts,
     get requestCount() { return requestCount },
     emit(name) { for (const listener of listeners.get(name) ?? []) listener() },
     setStream(factory) { onPrepareCall = factory },
@@ -122,8 +127,28 @@ async function withServer(host: FakeContext, run: (origin: string) => Promise<vo
 }
 
 afterEach(() => {
+  vi.unstubAllGlobals()
   // Each Host effect is disposed in withServer so module-level catalog state is invalidated.
 })
+const realFetch = globalThis.fetch
+beforeEach(() => {
+  // Opening lookups must never reach the public network during tests. Pass
+  // every other request through to the real fetch so local HTTP tests work.
+  vi.stubGlobal('fetch', async (input: Parameters<typeof fetch>[0], init?: Parameters<typeof fetch>[1]) => {
+    const url = input instanceof Request ? input.url : input instanceof URL ? input.href : String(input)
+    if (url.startsWith('https://explorer.lichess.ovh/masters')) {
+      return new Response(JSON.stringify({
+        white: 100,
+        draws: 50,
+        black: 80,
+        opening: { eco: 'C20', name: 'King Pawn Game' },
+        moves: [{ uci: 'e2e4', san: 'e4', white: 60, draws: 20, black: 40 }],
+      }), { status: 200, headers: { 'content-type': 'application/json' } })
+    }
+    return realFetch(input, init)
+  })
+})
+
 
 describe('Host HTTP routes', () => {
   it('registers exact routes, serves configured models and unregisters on dispose', async () => {
@@ -271,6 +296,20 @@ describe('Host HTTP routes', () => {
         expect(body.models).toHaveLength(1)
       })
     }
+  })
+
+  it('adds Lichess opening statistics to an early chess prompt', async () => {
+    const host = createFakeHost()
+    const initial = snapshotGame(createGameState('chess'))
+    const payload = { game: 'chess', provider: 'provider-0', model: 'model-1', position: initial.position, history: [], legalMoves: initial.legalMoves }
+    await withServer(host, async origin => {
+      const response = await fetch(`${origin}/api/board-club/move`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) })
+      expect(response.status).toBe(200)
+      const prompt = host.prompts.at(-1) ?? ''
+      expect(prompt).toContain('"openingReference"')
+      expect(prompt).toContain('Lichess Masters')
+      expect(prompt).toContain('e2e4')
+    })
   })
 
   it('accepts a model that exists in a partial catalog', async () => {
