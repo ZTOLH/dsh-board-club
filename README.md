@@ -16,17 +16,20 @@
 
 ## 安装
 
-当前仓库尚未发布到 GitHub，请从本地开发目录安装：
+仓库已发布到 GitHub：[ZTOLH/dsh-board-club](https://github.com/ZTOLH/dsh-board-club)。目前尚未发布 npm 包，请从源码构建后安装：
+
+```sh
+git clone https://github.com/ZTOLH/dsh-board-club.git
+cd dsh-board-club
+pnpm install --config.node-linker=hoisted
+pnpm build
+dsh plugin --profile desktop add "link:<克隆目录的绝对路径>"
+```
+
+本机开发目录示例：
 
 ```sh
 dsh plugin --profile desktop add "link:E:/poject GO"
-```
-
-安装本地源码前需构建：
-
-```sh
-pnpm install --config.node-linker=hoisted
-pnpm build
 ```
 
 插件需要 DSH `0.2.2-rc.5` 或更新的 `0.2.x` 版本。初次使用前需在 DSH 设置中配置至少一个模型 provider 和模型。

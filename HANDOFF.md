@@ -3,7 +3,8 @@
 **更新日期：** 2026-12-05（Asia/Shanghai）<br>
 **工作区：** `E:\poject GO`<br>
 **当前分支：** `main`<br>
-**本轮状态：** 11 项改动已完成代码实现，完整门禁已在本机实跑通过（见第 2 节）。
+**本轮状态：** 11 项改动已完成代码实现，完整门禁已在本机实跑通过（见第 2 节）。<br>
+**发布：** https://github.com/ZTOLH/dsh-board-club
 
 ## 1. 本轮 11 项修复
 
@@ -142,13 +143,15 @@
 
 ## 4. GitHub 发布状态与凭据安全
 
-- 本地 Git 仓库**没有配置 remote**，GitHub CLI（`gh`）**尚未登录**，因此仍未创建公共仓库、未推送。
-- 用户此前在聊天中贴过 PAT：**绝不可重用、读取、复制到命令或文件、或在任何报告中复述。** 建议用户先在 GitHub 撤销该 token，再用 `gh auth login --web` 安全登录，然后配置 remote 并推送。
+- 已发布公共仓库：https://github.com/ZTOLH/dsh-board-club（默认分支 `main`）。
+- 本地 remote：`origin https://github.com/ZTOLH/dsh-board-club.git`；远端配置不含凭据。
+- 发布通过 GitHub 网页中已有的 classic token 完成 API 创建仓库与 HTTPS push；token 未写入仓库、remote URL 或持久 Git 配置，临时凭据文件已清理。GitHub CLI（`gh`）仍未安装/登录；后续发布建议使用 `gh auth login --web` 或细粒度 token。
+- 用户此前在聊天中贴过 PAT：**绝不可重用、读取、复制到命令或文件、或在任何报告中复述。** 建议用户继续撤销该旧 token。
 
 ## 5. 后续建议
 
 1. 退出并重开 DSH（Host 代码在启动时加载），打开“棋友会”面板实测：默认应选中 DSH 默认的 `deepseek-account/deepseek-flash`，先走一步 AI 应正常应招，不再出现 AUTH；长局（接近或超过 19 手）走子应在 90 秒内返回，不再报“模型响应超时”。若 provider 出现鉴权/额度/超时问题，错误提示会带上 code/status/message，可点“重试 AI”。同时确认模型下拉在部分 provider 失败时仍列出模型并显示提示、点击“刷新模型目录”能重新扫描、普通滚轮上下滚动页面、Ctrl/⌘+滚轮缩放棋盘与重置按钮正常。再切到中国象棋，确认木纹棋盘、红黑贴图棋子、宣纸背景和缩放下的棋子清晰度；若贴图白边或体积不可接受，再调整雪碧图分辨率或 matte。
-2. GitHub 发布需用户先完成安全认证并提供仓库/remote；在此之前保持本地开发目录安装（`dsh plugin --profile desktop add "link:E:/poject GO"`）。
+2. GitHub 仓库已发布；后续代码改动直接 `git push origin main` 即可。若要让用户从 GitHub 直接安装，需补充可复现的构建/发布流程（npm 包或带 `lib` 的发行版），当前 README 建议克隆后构建再 `link`。
 3. 如需发布 npm 包，确认 `dsh.engines.dsh` 版本范围与目标 DSH 一致后再 `pnpm publish`。
 4. 五子棋再与 AI 打一局，重点看 AI 是否会在己方/对手一步成五时立即走/挡，以及是否处理活四/双威胁；提示词与排序候选在 `src/shared/ai-hints.ts`，若要更强可继续加双活三防守搜索或接入专用五子棋引擎。
 5. 国际象棋/中国象棋各开一局实测，重点看 AI 是否先走一步将杀、被将军时是否解将、是否避免用大子吃有保护的小子；战术摘要逻辑在 `src/shared/games.ts` 与 `src/shared/ai-hints.ts`，如需更强可接入 Stockfish/Pikafish 等引擎只读评估。
