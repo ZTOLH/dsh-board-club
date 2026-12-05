@@ -16,7 +16,13 @@
 
 ## 安装
 
-仓库已发布到 GitHub：[ZTOLH/dsh-board-club](https://github.com/ZTOLH/dsh-board-club)。目前尚未发布 npm 包，请从源码构建后安装：
+npm 包：[dsh-board-club](https://www.npmjs.com/package/dsh-board-club)
+
+```sh
+dsh plugin --profile desktop add dsh-board-club
+```
+
+从源码开发或调试时：
 
 ```sh
 git clone https://github.com/ZTOLH/dsh-board-club.git
@@ -31,8 +37,6 @@ dsh plugin --profile desktop add "link:<克隆目录的绝对路径>"
 ```sh
 dsh plugin --profile desktop add "link:E:/poject GO"
 ```
-
-插件需要 DSH `0.2.2-rc.5` 或更新的 `0.2.x` 版本。初次使用前需在 DSH 设置中配置至少一个模型 provider 和模型。
 
 ## 开发
 

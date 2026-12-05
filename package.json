@@ -1,6 +1,6 @@
 {
   "name": "dsh-board-club",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "DSH chess learning and AI practice panel for chess, xiangqi, and gomoku",
   "repository": { "type": "git", "url": "git+https://github.com/ZTOLH/dsh-board-club.git" },
   "bugs": { "url": "https://github.com/ZTOLH/dsh-board-club/issues" },
