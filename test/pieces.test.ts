@@ -20,10 +20,21 @@ describe('xiangqi artwork', () => {
     expect(pieceArtIndex('卒', 'black')).toBe(13)
   })
 
+  it('accepts the shared red labels and black pawn label used by the engine', () => {
+    expect(pieceArtIndex('将', 'red')).toBe(0)
+    expect(pieceArtIndex('士', 'red')).toBe(1)
+    expect(pieceArtIndex('象', 'red')).toBe(2)
+    expect(pieceArtIndex('卒', 'red')).toBe(6)
+    expect(pieceArtIndex('兵', 'black')).toBe(13)
+    expect(pieceArtIndex('帅', 'black')).toBe(7)
+    expect(pieceArtIndex('仕', 'black')).toBe(8)
+    expect(pieceArtIndex('相', 'black')).toBe(9)
+  })
+
   it('leaves empty and unknown pieces to the text fallback', () => {
     expect(pieceArtIndex('', 'red')).toBe(-1)
-    expect(pieceArtIndex('兵', 'black')).toBe(-1)
-    expect(pieceArtIndex('将', 'red')).toBe(-1)
+    expect(pieceArtIndex('王', 'black')).toBe(-1)
+    expect(pieceArtIndex('后', 'red')).toBe(-1)
     expect(pieceArtIndex('马', 'white')).toBe(-1)
   })
 

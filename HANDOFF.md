@@ -3,10 +3,10 @@
 **更新日期：** 2026-12-05（Asia/Shanghai）<br>
 **工作区：** `E:\poject GO`<br>
 **当前分支：** `main`<br>
-**本轮状态：** 11 项改动已完成代码实现，完整门禁已在本机实跑通过（见第 2 节）。<br>
+**本轮状态：** 12 项改动已完成代码实现，完整门禁已在本机实跑通过（见第 2 节）。<br>
 **发布：** https://github.com/ZTOLH/dsh-board-club
 
-## 1. 本轮 11 项修复
+## 1. 本轮 12 项修复
 
 ### 1.1 模型目录部分可用（Host + Client）
 
@@ -61,9 +61,9 @@
 - 用户提供 14 枚红黑棋子贴图（红排 帅/仕/相/马/车/炮/兵，黑排 将/士/象/马/车/炮/卒）。按源图像素边界裁出 14 个圆形棋子，生成 7×2、每格 224px 的雪碧图；对最外圈做白底 matte，减轻贴图白边。
 - 使用 DSH 图像生成得到一张 1536×1024 的宣纸水墨背景（左侧远山、右侧竹叶、中部留白），缩为 1280×853 WebP 后嵌入。
 - 两个资产都以 data URL 形式写入新增的 `src/client/artwork.ts`（`PIECE_SHEET`、`PAGE_BACKGROUND`），Client bundle 自包含，不新增 Host 静态资源路由或外部请求。
-- 新增 `src/client/pieces.ts`：`pieceArtIndex(piece, color)` 将红黑 14 种棋子映射到雪碧图索引，`pieceArtPosition(index)` 计算 700%×200% 背景位置；空位、未知棋子和错色棋子返回 `-1`，继续显示原字符，不会破坏无贴图场景。
+- 新增 `src/client/pieces.ts`：`pieceArtIndex(piece, color)` 将红黑 14 种棋子映射到雪碧图索引，`pieceArtPosition(index)` 计算 700%×200% 背景位置；空位、未知棋子和错色棋子返回 `-1`，继续显示原字符，不会破坏无贴图场景。别名映射见 1.12。
 - `src/client/index.tsx`：棋盘增加 `bc-xiangqi` 类，有子格渲染 `span.bc-piece-art` 并在无贴图时回退文字；CSS 增加木纹棋盘、宣纸背景、暖色卡片、楷体标题、金色上一步环和选中描边；CSS 变量 `--bc-zoom` 继续同时驱动棋盘宽度、列宽与棋子字号。
-- 新增 `test/pieces.test.ts` 4 个用例：14 种棋子映射、空/未知/错色回退、背景位置、data URL 完整性。
+- 新增 `test/pieces.test.ts` 用例：14 种棋子映射、空/未知/错色回退、背景位置、data URL 完整性；1.12 又补了共享标签/别名用例，现为 5 个。
 - 体积变化：Client bundle 从 129.56 kB 增至 349.29 kB（图片以 base64 内嵌，gzip 约 208 kB）；如果后续更在意首屏体积，可把雪碧图降采样到 160px 或改为受鉴权保护的静态资源路由。
 - 视觉自检：用 headless Chrome 渲染 `.build/artwork/preview.png`（已 gitignore），确认木纹、贴图、背景与缩放控件正常；尚未在真实 DSH 面板中截图验证。
 
@@ -100,13 +100,21 @@
 - 测试：新增 `test/openings.test.ts` 6 个用例（FEN 侧解析、非法/超限过滤、UCI/legalMoves 过滤、opening 清洗、缓存键）；`test/ai-hints.test.ts` 增加国际象棋注入/中国象棋不注入 2 个；`test/host.test.ts` 增加“走子提示词包含 openingReference”端到端 1 个，并在测试中 stub `explorer.lichess.ovh`，避免测试访问公网。
 - 已知边界：这是按局面聚合的统计，不是引擎评估或完整开局树；20 个半回合后不再请求；请求频率限制可能跳过个别局面；中国象棋暂不启用；真正落子仍由本地规则校验。
 
+### 1.12 中国象棋贴图别名修复（v0.1.1）
+
+- 触发：用户截图（m03068）显示部分棋子仍是文字——黑方兵显示“兵”，红方象/士/将显示文字，只有车/马/炮等字面相同的棋子显示了贴图。
+- 根因：规则引擎快照在 `src/shared/games.ts:56` 对红黑双方统一使用 `pawn: '兵'`、`elephant: '象'`、`advisor: '士'`、`king: '将'`，而 `src/client/pieces.ts` 只按红方传统字（帅/仕/相）和黑方字（将/士/象/卒）精确匹配；红方的将/士/象与黑方的兵因此返回 `-1`，回退成文字。
+- 修复：`pieceArtIndex` 改为按颜色查别名表，红方支持 帅/将、仕/士、相/象、兵/卒，黑方支持 将/帅、士/仕、象/相、卒/兵；别名只解析到本阵营的 7 个贴图索引，不会把红子画成黑子。空位、未知字（王/后）和错色仍返回 `-1`。
+- 测试：`test/pieces.test.ts` 新增“共享红方标签与黑方兵标签”用例，并保留 14 种基础映射；当前 65 个用例全部通过。
+- 版本：`package.json` 从 `0.1.0` 升到 `0.1.1`；构建后 Host `lib/index.js` 56,989 bytes，Client `lib/client.js` 352,284 bytes。
+
 ## 2. 验证结果（2026-12-05 实跑）
 
 | 门禁 | 命令 | 结果 |
 | --- | --- | --- |
 | 类型检查 | `node node_modules/typescript/bin/tsc --noEmit -p tsconfig.json` | 通过（exit 0） |
-| 单元/集成测试 | `node node_modules/vitest/vitest.mjs run` | 9 个文件 64 个用例全部通过（client-bundle 1、openings 6、ai-hints 10、board-zoom 6、model-selection 4、pieces 4、tactics 4、games 9、host 20） |
-| 构建 | `node scripts/build.mjs` | 通过；Host `lib/index.js` 56.99 kB（56,989 bytes），Client `lib/client.js` 352.10 kB（352,095 bytes，minified，含内嵌贴图与背景） |
+| 单元/集成测试 | `node node_modules/vitest/vitest.mjs run` | 9 个文件 65 个用例全部通过（client-bundle 1、openings 6、ai-hints 10、board-zoom 6、model-selection 4、pieces 5、tactics 4、games 9、host 20） |
+| 构建 | `node scripts/build.mjs` | 通过；Host `lib/index.js` 56.99 kB（56,989 bytes），Client `lib/client.js` 352.28 kB（352,284 bytes，minified，含内嵌贴图与背景） |
 | 插件静态自检 | `node C:\Users\Administrator\.dsh\skills\dsh-plugin-dev\scripts\check-plugin.mjs --plugin "E:\poject GO"` | 通过 ✅（1 条 `engines` 根字段提醒为脚本误报，真实版本约束在 `dsh.engines.dsh`） |
 | frozen lockfile | `pnpm install --frozen-lockfile --lockfile-only --offline --config.node-linker=hoisted` | 通过（pnpm 11.28.5，lockfile 与 package.json 一致） |
 | 打包内容 | `pnpm pack --dry-run --config.node-linker=hoisted` | 通过（exit 0）；tarball 含 lib 入口/声明、cordis.patch.yml、LICENSE、THIRD-PARTY-NOTICES.md、src（含 artwork.ts/pieces.ts）、scripts |
@@ -127,7 +135,7 @@
 
 未在此环境完成的验证：
 
-- 真实 UI 交互（浏览器桥未连接）——需要重开 DSH 后在“棋友会”面板实测超时、滚轮滚动、缩放，以及中国象棋贴图/背景的实际渲染；静态预览只能验证 CSS 与贴图本身。
+- 真实 UI 交互（浏览器桥已连接；m03068 来自真实面板，但修复后尚未重新截图）——需要重开 DSH 后在“棋友会”面板确认所有红黑棋子都使用贴图、普通滚轮上下滚动、Ctrl/⌘+滚轮缩放与重置按钮正常。静态预览只能验证 CSS 与贴图本身。
 - 对运行中的 Host 直接请求 `/api/board-club/models` 需要连接鉴权（返回 401），因此以 Host 集成测试代替。
 - 已安装 profile 通过 `link:E:/poject GO` 指向本目录；`lib/` 已重建，但 Electron 主进程在启动时加载 Host 代码，**需退出并重开 DSH** 才能生效（仅刷新页面只会更新 Client 面板）。
 
@@ -147,6 +155,12 @@
 - 本地 remote：`origin https://github.com/ZTOLH/dsh-board-club.git`；远端配置不含凭据。
 - 发布通过 GitHub 网页中已有的 classic token 完成 API 创建仓库与 HTTPS push；token 未写入仓库、remote URL 或持久 Git 配置，临时凭据文件已清理。GitHub CLI（`gh`）仍未安装/登录；后续发布建议使用 `gh auth login --web` 或细粒度 token。
 - 用户此前在聊天中贴过 PAT：**绝不可重用、读取、复制到命令或文件、或在任何报告中复述。** 建议用户继续撤销该旧 token。
+
+### 4.1 v0.1.1 发布记录
+
+- 版本：`0.1.1`（2026-12-05），修复红方将/士/象与黑方兵仍显示文字的问题。
+- GitHub：`ZTOLH/dsh-board-club`，`main` 分支；发布后创建 `v0.1.1` tag 与 GitHub Release。
+- 本轮发布继续使用浏览器中已有的 classic token 完成 push；token 不写入仓库/remote/配置，临时凭据文件与剪贴板已清理。
 
 ## 5. 后续建议
 
