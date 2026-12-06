@@ -173,6 +173,13 @@
 - GitHub：`ZTOLH/dsh-board-club`，`main` 分支；发布后创建 `v0.1.1` tag 与 GitHub Release。
 - 本轮发布继续使用浏览器中已有的 classic token 完成 push；token 不写入仓库/remote/配置，临时凭据文件与剪贴板已清理。
 
+### 4.2 v0.1.3 发布记录
+
+- 版本：0.1.3（2026-12-06），新增「对局存档」：最多 20 局，保存棋种/棋谱/执棋方/结果/时间到浏览器 localStorage，载入时重放并确认替换，删除前确认。
+- 提交：def090a feat: archive board games in browser storage；main 已推送。
+- GitHub：tag v0.1.3 已推送；Release https://github.com/ZTOLH/dsh-board-club/releases/tag/v0.1.3（标题「v0.1.3 - 对局存档」）。
+- npm：发布前 CLI 登录已过期（whoami 返回 401）；已打开 npm 网页登录流程，等待完成登录/2FA 后执行 pnpm publish。发布成功后在此补记版本与 registry 信息。
+
 ## 5. 后续建议
 
 1. 退出并重开 DSH（Host 代码在启动时加载），打开“棋友会”面板实测：默认应选中 DSH 默认的 `deepseek-account/deepseek-flash`，先走一步 AI 应正常应招，不再出现 AUTH；长局（接近或超过 19 手）走子应在 90 秒内返回，不再报“模型响应超时”。若 provider 出现鉴权/额度/超时问题，错误提示会带上 code/status/message，可点“重试 AI”。同时确认模型下拉在部分 provider 失败时仍列出模型并显示提示、点击“刷新模型目录”能重新扫描、普通滚轮上下滚动页面、Ctrl/⌘+滚轮缩放棋盘与重置按钮正常。再切到中国象棋，确认木纹棋盘、红黑贴图棋子、宣纸背景和缩放下的棋子清晰度；若贴图白边或体积不可接受，再调整雪碧图分辨率或 matte。
