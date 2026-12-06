@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { createChessGameState, createGameState, playGameMove, snapshotGame, undoGameMove } from '../src/shared/games.js'
+import { createChessGameState, createGameState, playGameMove, replayGameState, snapshotGame, undoGameMove } from '../src/shared/games.js'
 
 describe('棋规适配器', () => {
   it('三种棋从标准开局提供正确棋盘、行棋方和着法数', () => {
@@ -142,5 +142,22 @@ describe('棋规适配器', () => {
     expect(() => playGameMove(game, '7,7')).toThrow('非法着法')
     expect(snapshotGame(game).position).toBe(before.position)
     expect(snapshotGame(game).history).toEqual(before.history)
+  })
+
+  it('可以从棋谱重放三种棋，并拒绝损坏的棋谱', () => {
+    const chess = replayGameState('chess', ['e2e4', 'e7e5', 'g1f3'])
+    expect(chess).toBeDefined()
+    expect(snapshotGame(chess!).history).toEqual(['e4', 'e5', 'Nf3'])
+
+    const xiangqi = replayGameState('xiangqi', ['b1c3', 'b10c8'])
+    expect(xiangqi).toBeDefined()
+    expect(snapshotGame(xiangqi!).history).toHaveLength(2)
+
+    const gomoku = replayGameState('gomoku', ['7,7', '7,8'])
+    expect(gomoku).toBeDefined()
+    expect(snapshotGame(gomoku!).history).toEqual(['7,7', '7,8'])
+
+    expect(replayGameState('chess', ['e2e5'])).toBeUndefined()
+    expect(replayGameState('gomoku', ['7,7', '7,7'])).toBeUndefined()
   })
 })

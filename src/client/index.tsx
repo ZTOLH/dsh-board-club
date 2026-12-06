@@ -5,12 +5,13 @@ import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
 import type {} from '@deepseek-ai/dsh-client-ui-slots'
 import type {} from '@deepseek-ai/dsh-client-ui-layout/client'
 import type {} from '@deepseek-ai/dsh-client-ui-sidebar/client'
-import { createGameState, playGameMove, snapshotGame, undoGameMove, type GameSnapshot, type GameStateHandle } from '../shared/games.js'
+import { createGameState, playGameMove, replayGameState, snapshotGame, undoGameMove, type GameSnapshot, type GameStateHandle } from '../shared/games.js'
 import { API_PREFIX, GAME_LABELS, PANEL_ID, type GameId, type ModelCatalogResponse, type ModelOption, type ModelPreference, type ReviewReply } from '../shared/protocol.js'
 import { PAGE_BACKGROUND, PIECE_SHEET } from './artwork.js'
 import { accumulateWheelZoom, BOARD_ZOOM_STEP, clampBoardZoom, DEFAULT_BOARD_ZOOM, MAX_BOARD_ZOOM, MIN_BOARD_ZOOM, stepBoardZoom } from './board-zoom.js'
 import { buildModelLabels, selectModel } from './model-selection.js'
 import { pieceArtIndex, pieceArtPosition } from './pieces.js'
+import { addArchive, archiveMeta, archiveTitle, MAX_ARCHIVES, readArchives, removeArchive, writeArchives, type ArchivedGame, type ArchiveStorage } from './archive.js'
 
 export const name = 'dsh-board-club'
 export const inject = ['slots']
@@ -41,6 +42,16 @@ async function readJson<T>(response: Response): Promise<T> {
     throw new Error(detail ? `${text}（${detail}）` : text)
   }
   return body as T
+}
+
+function localArchiveStorage(): ArchiveStorage | undefined {
+  try {
+    const storage = globalThis.localStorage
+    if (!storage) return undefined
+    return { getItem: key => storage.getItem(key), setItem: (key, value) => storage.setItem(key, value) }
+  } catch {
+    return undefined
+  }
 }
 
 function parsePreferred(value: unknown): ModelPreference | undefined {
@@ -93,6 +104,21 @@ const css = `
 .bc-piece-art{display:block;width:88%;aspect-ratio:1;border-radius:50%;background-image:url("${PIECE_SHEET}");background-size:700% 200%;background-repeat:no-repeat;pointer-events:none;filter:drop-shadow(0 3px 3px rgba(50,27,8,.4));transition:transform .12s,filter .12s}
 .bc-xiangqi .bc-cell:hover:not(:disabled) .bc-piece-art{transform:translateY(-1px) scale(1.03)}
 .bc-xiangqi .bc-cell.bc-selected .bc-piece-art{transform:scale(1.06)}
+.bc-archive-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:2px}
+.bc-archive-head h2{margin:0}
+.bc-archive-count{font-size:11px;color:var(--bc-muted);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.bc-archive-hint{margin:0 0 10px;color:var(--bc-muted);font-size:12px;line-height:1.6}
+.bc-archive-save{width:100%}
+.bc-archive-notice{margin-top:8px;padding:7px 9px;border:1px solid rgba(164,70,50,.2);border-radius:9px;background:rgba(247,232,222,.72);color:#8c3828;font-size:12px;line-height:1.5}
+.bc-archive-list{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:7px;max-height:260px;overflow:auto;overscroll-behavior:contain}
+.bc-archive-item{display:flex;align-items:stretch;gap:6px;min-width:0}
+.bc-archive-open{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px;text-align:left;border:1px solid var(--bc-line);border-radius:10px;background:rgba(255,252,246,.72);color:var(--bc-ink);padding:8px 10px;font:inherit;cursor:pointer}
+.bc-archive-open:hover:not(:disabled){border-color:#c88b74;background:#fff6ec}
+.bc-archive-open:focus-visible{outline:3px solid #4f46e5;outline-offset:2px}
+.bc-archive-open:disabled{opacity:.6;cursor:not-allowed}
+.bc-archive-title{font-size:13px;font-weight:700;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bc-archive-meta{font-size:11px;color:var(--bc-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bc-archive-delete{flex:0 0 auto;padding:0 9px;font-size:12px}
 `
 
 function BoardClubIcon({ size, active }: { size: number; active: boolean }): ReactNode {
@@ -118,6 +144,8 @@ function BoardClubPage(): ReactNode {
   const [error, setError] = useState('')
   const [explanation, setExplanation] = useState('')
   const [review, setReview] = useState('')
+  const [archives, setArchives] = useState<ArchivedGame[]>(() => readArchives(localArchiveStorage()))
+  const [archiveNotice, setArchiveNotice] = useState('')
   const [selected, setSelected] = useState('')
   const [focusedCell, setFocusedCell] = useState('')
   const [activeTab, setActiveTab] = useState(0)
@@ -374,6 +402,73 @@ function BoardClubPage(): ReactNode {
   const resetBoardZoom = useCallback(() => setBoardZoom(DEFAULT_BOARD_ZOOM), [])
   const retryModels = useCallback(() => { setModels([]); setSelectedModel(''); setError(''); setModelCatalogPartial(false); refreshModels(true) }, [refreshModels])
 
+  const saveArchive = useCallback(() => {
+    if (!snapshot.history.length) return
+    const savedAt = Date.now()
+    const item: ArchivedGame = {
+      id: `save-${savedAt.toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
+      game,
+      history: [...snapshot.history],
+      side,
+      result: snapshot.result,
+      savedAt,
+    }
+    const next = addArchive(archives, item)
+    if (!writeArchives(localArchiveStorage(), next)) {
+      setArchiveNotice('写入本机存储失败，请检查浏览器的存储权限。')
+      return
+    }
+    setArchives(next)
+    setArchiveNotice('当前对局已保存到本机。')
+  }, [archives, game, side, snapshot.history, snapshot.result])
+
+  const loadArchive = useCallback((item: ArchivedGame) => {
+    if (busyRef.current) return
+    if (snapshot.history.length && !window.confirm('当前对局还有棋谱，载入存档会替换当前对局。继续？')) return
+    const target = replayGameState(item.game, item.history)
+    if (!target) {
+      setArchiveNotice('这条存档无法重放，可能已经损坏。')
+      return
+    }
+    generationRef.current += 1
+    requestControllerRef.current?.abort()
+    requestControllerRef.current = null
+    busyRef.current = false
+    setBusy(false)
+    promotionTargetRef.current = ''
+    setPromotionMoves([])
+    setGame(item.game)
+    gameRef.current = item.game
+    setSide(item.side)
+    sideRef.current = item.side
+    setActiveTab(Math.max(0, gameIds.indexOf(item.game)))
+    gameHandlesRef.current[item.game] = target
+    refresh(target)
+    setSelected('')
+    setFocusedCell('')
+    setExplanation('')
+    setReview('')
+    setError('')
+    setArchiveNotice('已载入存档，可以继续下棋。')
+  }, [refresh, snapshot.history.length])
+
+  const deleteArchive = useCallback((item: ArchivedGame) => {
+    if (!window.confirm(`删除存档「${archiveTitle(item)}」？`)) return
+    const next = removeArchive(archives, item.id)
+    if (!writeArchives(localArchiveStorage(), next)) {
+      setArchiveNotice('写入本机存储失败，请检查浏览器的存储权限。')
+      return
+    }
+    setArchives(next)
+    setArchiveNotice('已删除存档。')
+  }, [archives])
+
+  useEffect(() => {
+    if (!archiveNotice) return
+    const timer = window.setTimeout(() => setArchiveNotice(''), 4000)
+    return () => window.clearTimeout(timer)
+  }, [archiveNotice])
+
   const undo = useCallback(() => {
     if (busyRef.current || !snapshot.history.length) return
     generationRef.current += 1
@@ -478,6 +573,19 @@ function BoardClubPage(): ReactNode {
           {lastMoves.length ? <ol className="bc-history">{lastMoves.map((move, index) => <li key={`${snapshot.history.length}-${index}`}><span>{snapshot.history.length - lastMoves.length + index + 1}.</span><span>{move}</span></li>)}</ol> : <div className="bc-empty">开局后，最近着法会显示在这里。</div>}
           <button className="bc-button primary" style={{ width: '100%', marginTop: 12 }} onClick={() => void requestReview()} disabled={!activeModel || !snapshot.over || snapshot.history.length < 2 || busy}>{busy ? '模型思考中…' : '✦ 复盘本局'}</button>
           {review && <div className="bc-explain" style={{ marginTop: 10 }} aria-live="polite">{review}</div>}
+        </section>
+        <section className="bc-card bc-panel bc-archive">
+          <div className="bc-archive-head"><h2>对局存档</h2><span className="bc-archive-count">{archives.length} / {MAX_ARCHIVES}</span></div>
+          <p className="bc-archive-hint">保存当前棋谱到本机浏览器，之后可以随时载入继续。</p>
+          <button type="button" className="bc-button primary bc-archive-save" onClick={saveArchive} disabled={!snapshot.history.length || busy}>{busy ? '模型思考中…' : snapshot.history.length ? '保存当前对局' : '先走一步再保存'}</button>
+          {archiveNotice && <div className="bc-archive-notice" role="status">{archiveNotice}</div>}
+          {archives.length ? <ul className="bc-archive-list">{archives.map(item => <li className="bc-archive-item" key={item.id}>
+            <button type="button" className="bc-archive-open" onClick={() => loadArchive(item)} disabled={busy} aria-label={`载入存档：${archiveTitle(item)}，${archiveMeta(item)}`}>
+              <span className="bc-archive-title">{archiveTitle(item)}</span>
+              <span className="bc-archive-meta">{archiveMeta(item)}</span>
+            </button>
+            <button type="button" className="bc-button bc-archive-delete" onClick={() => deleteArchive(item)} disabled={busy} aria-label={`删除存档：${archiveTitle(item)}`}>删除</button>
+          </li>)}</ul> : <div className="bc-empty">还没有存档。走几步后保存，就能在这里继续。</div>}
         </section>
       </aside>
     </div>

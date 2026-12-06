@@ -1,12 +1,12 @@
 # 棋友会插件 · 本轮修复交接（完成记录）
 
-**更新日期：** 2026-12-05（Asia/Shanghai）<br>
+**更新日期：** 2026-12-06（Asia/Shanghai）<br>
 **工作区：** `E:\poject GO`<br>
 **当前分支：** `main`<br>
-**本轮状态：** 12 项改动已完成代码实现，完整门禁已在本机实跑通过（见第 2 节）。<br>
+**本轮状态：** 13 项改动已完成代码实现，完整门禁已在本机实跑通过（见第 2 节）。<br>
 **发布：** https://github.com/ZTOLH/dsh-board-club
 
-## 1. 本轮 12 项修复
+## 1. 本轮 13 项修复
 
 ### 1.1 模型目录部分可用（Host + Client）
 
@@ -108,13 +108,23 @@
 - 测试：`test/pieces.test.ts` 新增“共享红方标签与黑方兵标签”用例，并保留 14 种基础映射；当前 65 个用例全部通过。
 - 版本：`package.json` 从 `0.1.0` 升到 `0.1.1`；构建后 Host `lib/index.js` 56,989 bytes，Client `lib/client.js` 352,284 bytes。
 
-## 2. 验证结果（2026-12-05 实跑）
+### 1.13 对局存档（Client）
+
+- 触发：用户要求在「棋谱与讲解」卡片下方增加存档功能，并把新版本发布到 GitHub 与 npm。
+- 新增 src/client/archive.ts：localStorage key 为 dsh-board-club:archives:v1；最多 20 局、每局最多 500 手；ArchivedGame 只保存 id/game/history/side/result/savedAt；解析时校验棋种/执棋方/着法文本、去重、按保存时间倒序；读写异常安全回退；archiveTitle/archiveMeta/formatArchiveTime 生成中文标签。
+- 新增 replayGameState(id, history)（src/shared/games.ts）：从标准开局逐手重放，任何非法着法返回 undefined，载入损坏存档不会污染当前对局。
+- src/client/index.tsx：棋谱卡片下新增「对局存档」卡片，显示 n / 20，支持保存当前棋谱、载入、删除；载入前若当前对局有棋谱会请求确认，载入后切换棋种/执棋方并重放；保存/载入/删除后短暂显示状态提示；存档列表限高滚动，移动端沿用侧栏布局。
+- 样式沿用暖色木纹主题，新增 .bc-archive-* 规则；禁用态、focus-visible、空状态与错误提示均覆盖。
+- 测试：test/archive.test.ts 5 个用例（非法/越界过滤、去重/截断、替换/删除、存储异常、中文标签与本地时间）；test/games.test.ts 增加三种棋重放与损坏棋谱用例；当前 10 个文件 71 个用例全部通过。
+- 版本：package.json 升到 0.1.3；构建后 Host lib/index.js 56,989 bytes，Client lib/client.js 359,021 bytes。
+
+## 2. 验证结果（2026-12-06 实跑）
 
 | 门禁 | 命令 | 结果 |
 | --- | --- | --- |
 | 类型检查 | `node node_modules/typescript/bin/tsc --noEmit -p tsconfig.json` | 通过（exit 0） |
-| 单元/集成测试 | `node node_modules/vitest/vitest.mjs run` | 9 个文件 65 个用例全部通过（client-bundle 1、openings 6、ai-hints 10、board-zoom 6、model-selection 4、pieces 5、tactics 4、games 9、host 20） |
-| 构建 | `node scripts/build.mjs` | 通过；Host `lib/index.js` 56.99 kB（56,989 bytes），Client `lib/client.js` 352.28 kB（352,284 bytes，minified，含内嵌贴图与背景） |
+| 单元/集成测试 | `node node_modules/vitest/vitest.mjs run` | 10 个文件 71 个用例全部通过（client-bundle 1、archive 5、openings 6、ai-hints 10、board-zoom 6、model-selection 4、pieces 5、tactics 4、games 10、host 20） |
+| 构建 | `node scripts/build.mjs` | 通过；Host `lib/index.js` 56.99 kB（56,989 bytes），Client `lib/client.js` 359,021 bytes（minified，含内嵌贴图、背景与存档面板） |
 | 插件静态自检 | `node C:\Users\Administrator\.dsh\skills\dsh-plugin-dev\scripts\check-plugin.mjs --plugin "E:\poject GO"` | 通过 ✅（1 条 `engines` 根字段提醒为脚本误报，真实版本约束在 `dsh.engines.dsh`） |
 | frozen lockfile | `pnpm install --frozen-lockfile --lockfile-only --offline --config.node-linker=hoisted` | 通过（pnpm 11.28.5，lockfile 与 package.json 一致） |
 | 打包内容 | `pnpm pack --dry-run --config.node-linker=hoisted` | 通过（exit 0）；tarball 含 lib 入口/声明、cordis.patch.yml、LICENSE、THIRD-PARTY-NOTICES.md、src（含 artwork.ts/pieces.ts）、scripts |
@@ -132,6 +142,7 @@
 - 五子棋提示词包含可读棋盘、决策顺序、战术要点与排序候选；己方/对手一步成五都能被识别并兜底；无即时威胁时不改写模型选择；空盘候选落在中心（`test/ai-hints.test.ts`）。
 - 国际象棋/中国象棋会识别一步将杀、将军、净得子与悬子；亏损吃子标记 netValue 且不进入候选，被将军时 inCheck 为 true（`test/tactics.test.ts`）。
 - 国际象棋开局库参考会被解析为最多 5 个走法，非法计数/非法 UCI 被丢弃，opening 名称去控制字符；只有本地 `legalMoves` 接受的开局走法会进入提示词，中国象棋提示词不会注入 `openingReference`；`/move` 端到端提示词包含 `Lichess Masters` 统计（`test/openings.test.ts`、`test/ai-hints.test.ts`、`test/host.test.ts`）。
+- 对局存档会拒绝非法棋种/执棋方、空棋谱、超过 500 手、控制字符、非法时间与空 id；同一 id 或同一棋谱签名只保留一条；最多 20 条并按时间倒序；同一棋谱再次保存会替换原记录；存储读写异常返回空列表或 false，不会让面板崩溃；三种棋都能从棋谱重放，损坏棋谱返回 undefined（`test/archive.test.ts`、`test/games.test.ts`）。
 
 未在此环境完成的验证：
 

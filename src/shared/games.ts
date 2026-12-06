@@ -343,6 +343,16 @@ export function playGameMove(handle: GameStateHandle, move: string): void {
   }
 }
 
+export function replayGameState(id: GameId, history: readonly string[]): GameStateHandle | undefined {
+  const handle = createGameState(id)
+  try {
+    for (const move of history) playGameMove(handle, move)
+    return handle
+  } catch {
+    return undefined
+  }
+}
+
 export function undoGameMove(handle: GameStateHandle): void {
   switch (handle.id) {
     case 'chess': {
