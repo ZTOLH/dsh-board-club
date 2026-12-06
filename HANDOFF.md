@@ -178,13 +178,13 @@
 - 版本：0.1.3（2026-12-06），新增「对局存档」：最多 20 局，保存棋种/棋谱/执棋方/结果/时间到浏览器 localStorage，载入时重放并确认替换，删除前确认。
 - 提交：def090a feat: archive board games in browser storage；main 已推送。
 - GitHub：tag v0.1.3 已推送；Release https://github.com/ZTOLH/dsh-board-club/releases/tag/v0.1.3（标题「v0.1.3 - 对局存档」）。
-- npm：尚未发布，registry latest 仍为 0.1.2。发布前 CLI 登录已过期（whoami 返回 401），网页登录流程未完成安全密钥/2FA 验证，pnpm publish 未执行。需重新执行 npm login --auth-type=web 并完成验证后发布 0.1.3；不要把 token 写进仓库或聊天。
+- npm：已发布 0.1.3（2026-12-06T01:04:41.849Z）。registry latest=0.1.3，versions 为 0.0.0-stage、0.1.1、0.1.2、0.1.3；tarball https://registry.npmjs.org/dsh-board-club/-/dsh-board-club-0.1.3.tgz，shasum a697332b4a5275ebed141d9edd50470ead6ba562，integrity sha512-6p38pZz4lmpwAZA6XAs1JQIfJqlhiMcinfcXGelBeT7ABmlJ1vDaDG2mbxkq7ixD8fyk8q8ILe96zn7YbiNExA==。发布使用浏览器安全密钥完成 2FA，未把 token 写入仓库或聊天。
 
 ## 5. 后续建议
 
 1. 退出并重开 DSH（Host 代码在启动时加载），打开“棋友会”面板实测：默认应选中 DSH 默认的 `deepseek-account/deepseek-flash`，先走一步 AI 应正常应招，不再出现 AUTH；长局（接近或超过 19 手）走子应在 90 秒内返回，不再报“模型响应超时”。若 provider 出现鉴权/额度/超时问题，错误提示会带上 code/status/message，可点“重试 AI”。同时确认模型下拉在部分 provider 失败时仍列出模型并显示提示、点击“刷新模型目录”能重新扫描、普通滚轮上下滚动页面、Ctrl/⌘+滚轮缩放棋盘与重置按钮正常。再切到中国象棋，确认木纹棋盘、红黑贴图棋子、宣纸背景和缩放下的棋子清晰度；若贴图白边或体积不可接受，再调整雪碧图分辨率或 matte。
 2. GitHub 仓库已发布；后续代码改动直接 `git push origin main` 即可。若要让用户从 GitHub 直接安装，需补充可复现的构建/发布流程（npm 包或带 `lib` 的发行版），当前 README 建议克隆后构建再 `link`。
-3. 如需发布 npm 包，确认 `dsh.engines.dsh` 版本范围与目标 DSH 一致后再 `pnpm publish`。
+3. npm 包已发布 0.1.3；后续升级时先改 package.json version，跑类型检查/测试/构建与 `pnpm pack --dry-run --config.node-linker=hoisted`，再用 `pnpm publish --access public --config.node-linker=hoisted`，2FA 用浏览器安全密钥完成。发布后核验 `pnpm view dsh-board-club version` 与 dist-tags。
 4. 五子棋再与 AI 打一局，重点看 AI 是否会在己方/对手一步成五时立即走/挡，以及是否处理活四/双威胁；提示词与排序候选在 `src/shared/ai-hints.ts`，若要更强可继续加双活三防守搜索或接入专用五子棋引擎。
 5. 国际象棋/中国象棋各开一局实测，重点看 AI 是否先走一步将杀、被将军时是否解将、是否避免用大子吃有保护的小子；战术摘要逻辑在 `src/shared/games.ts` 与 `src/shared/ai-hints.ts`，如需更强可接入 Stockfish/Pikafish 等引擎只读评估。
 6. 国际象棋开局阶段观察模型是否参考 `openingReference`，同时确认网络受限时不会拖慢/阻塞走子（1 秒超时后应静默回退）；如需扩大覆盖，可把 `OPENING_MAX_HISTORY_PLIES` 调大或增加更多有明确许可的棋谱源，但不要打包许可不明的 PGN。
