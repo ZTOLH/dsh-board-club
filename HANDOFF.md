@@ -178,7 +178,7 @@
 - 版本：0.1.3（2026-12-06），新增「对局存档」：最多 20 局，保存棋种/棋谱/执棋方/结果/时间到浏览器 localStorage，载入时重放并确认替换，删除前确认。
 - 提交：def090a feat: archive board games in browser storage；main 已推送。
 - GitHub：tag v0.1.3 已推送；Release https://github.com/ZTOLH/dsh-board-club/releases/tag/v0.1.3（标题「v0.1.3 - 对局存档」）。
-- npm：发布前 CLI 登录已过期（whoami 返回 401）；已打开 npm 网页登录流程，等待完成登录/2FA 后执行 pnpm publish。发布成功后在此补记版本与 registry 信息。
+- npm：尚未发布，registry latest 仍为 0.1.2。发布前 CLI 登录已过期（whoami 返回 401），网页登录流程未完成安全密钥/2FA 验证，pnpm publish 未执行。需重新执行 npm login --auth-type=web 并完成验证后发布 0.1.3；不要把 token 写进仓库或聊天。
 
 ## 5. 后续建议
 
