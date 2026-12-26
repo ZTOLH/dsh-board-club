@@ -1,3 +1,5 @@
+**简体中文** · [English](README.en.md) · [한국어](README.ko.md) · [日本語](README.ja.md) · [Русский](README.ru.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Italiano](README.it.md)
+
 # DSH 棋友会
 
 面向 DeepSeek Harness 的开源棋类学习插件，包含国际象棋、中国象棋和五子棋。侧栏「棋友会」入口打开练习面板，可与 DSH 已配置模型对弈、反复新开/悔棋，并请求逐局复盘。
