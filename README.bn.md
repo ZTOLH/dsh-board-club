@@ -1,0 +1,45 @@
+[简体中文](README.md) · [English](README.en.md) · [한국어](README.ko.md) · [日本語](README.ja.md) · [Русский](README.ru.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Italiano](README.it.md) · [हिन्दी](README.hi.md) · **বাংলা** · [Bahasa Indonesia](README.id.md) · [اردو](README.ur.md) · [Nigerian Pidgin](README.pcm.md) · [مصرى](README.ar.md) · [मराठी](README.mr.md) · [Tiếng Việt](README.vi.md) · [తెలుగు](README.te.md) · [Kiswahili](README.sw.md) · [Hausa](README.ha.md) · [Türkçe](README.tr.md) · [لہندا پنجابی](README.pa.md) · [தமிழ்](README.ta.md) · [粵語](README.yue.md) · [吳語](README.wuu.md) · [فارسی (ایران)](README.fa.md) · [ไทย](README.th.md) · [ગુજરાતી](README.gu.md) · [ಕನ್ನಡ](README.kn.md)
+
+# DSH Board Club — বোর্ড গেম ক্লাব
+
+DeepSeek Harness (DSH)-এর জন্য ওপেন-সোর্স বোর্ড গেম অনুশীলন প্লাগইন: দাবা, শিয়াংচি (চীনা দাবা) এবং গোমোকু। Board Club সাইডবার খুলে কনফিগার করা DSH মডেলের বিরুদ্ধে খেলুন, আন্ডু করুন, পুনরায় শুরু করুন এবং খেলার পর্যালোচনা চান।
+
+## মূল বৈশিষ্ট্য
+
+- স্থানীয় নিয়ম ইঞ্জিন প্রতিটি চাল ও চূড়ান্ত অবস্থা যাচাই করে; AI কেবল বৈধ চালের মধ্যে থেকে বেছে নেয় এবং সত্যের উৎস নয়
+- সক্রিয় প্রদানকারী/মডেল তালিকা পড়ে, কম reasoning effort পছন্দ করে এবং প্রতি কলে 90 s সীমা দেয়; সংক্ষিপ্ত ব্যর্থতার কারণ দেখায়
+- দুই পক্ষ থেকে খেলা, আন্ডু, পুনরারম্ভ, চাল-নোটেশন রাখা, পর্যালোচনা এবং ব্রাউজারে স্থানীয়ভাবে সর্বোচ্চ 20টি খেলা সংরক্ষণ
+- CC0 Lichess Masters Opening Explorer থেকে দাবার ওপেনিং রেফারেন্স, 1 s টাইমআউট, ক্যাশিং ও নীরব ফলব্যাকসহ
+- বোর্ডের ওপর মাউস হুইল সাধারণভাবে পেজ স্ক্রল করে; কেবল Ctrl/⌘+হুইল জুম (75%–150%)। শিয়াংচিতে কাঠের বোর্ড ও অন্তর্নিহিত লাল/কালো ঘুটি
+
+## দ্রুত শুরু
+
+npm থেকে ইনস্টল করুন:
+```sh
+dsh plugin --profile desktop add dsh-board-club
+```
+সোর্স থেকে উন্নয়ন:
+```sh
+git clone https://github.com/ZTOLH/dsh-board-club.git && cd dsh-board-club
+pnpm install --config.node-linker=hoisted && pnpm build
+dsh plugin --profile desktop add "link:<absolute path to clone>"
+```
+যাচাই: `pnpm typecheck && pnpm test`।
+
+## সিস্টেম প্রয়োজনীয়তা
+
+কনফিগার করা মডেলসহ DeepSeek Harness ডেস্কটপ; উন্নয়নের জন্য Node.js ও pnpm।
+
+## নোট
+
+- AI কেবল বৈধ চাল বাছাই ও শিক্ষামূলক ব্যাখ্যার জন্য ব্যবহৃত হয়; চালানোর আগে ক্লায়েন্ট স্থানীয় বৈধ-চাল তালিকার সাথে মেলায়।
+- সংরক্ষিত খেলায় কেবল খেলার ধরন, চাল, পক্ষ, ফলাফল ও সময়-চিহ্ন থাকে — কোনো কী বা বোর্ড স্ন্যাপশট নয়।
+
+## লাইসেন্স ও কৃতিত্ব
+
+GPL-3.0-or-later। নিয়ম ইঞ্জিন: chess.js (BSD-2-Clause), elephantops (GPL-3.0-or-later), @johnmorrisdotca/narabe (MIT); দেখুন THIRD-PARTY-NOTICES.md।
+
+---
+
+বিস্তারিত, স্ক্রিনশট ও প্রযুক্তিগত তথ্যের জন্য দেখুন [সম্পূর্ণ চীনা ডকুমেন্টেশন](README.md)
+

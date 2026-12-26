@@ -1,0 +1,45 @@
+[简体中文](README.md) · [English](README.en.md) · [한국어](README.ko.md) · [日本語](README.ja.md) · [Русский](README.ru.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Italiano](README.it.md) · [हिन्दी](README.hi.md) · [বাংলা](README.bn.md) · [Bahasa Indonesia](README.id.md) · [اردو](README.ur.md) · [Nigerian Pidgin](README.pcm.md) · [مصرى](README.ar.md) · [मराठी](README.mr.md) · [Tiếng Việt](README.vi.md) · [తెలుగు](README.te.md) · [Kiswahili](README.sw.md) · [Hausa](README.ha.md) · [Türkçe](README.tr.md) · [لہندا پنجابی](README.pa.md) · [தமிழ்](README.ta.md) · [粵語](README.yue.md) · [吳語](README.wuu.md) · [فارسی (ایران)](README.fa.md) · [ไทย](README.th.md) · **ગુજરાતી** · [ಕನ್ನಡ](README.kn.md)
+
+# DSH Board Club — બોર્ડ ગેમ ક્લબ
+
+DeepSeek Harness (DSH) માટે ઓપન-સોર્સ બોર્ડ ગેમ પ્રેક્ટિસ પ્લગઇન: ચેસ, શિયાંગચી (ચીની ચેસ) અને ગોમોકુ. Board Club સાઇડબાર ખોલી ગોઠવેલા DSH મોડેલ સાથે રમો, પાછું લો, ફરી શરૂ કરો અને રમતની સમીક્ષા માંગો.
+
+## મુખ્ય સુવિધાઓ
+
+- સ્થાનિક નિયમ એન્જિન દરેક ચાલ અને અંતિમ સ્થિતિ ચકાસે છે; AI ફક્ત કાયદેસર ચાલોમાંથી પસંદ કરે છે અને સત્યનો સ્ત્રોત નથી
+- સક્રિય પ્રદાતા/મોડેલ યાદી વાંચે છે, ઓછો reasoning effort પસંદ કરે છે અને દરેક કૉલ પર 90 s મર્યાદા; ટૂંકું નિષ્ફળતા કારણ બતાવે
+- બંને બાજુથી રમવું, પાછું લેવું, ફરી શરૂ, ચાલ-નોંધ રાખવી, સમીક્ષા અને બ્રાઉઝરમાં સ્થાનિક રીતે 20 રમતો સુધી સાચવવી
+- CC0 Lichess Masters Opening Explorer પરથી ચેસ ઓપનિંગ સંદર્ભ, 1 s ટાઇમઆઉટ, કેશિંગ અને શાંત ફોલબૅક સાથે
+- બોર્ડ પર માઉસ વ્હીલ સામાન્ય રીતે પાનું સ્ક્રોલ કરે છે; ફક્ત Ctrl/⌘+વ્હીલ ઝૂમ (75%–150%). શિયાંગચીમાં લાકડાનું બોર્ડ અને લાલ/કાળા ટુકડા
+
+## ઝડપી શરૂઆત
+
+npm પરથી ઇન્સ્ટોલ કરો:
+```sh
+dsh plugin --profile desktop add dsh-board-club
+```
+સ્ત્રોતમાંથી વિકાસ:
+```sh
+git clone https://github.com/ZTOLH/dsh-board-club.git && cd dsh-board-club
+pnpm install --config.node-linker=hoisted && pnpm build
+dsh plugin --profile desktop add "link:<absolute path to clone>"
+```
+તપાસ: `pnpm typecheck && pnpm test`.
+
+## સિસ્ટમ આવશ્યકતાઓ
+
+ગોઠવેલા મોડેલ સાથે DeepSeek Harness ડેસ્કટોપ; વિકાસ માટે Node.js અને pnpm.
+
+## નોંધો
+
+- AI ફક્ત કાયદેસર ચાલ પસંદ કરવા અને શૈક્ષણિક સમજૂતી આપવા માટે; ક્લાયન્ટ રમતા પહેલાં સ્થાનિક કાયદેસર ચાલ યાદી સાથે મેળાપ કરે છે.
+- સાચવેલી રમતોમાં ફક્ત રમતનો પ્રકાર, ચાલો, બાજુ, પરિણામ અને સમય-ચિહ્ન — કોઈ કી કે બોર્ડ સ્નેપશોટ નથી.
+
+## લાઇસન્સ અને ક્રેડિટ
+
+GPL-3.0-or-later. નિયમ એન્જિન: chess.js (BSD-2-Clause), elephantops (GPL-3.0-or-later), @johnmorrisdotca/narabe (MIT); જુઓ THIRD-PARTY-NOTICES.md.
+
+---
+
+સંપૂર્ણ વિગતો, સ્ક્રીનશોટ અને તકનીકી ટિપ્પણીઓ માટે જુઓ [સંપૂર્ણ ચીની દસ્તાવેજીકરણ](README.md)
+
