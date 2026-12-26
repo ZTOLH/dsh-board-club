@@ -1,0 +1,45 @@
+[简体中文](README.md) · [English](README.en.md) · [한국어](README.ko.md) · [日本語](README.ja.md) · [Русский](README.ru.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Italiano](README.it.md) · [हिन्दी](README.hi.md) · [বাংলা](README.bn.md) · [Bahasa Indonesia](README.id.md) · [اردو](README.ur.md) · [Nigerian Pidgin](README.pcm.md) · [مصرى](README.ar.md) · [मराठी](README.mr.md) · [Tiếng Việt](README.vi.md) · [తెలుగు](README.te.md) · [Kiswahili](README.sw.md) · [Hausa](README.ha.md) · [Türkçe](README.tr.md) · [لہندا پنجابی](README.pa.md) · [தமிழ்](README.ta.md) · [粵語](README.yue.md) · [吳語](README.wuu.md) · [فارسی (ایران)](README.fa.md) · [ไทย](README.th.md) · [ગુજરાતી](README.gu.md) · [ಕನ್ನಡ](README.kn.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Українська](README.uk.md) · [Čeština](README.cs.md) · [Svenska](README.sv.md) · [Dansk](README.da.md) · [Suomi](README.fi.md) · [Norsk bokmål](README.nb.md) · [Ελληνικά](README.el.md) · [עברית](README.he.md) · [Română](README.ro.md) · [Magyar](README.hu.md) · [Български](README.bg.md) · [Bahasa Melayu](README.ms.md) · [Filipino](README.tl.md) · [မြန်မာဘာသာ](README.my.md) · **ភាសាខ្មែរ** · [नेपाली](README.ne.md) · [മലയാളം](README.ml.md) · [Azərbaycan](README.az.md) · [Oʻzbekcha](README.uz.md) · [繁體中文](README.zh-TW.md)
+
+# DSH ក្លឹបហ្គេមតុ
+
+កម្មវិធីជំនួយប្រភពបើកចំហសម្រាប់ហាត់ហ្គេមតុក្នុង DeepSeek Harness (DSH): អុក ស៊ាំងឈី (អុកចិន) និងហ្គូម៉ូគុ។ បើកបន្ទះចំហៀងក្លឹប ដើម្បីលេងជាមួយម៉ូដែល DSH ដែលបានកំណត់ ដកវិញ ចាប់ផ្ដើមឡើងវិញ និងសុំពិនិត្យហ្គេម។
+
+## មុខងារសំខាន់ៗ
+
+- ម៉ាស៊ីនច្បាប់ក្នុងម៉ាស៊ីនពិនិត្យរាល់វាល និងស្ថានភាពចុងក្រោយ; AI ជ្រើសតែវាលស្របច្បាប់ ហើយមិនដែលជាប្រភពនៃការពិតទេ
+- អានបញ្ជីអ្នកផ្ដល់/ម៉ូដែលដែលកំពុងប្រើ ផ្ដល់អាទិភាពដល់កម្រិតគិតទាប និងកំណត់ដែនកំណត់ 90 s ក្នុងមួយហៅ; បង្ហាញមូលហេតុបរាជ័យខ្លីៗ
+- លេងបានទាំងសងខាង ដកវាលវិញ ចាប់ផ្ដើមឡើងវិញ រក្សាកំណត់ត្រាវាល ពិនិត្យហ្គេម និងរក្សាទុកហ្គេមរហូតដល់ 20 នៅក្នុងកម្មវិធីរុករក
+- ឯកសារយោងការបើកអុកពី CC0 Lichess Masters Opening Explorer ដែលមានពេលកំណត់ 1 s ឃ្លាំងសុវត្ថិភាព និងជម្រើសបម្រុងស្ងាត់
+- កង់កណ្ដុររំកិលទំព័រធម្មតានៅលើក្ដារ; មានតែ Ctrl/⌘+កង់ទេដែលពង្រីក (75 %–150 %)។ ស៊ាំងឈីប្រើក្ដារឈើ និងរូបកូនក្រហម/ខ្មៅដែលបានបង្កប់
+
+## ចាប់ផ្តើមរហ័ស
+
+ដំឡើងពី npm:
+```sh
+dsh plugin --profile desktop add dsh-board-club
+```
+អភិវឌ្ឍពីប្រភព:
+```sh
+git clone https://github.com/ZTOLH/dsh-board-club.git && cd dsh-board-club
+pnpm install --config.node-linker=hoisted && pnpm build
+dsh plugin --profile desktop add "link:<absolute path to clone>"
+```
+ការពិនិត្យ: `pnpm typecheck && pnpm test`។
+
+## តម្រូវការប្រព័ន្ធ
+
+DeepSeek Harness Desktop ដែលមានម៉ូដែលកំណត់រួច; Node.js និង pnpm សម្រាប់អភិវឌ្ឍន៍។
+
+## កំណត់ចំណាំ
+
+- AI ប្រើតែសម្រាប់ជ្រើសវាលស្របច្បាប់ និងផ្ដល់ការពន្យល់អប់រំ; កម្មវិធីផ្ទៀងផ្ទាត់វាលជាមួយបញ្ជីវាលស្របច្បាប់ក្នុងម៉ាស៊ីន។
+- ហ្គេមដែលរក្សាទុកមានតែប្រភេទហ្គេម វាល ខាង លទ្ធផល និងពេលវេលាប៉ុណ្ណោះ — គ្មានសោ ឬរូបភាពក្ដារទេ។
+
+## អាជ្ញាប័ណ្ណ និងការទទួលស្គាល់
+
+GPL-3.0-or-later។ ម៉ាស៊ីនច្បាប់: chess.js (BSD-2-Clause), elephantops (GPL-3.0-or-later), @johnmorrisdotca/narabe (MIT); មើល THIRD-PARTY-NOTICES.md។
+
+---
+
+សម្រាប់ព័ត៌មានលម្អិត រូបភាពអេក្រង់ និងកំណត់ចំណាំបច្ចេកទេស សូមមើល [ឯកសារភាសាចិនពេញលេញ](README.md)
+
