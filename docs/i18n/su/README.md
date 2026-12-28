@@ -2,23 +2,23 @@
 
 # Klub Déwan DSH
 
-Hiji plugin latihan kaulinan dewan-kasus kabuka pikeun DeepSeek Harness (DSH) anu nutupan Catur, Xiangqi (Cina catur) sareng Gomoku. Buka sidebar Klub Papan pikeun maénkeun ngalawan modél DSH anu dikonfigurasi, ngabatalkeun, ngamimitian deui sareng nyungkeun ulasan game.
+Plugin latihan kaulinan dewan open-source pikeun DeepSeek Harness (DSH) ngawengku Catur, Xiangqi (catur Cina) jeung Gomoku. Buka bilah sisi Board Club pikeun maén ngalawan model DSH anu dikonfigurasi, ngabatalkeun, ngamimitian deui sareng nyungkeun ulasan game.
 
 ## Fitur-fitur
 
-- Mesin aturan lokal ngabalikeun unggal gerakan sareng kaayaan terminal; AI ngan ukur milih tina gerakan hukum sareng henteu pernah sumber bebeneran
-- Maca katalog panyadia / modél aktif, resep usaha alesan anu handap sareng nerapkeun wates 90 s per telepon; nunjukkeun alesan gagal singket
-- Maénkeun salaku boh sisi, ngabatalkeun, ngamimitian deui, tetep notasi gerak, marios kaulinan sareng nyimpen dugi ka 20 gim sacara lokal dina panyungsi
-- Referénsi pembukaan catur ti CC0 Lichess Masters Opening Explorer kalayan 1 s timeout, caching jeung backback sepi
-- roda mouse ngagulung kaca normal di luhur papan; ngan Ctrl / ⁇ +roda zooms (75% ⁇ 150%). Xiangqi ngagunakeun dewan kai jeung embedded beureum / hideung sapotong sprites
+- Mesin aturan lokal ngavalidasi unggal gerak jeung kaayaan terminal; AI ngan ukur milih tina gerakan hukum sareng henteu pernah sumber bebeneran
+- Maca katalog panyadia / modél aktip, prefers usaha reasoning low jeung ngalamar wates 90 s per panggero; nembongkeun alesan gagalna singket
+- Maén salaku boh sisi, undo, ngabalikan, tetep pindah notasi, review kaulinan jeung nyimpen nepi ka 20 kaulinan sacara lokal dina panyungsi
+- Rujukan bubuka catur ti CC0 Lichess Masters Opening Explorer kalawan 1 s timeout, caching jeung silent fallback
+- Roda beurit ngagulung kaca sacara normal dina papan; ngan ukur Ctrl / ⁇ + zoom roda (75% ⁇ 150%). Xiangqi nganggo papan kai sareng sprites potongan beureum / hideung anu dipasang
 
 ## Mimiti Gancang
 
-Masang ti npm:
+Pasang ti npm:
 ```sh
 dsh plugin --profile desktop add dsh-board-club
 ```
-Ngembangkeun ti sumber:
+Ngembangkeun tina sumber:
 ```sh
 git clone https://github.com/ZTOLH/dsh-board-club.git && cd dsh-board-club
 pnpm install --config.node-linker=hoisted && pnpm build
@@ -28,16 +28,16 @@ Cék: `pnpm typecheck && pnpm test`.
 
 ## Syarat
 
-DeepSeek Harness desktop kalawan modél dikonfigurasi; Node.js jeung pnpm pikeun ngembangkeun.
+DeepSeek Harness desktop kalawan model dikonfigurasi; Node.js jeung pnpm pikeun ngembangkeun.
 
 ## Catetan
 
-- AI ngan ukur dianggo pikeun milih gerakan hukum sareng ngahasilkeun penjelasan ngajar; klien cocog sareng daptar gerakan hukum lokal sateuacan maén.
-- Kaulinan disimpen nyimpen ngan tipe kaulinan, gerakan, sisi, hasil jeung timestamp ⁇ euweuh tombol atawa papan snapshots.
+- AI ngan dipaké pikeun milih gerakan hukum jeung ngahasilkeun penjelasan pangajaran; klien cocog ngalawan daptar lokal hukum-pindahkeun saméméh maén.
+- Kaulinan anu disimpen ngan ukur nyimpen jinis kaulinan, gerak, sisi, hasil sareng cap waktos ⁇ teu aya konci atanapi snapshot dewan.
 
 ## Lisénsi & Kredit
 
-GPL-3.0 atawa salajengna. mesin aturan: chess.js (BSD-2-Clause), elephanttops (GPL-3.0-or later), @johnmorrisdotca/narabe (MIT); tingali THIRD-PARTY-NOTICES.md.
+GPL-3.0-atawa-tuluy. Mesin aturan: chess.js (BSD-2-Klausul), elephantops (GPL-3.0 atawa-tuluyna), @johnmorrisdotca/narabe (MIT); tingali THIRD-PARTY-NOTICES.md.
 
 ---
 

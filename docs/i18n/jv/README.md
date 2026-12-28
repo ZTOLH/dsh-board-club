@@ -2,15 +2,15 @@
 
 # Klub Dewan DSH
 
-Plugin latihan game papan open-source kanggo DeepSeek Harness (DSH) sing nutupi Catur, Xiangqi (Catur Cina) lan Gomoku. Bukak sidebar Klub Papan kanggo muter nglawan model DSH sing dikonfigurasi, mbatalake, miwiti maneh lan njaluk review game.
+Plugin latihan game papan sumber terbuka kanggo DeepSeek Harness (DSH) sing nutupi Catur, Xiangqi (catur Cina) lan Gomoku. Bukak sidebar Klub Papan kanggo main nglawan model DSH sing wis dikonfigurasi, mbatalake, miwiti maneh lan njaluk review game.
 
 ## Fitur
 
-- Mesin aturan lokal mbuktekake saben gerakan lan negara terminal; AI mung milih saka gerakan legal lan ora nate dadi sumber bebener
-- Maca katalog panyedhiya / model aktif, seneng gaweyan alesan sing sithik lan ngetrapake watesan 90 s saben telpon; nuduhake alasan kegagalan sing ringkes
-- Play minangka loro-lorone, mbatalake, miwiti maneh, tetep gerakan notasi, review game lan nyimpen nganti 20 game lokal ing browser
-- Referensi pambuka catur saka CC0 Lichess Masters Opening Explorer kanthi wektu kadaluwarsa, cache lan mundur bisu
-- Rodha mouse nggulung kaca biasane liwat papan; mung Ctrl / ⁇ +rodha zoom (75% ⁇ 150%). Xiangqi nggunakake papan kayu lan sprites potongan abang/ireng sing dilebokake
+- Mesin aturan lokal validasi saben pamindhahan lan negara terminal; AI mung milih saka pamindhahan legal lan ora tau dadi sumber bebener
+- Maca katalog panyedhiya / model aktif, luwih seneng upaya penalaran sing sithik lan ngetrapake watesan 90 s saben telpon; nuduhake alasan kegagalan sing ringkes
+- Play minangka salah siji sisih, mbatalake, miwiti maneh, tetep mindhah notasi, review game lan nyimpen nganti 20 game lokal ing browser
+- Rujukan bukaan catur saka CC0 Lichess Masters Opening Explorer kanthi 1 s timeout, caching lan silent fallback
+- Rodha mouse nggulung kaca kanthi normal ing papan; mung zoom Ctrl / ⁇ + roda (75% ⁇ 150%). Xiangqi nggunakake papan kayu lan sprite potongan abang / ireng sing dipasang
 
 ## Wiwit cepet
 
@@ -18,26 +18,26 @@ Instal saka npm:
 ```sh
 dsh plugin --profile desktop add dsh-board-club
 ```
-Ngembangake saka sumber:
+Mbangun saka sumber:
 ```sh
 git clone https://github.com/ZTOLH/dsh-board-club.git && cd dsh-board-club
 pnpm install --config.node-linker=hoisted && pnpm build
 dsh plugin --profile desktop add "link:<absolute path to clone>"
 ```
-Sek: `pnpm typecheck && pnpm test`.
+Priksa: `pnpm typecheck && pnpm test`.
 
 ## Syarat
 
-DeepSeek Harness desktop kanthi model sing dikonfigurasi; Node.js lan pnpm kanggo pangembangan.
+Desktop DeepSeek Harness kanthi model sing wis dikonfigurasi; Node.js lan pnpm kanggo pangembangan.
 
 ## Cathetan
 
-- AI mung digunakake kanggo milih gerakan legal lan ngasilake panjelasan pengajaran; klien cocog karo dhaptar gerakan hukum lokal sadurunge muter.
-- Game disimpen nyimpen mung jinis game, gerakan, sisih, asil lan timestamp ⁇ ora tombol utawa papan snapshot.
+- AI digunakake mung kanggo milih pamindhahan legal lan ngasilake panjelasan pengajaran; klien cocog karo dhaptar pamindhahan hukum lokal sadurunge muter.
+- Game sing disimpen mung nyimpen jinis game, pamindhahan, sisih, asil lan tandha wektu ⁇ ora ana tombol utawa snapshot papan.
 
 ## Lisensi & Kredit
 
-GPL-3.0 utawa mengko. mesin aturan: chess.js (BSD-2-Clause), elephanttops (GPL-3.0-utawa mengko), @johnmorrisdotca/narabe (MIT); deleng THIRD-PARTY-NOTICES.md.
+GPL-3.0-or-later. Rule engines: chess.js (BSD-2-Clause), elephantops (GPL-3.0 -or-later), @johnmorrisdotca/narabe (MIT); see THIRD-PARTY-NOTICES.md.
 
 ---
 
