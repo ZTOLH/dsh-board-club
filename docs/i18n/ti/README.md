@@ -1,43 +1,43 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-# ናይ DSH ቦርድ ክለብ
+# DSH Board Club
 
-ናይ ቼስ፣ ሺያንግኪ (ቻይናዊ ቼስ) ከምኡውን ጎሞኩ ዝሽፍን DeepSeek Harness (DSH) ን ዝምልከት ክፉት ምንጪ ዘለዎ ፕለጊን ናይ ቦርድ-ጨዋታ ልምምድ። ምስ ዝተቐየሩ ሞዴላት DSH ንምጻወታ ኣብ ጐድኒ ሰሌዳ ቦርድ ክለብ ተኸፊቱ፡ ዳግም ምጅማር ከምኡ'ውን ናይ ጸወታ ርእይቶታት ክትሓትት ትኽእል ኢኻ።
+አን አስተሳሰት አስተሳሰት እንደሚገኝ ነው DeepSeek Harness (DSH) ውስጥ እና አስተሳሰት እንደሚገኝ ነው አስተሳሰት እና አስተሳሰት ነው እና አስተሳሰት እንደሚገኝ ነው። አስተሳሰት የBoard Club ሰንሰን እንደሚገኝ ነው እና በተመረጡ አስተሳሰት እንደሚገኝ ነው።
 
 ## ባህርያት
 
-- ናይ ከባቢ ሕግታት ሞተር ንነፍሲ ወከፍ ምንቅስቓስን መደምደምታውን ኩነታት ይእዝዝ፣ AI ካብ ሕጋዊ ምንቅስቓሳት ጥራይ እዩ ዝመርጽ፡ ከምኡ'ውን ምንጪ ሓቂ ኣይኮነን።
-- ንጡፍ ኣገልጋሊ/ሞዴል ካታሎግ ይንብብ፡ ነቲ ውሑድ ናይ ምኽርታት ጻዕሪ ይመርጽ፣ ኣብ ሓደ ጻውዒት 90 ሰከንድ ገደብ ይጥቀም፤ ቅሉዕ ምኽንያት ምቅላስ የርኢ
-- ከም ክልቲኡ ወገን ግበር፡ ኣሰሪሕካ፣ ዳግም ከተስጉም፡ ናይ ምንቅስቓስ ምልክት ሓልው፡ ጸወታታት ጠመተ፡ ኣብ መርመርቲ ድማ ክሳብ 20 ጸወታታት፡ ብደረጃ ቦታኻ ኣድሕን
-- ናይ ቼክ ክፉት ጠውቑ ካብ CC0 Lichess Masters Opening Explorer ምስ 1 ሰከንድ ግዜ፣ ካሽንግን ስቕታዊ ውድቀት
-- ሳንጊ፡ ብወገኑ ኣብ ልዕሊ ሰሌዳ እታ ገጽ ትጐዓዝ፣ Ctrl/ ⁇ +wheel zooms ጥራይ (75% ⁇ 150%)
+- የተለያዩ አስተሳሰት ለእያንዳንዱ አስተሳሰት እና የመጨረሻ አስተሳሰት እንደሚገኝ ነው; AI እንደሚገኝ ነው እና እንደሚገኝ ነው እንደሚገኝ ነው
+- የተለያዩ አስተሳሰት እና አስተሳሰት ለመረጃ እንደሚገኝ ነው፣ እንደሚገኝ ነው እና 90 የአገልግሎት እንደሚገኝ ነው; አስተሳሰት ለመረጃ እንደሚገኝ ነው
+- አንድ አስተሳሰት ወይም አስተሳሰት እንደሚገኝ ነው፣ አስተሳሰት ወይም አስተሳሰት እንደሚገኝ ነው፣ አስተሳሰት ወይም አስተሳሰት እንደሚገኝ ነው፣ አስተሳሰት ወይም አስተሳሰት እንደሚገኝ ነው፣ አስተሳሰት ወይም አስተሳሰት እንደሚገኝ ነው
+- አስተሳሰት እንደሚገኝ ነው CC0 Lichess Masters Opening Explorer ውስጥ 1 s እንደሚገኝ ነው፣ አስተሳሰት እንደሚገኝ ነው፣ አስተሳሰት እንደሚገኝ ነው
+- ማይቃ የመስቀል እንደሚገኝ ነው እና አስተሳሰት እንደሚገኝ ነው; አንድ አስተሳሰት ወይም አስተሳሰት እንደሚገኝ ነው (75%–150%). Xiangqi እንደሚገኝ ነው እና አስተሳሰት እንደሚገኝ ነው
 
 ## ቀልጢፍካ ምጅማር
 
-ካብ npm ምትካል
+npm ውስጥ እንደሚገኝ ነው:
 ```sh
 dsh plugin --profile desktop add dsh-board-club
 ```
-ካብ ምንጪ ተበጊሱ
+ለመሆን እንደሚገኝ ነው:
 ```sh
 git clone https://github.com/ZTOLH/dsh-board-club.git && cd dsh-board-club
 pnpm install --config.node-linker=hoisted && pnpm build
 dsh plugin --profile desktop add "link:<absolute path to clone>"
 ```
-ቼክ: `pnpm typecheck && pnpm test`
+የተፈጥሮ አስተያየት: `pnpm typecheck && pnpm test`።
 
 ## ብቕዓታት
 
-DeepSeek Harness ዴስክቶፕ ምስ ዝተቐየረ ሞዴል; Node.js ከምኡ'ውን pnpm ንፍራይ።
+DeepSeek Harness desktop የተገለጸው ሰርቸው; Node.js እና pnpm የመፍታት የተገለጸው።
 
 ## ትሕዝቶ
 
-- AI ንሕግን ምንቅስቓሳትን ንምምራጽ ጥራይ እዩ ዝጥቀም፤ እቲ ክሊየን ቅድሚ ምጻው ምስታ ከባቢኣዊ ሕጊ-ምንቅስቓስ ዝርዝር ይወዳደር።
-- ዝተሓድሩ ጸወታታት ናይ ጸወታ ዓይነት፡ ምንቅስቓሳት፡ ጎኒ፡ ውጽኢት ከምኡ'ውን ግዜ ⁇ ቁልፊ ወይ ናይ ሰሌዳ ቅጽበታዊ ስእሊ ጥራይ እዮም ዚእከቡ።
+- AI የተጠቀም ነው አንድ በአንድ የስህተት ስርዓት እና ስራ መብቶች የተፈጥሮ አስተያየት ማስገባት ነው; የተገለጸው በአንድ የስህተት ስርዓት ውስጥ ማስገባት ነው።
+- የተመረጡ መሆን የሚያስቀም አስተያየት ነው አንድ በአንድ የስህተት ስርዓት ውስጥ ማስገባት ነው; የተመረጡ መሆን የሚያስቀም አስተያየት ነው።
 
 ## ፍቃድ & ክሬዲት
 
-GPL-3.0 ወይ ዝሓሸ። መትከላት ሕጊ: chess.js (BSD-2-Clause), elephanttops (GPL-3.0-or later), @johnmorrisdotca/narabe (MIT); Third-PARTY-NOTICES.md ርአ
+GPL-3.0-or-later. የስርዓት ስርዓት: chess.js (BSD-2-Clause), elephantops (GPL-3.0-or-later), @johnmorrisdotca/narabe (MIT); የተገለጸው THIRD-PARTY-NOTICES.md ውስጥ።
 
 ---
 
