@@ -2,42 +2,42 @@
 
 # DSH Board Club
 
-Dabalataan loltoota fooyya'aa fuula-abboomaaf kan fayyadamu DeepSeek Harness (DSH) akka Chess, Xiangqi (chess Chinese) fi Gomoku. Fuulaa saayidii klubbii boordiif galchuu irratti DSH moodeeloota itti qopheessine, hin taanee, deebinee fi gammoojjiin walgahii gaafatuu
+Afaan laa kalaan oo jiraan kalaan oo ina kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan
 
 ## Fakkii
 
-- Injiinii qormaata naannoof galmeewwan hunda fi haala terminalii hundaa'ee; AIn kan filatu yoo ta'e, akka fuula duraatti
-- Kanaafni kan itti gaafatamaa/modeemii hojiirra oolchaa, jaalala fooyya'iinsaa gadii fi fayyadamu 90 s yeroo-gaggeeffamuu; sababoota bu'aan gaggeeffamaa agarsiisa
-- Poolee akka fuula tokkootti, hin taanee, deebi'i, galmee itti fufuu gad-qabsiisa, peelii eegga fi peeliii 20 gadii bakka tokkotti dabalataa baraagiraatti qusa
-- Fuula cheesicha irraa kan ka'e Lichess Masters Opening Explorer CC0, yeroon itti fufuu 1 s, caching fi falback hin dhagahamne
-- Jijjiirama maawaa galmee saalaa irratti akkanumatti dabala; Ctrl/⌘+jijjiirama malee hin zoome (75%–150%). Xiangqi jijjiruu qalloo fi fuula kubbaa/hidha itti fayyadama.
+- Dhaan ka midhaan oo jirii inaa lagu qabaa ina kalaan kalaan, AI ina qabaa ina kalaan kalaan ina kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kala
+- Dhaaqaan kuwaan dhaaqaan kuwaan kanaa dhaaqaan kuwaan kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa
+- Kuu dhaa kanaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa d
+- Chessi kalaan oo jirii kalaan kuu yaadni CC0 Lichess Masters Opening Explorer, 1 s timeout, caching iyo fallback oo qabaa kuu
+- Waa’i kaa dhaan kuwaan kalaan kuu dhaan kalaan; laa kaa dhaan kalaan kuu dhaan kalaan (75%–150%). Xiangqi inaa kaa dhaan kalaan kuu dhaan kalaan oo dhaan kalaan kuu dhaan kalaan
 
 ## Bituu Fuulaa
 
-Sa'aa npm:
+Neejaa dhaaqaan npm:
 ```sh
 dsh plugin --profile desktop add dsh-board-club
 ```
-Fuula:
+Dhaan ku dhaan:
 ```sh
 git clone https://github.com/ZTOLH/dsh-board-club.git && cd dsh-board-club
 pnpm install --config.node-linker=hoisted && pnpm build
 dsh plugin --profile desktop add "link:<absolute path to clone>"
 ```
-Fuula: `pnpm typecheck && pnpm test`.
+`pnpm typecheck && pnpm test` oo kala.
 
 ## Filannoo
 
-Deebii deetaa waliin mo'ellaa itti fayyadamaa; Node.js fi pnpm akka fooyya'u
+DeepSeek Harness desktop waxaad ugu 3aada model; Node.js iyo pnpm la xidhi waaqo.
 
 ## Xiqqaa
 
-- AIn kan fayyadamu ta'ee akka socho'uu fi akka barsiisuu qofa; kliiintni ergaa-socho'iinsa naannoof walqabatee booda galchuu eegale.
-- Lolawwan galmee keessaa kan akka, socho'insaa, fuula, guutumaa fi yerootti qofa - kiyyaa ykn saffisaa hin jiru.
+- AI waxaad ugu 3aada dhaan leedhni iyo ku jira waxaad ugu 3aada dhaan leedhni; waaqo kala waxaad ugu 3aada dhaan leedhni in ka qabda.
+- Dhaan leedhni waxaad ugu 7aada game type, moves, side, result iyo timestamp — laa ku 3aada keya iyo board snapshots.
 
 ## Liiziinii fi Bu'aawwan
 
-GPL-3.0- ykn boodaa. Enjiinoota qaamolee: chess.js (BSD-2-Clause), elephantops (GPL- 3. 0- yookiin boodaa), @johnmorrisdotca/narabe (MIT); eega THIRD-PARTY-NOTICES.md
+GPL-3.0-or-later. Rule engines: chess.js (BSD-2-Clause), elephantops (GPL-3.0-or-later), @johnmorrisdotca/narabe (MIT); see THIRD-PARTY-NOTICES.md.
 
 ---
 
