@@ -1,16 +1,16 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-# Ụlọ ọrụ DSH Board Club
+# DSH Board Club
 
-A na-emeghe isi iyi board-egwuregwu omume ngwa mgbakwunye maka DeepSeek Harness (DSH) ekpuchi Chess, Xiangqi (Chinese chess) na Gomoku. Mepee Board Club sidebar igwu megide configured DSH ụdị, undo, restart na rịọ egwuregwu nyochaa.
+Ihe mgbakwunye na-emeghe maka DeepSeek Harness (DSH) nke na-ekpuchi Chess, Xiangqi (Chinese chess) na Gomoku. Mepee ogwe osisi Club iji kpọọ megide ụdị DSH ahaziri, kagbuo, malitegharịa ma rịọ nyocha egwuregwu.
 
 ## Ihe Ndị Dị Mkpa
 
-- Usoro mpaghara engine na-akwado ọ bụla ije na njedebe ala; AI naanị họrọ site iwu ije na bụ mgbe isi iyi nke eziokwu
-- Na-agụ katalọgụ ọrụ na-arụ ọrụ / ụdị, na-ahọrọ obere mgbalị echiche ma tinye njedebe 90 s kwa oku; gosipụtara ihe kpatara ọdịda dị nkenke
-- Play dị ka ma n'akụkụ, undo, maliteghachi, na-agagharị notation, nyochaa egwuregwu na chekwaa ruo 20 egwuregwu na mpaghara na nchọgharị
-- Nkọwa mmeghe nke Chess site na CC0 Lichess Masters Opening Explorer na 1 s timeout, caching na nkịtị ọdịda azụ
-- Mouse wheel scrolls the page normally over the board; naanị Ctrl/ ⁇ +wheel zooms (75% ⁇ 150%). Xiangqi na-eji osisi osisi na etinyere red / black bit sprites
+- Usoro iwu mpaghara na-enyocha ọ bụla na ọnọdụ njedebe; AI na-ahọrọ naanị site na iwu iwu ma ọ bụghị isi iyi nke eziokwu
+- Na-agụ ndị na-arụsi ọrụ ike na-eweta / nlereanya katalọgụ, prefers ala arụmụka mgbalị na-emetụta a 90 s kwa oku ịgba; egosi nkenke ọdịda ihe
+- Gwuo dị ka akụkụ ọ bụla, dozie, malitegharịa, debe akara ngosi, nyochaa egwuregwu ma chekwaa ihe ruru egwuregwu 20 na mpaghara na ihe nchọgharị ahụ
+- Chess na-emepe ihe site na CC0 Lichess Masters Opening Explorer na 1 s timeout, caching and silent fallback
+- Mouse wheel scrolls page normally over the board; naanị Ctrl/ ⁇ +wheel zooms (75% ⁇ 150%). Xiangqi na-eji osisi osisi ma tinye sprites uhie / ojii
 
 ## Malite Ngwa ngwa
 
@@ -24,20 +24,20 @@ git clone https://github.com/ZTOLH/dsh-board-club.git && cd dsh-board-club
 pnpm install --config.node-linker=hoisted && pnpm build
 dsh plugin --profile desktop add "link:<absolute path to clone>"
 ```
-Ihe ndị a bụ: `pnpm typecheck && pnpm test`.
+Nyocha: `pnpm typecheck && pnpm test`.
 
 ## Ihe Ndị A Chọrọ
 
-DeepSeek Harness desktọọpụ na a configured nlereanya; Node.js na pnpm maka mmepe.
+DeepSeek Harness desktọọpụ nwere ụdị ahaziri; Node.js na pnpm maka mmepe.
 
 ## Ihe odide
 
-- A na-eji AI naanị iji họrọ usoro iwu ma mepụta nkọwa nkuzi; onye ahịa ahụ kwekọrọ na ndepụta nke usoro iwu mpaghara tupu egwu.
-- Egwuregwu echekwara na-echekwa naanị ụdị egwuregwu, mmegharị, akụkụ, nsonaazụ na akara oge ⁇ enweghị igodo ma ọ bụ bọọdụ snapshots.
+- A na-eji AI eme ihe naanị iji họrọ iwu na-agagharị ma mepụta nkọwa nkuzi; onye ahịa ahụ kwekọrọ na ndepụta iwu mpaghara tupu ị na-egwu egwu.
+- Egwuregwu echekwara na-echekwa naanị ụdị egwuregwu, mmegharị, akụkụ, nsonaazụ na timestamp ⁇ enweghị igodo ma ọ bụ bọọdụ snapshots.
 
 ## Akwụkwọ ikike & Ebe E Si Nweta
 
-GPL-3.0 ma ọ bụ mgbe e mesịrị. Ụzọ iwu: chess.js (BSD-2-Clause), elephanttops (GPL-3.0-ma ọ bụ mgbe a gasịrị), @johnmorrisdotca/narabe (MIT); lee THIRD-PARTY-NOTICES.md.
+GPL-3.0-ma ọ bụ mgbe e mesịrị. Iwu iwu: chess.js (BSD-2-Clause), elephantops (GPL-3.0 ma ọ bụ mgbe emechara), @johnmorrisdotca/narabe (MIT); lee THIRD-PARTY-NOTICES.md.
 
 ---
 
