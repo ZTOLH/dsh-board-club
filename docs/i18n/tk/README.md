@@ -1,43 +1,43 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-# DSH Ýolbaşçylyk Kluby
+# DSH Board Club
 
-DeepSeek Harness (DSH) üçin açyk esbaply etek oýunlary üpjün edýän ekleme. Şahs, Xiangqi (Çin şahsyýeti) we Gomoku. Konfigurasiýa edilen DSH modelleri bilen oynamak üçin Board Club tarap çaryny açyň, gaýdyp başlaň we oýun tekliplerini sorap bilersiňiz.
+DeepSeek Harness (DSH) üçin Chess, Xiangqi (Çin şahmatı) Gomoku 
 
 ## Öňki aýratynlyklar
 
-- Ýurduň kadalary motory her bir hereketini we terminal ştatyny tassyklaýar; AI diňe kanun hereketlerinden saýlaýar we hiç haçan hakykatyň esasy gözbaşy däldir
-- Aktywly sylagçy/model katalogyny okadýar, az pikirlenme çalyşmagy gowy görýär we her seslenmäge 90 s limitini ulanýar; kemçilikleriň sebäbini gysgaça görkezýär
-- Her iki tarapda oýnaň, gaýd et, ýene başlaň, hereketleri ýazgaryň, oýunlary seret we tarapyndan 20 oýunlary sakla
-- Şahmat açyşy üçin CC0 Lichess Masters Açyş Explorer-dan 1 s wagtly, kaş we sessiz gaýd etmek bilen
-- Garawul diňi (Garawul diňiniň) 2004-nji ýylyň 15 - nji sentýabrynda çykan "Alarma" žurnalyna seret.
+- Yerli qaydalar motorı hər bir hərəkət və son halı təsdiqləyir; AI yalnız qəbul edilən hərəkətlərdən seçir və doğruluq kaynayılmaz
+- Aktiv provider/model kataloğını okuyur, az düşünme çəkisini tənzimləyir və əmrlər üçün 90 saniyə limiti qoyur; qısa səbəblərni göstərir
+- Yg, 
+- CC0 Lichess Masters Opening Explorer 1 -, - 
+- Mous wheel sayı 100%-150% arası 75%-150% təşkil edir; Xiangqi yaxın təşkil edilir və qırmızı/qırmızı qələm qələmli qələm qələmli qələm qələmli qələm qələmli qələm qələmli qələm qələmli qələm qələmli qələm qələmli qələm qələmli qələm qələmli qələm qələmli qələm qələmli qələm qələmli qələm qələmli qələm qələmli qələm qələmli qələm qələmli qələm qələmli qələm qələmli qələm qələmli qələm qələmli qələm qələmli qələm qələmli qələm qələmli qələm qələmli qələm qələmli qələm qələmli qələm qələmli qələm qələmli qələm qələmli qələm qələmli qələm qələmli qələm qələmli qələm qələmli qələm qələmli qələm qələmli qələm qələmli qələm qələmli qələm qələmli qələm qələmli qələm qələmli qə
 
 ## Tizden başlamak
 
-Npm-den goý:
+npm:
 ```sh
 dsh plugin --profile desktop add dsh-board-club
 ```
-Çykgydan taýýarlan:
+Kaynaqdan təşkil et:
 ```sh
 git clone https://github.com/ZTOLH/dsh-board-club.git && cd dsh-board-club
 pnpm install --config.node-linker=hoisted && pnpm build
 dsh plugin --profile desktop add "link:<absolute path to clone>"
 ```
-Çekler: `pnpm typecheck && pnpm test`.
+Yekinlər: `pnpm typecheck && pnpm test`.
 
 ## Çykgytlar
 
-DeepSeek Harness (depoşta) konfigurasiýalan nusgasy bilen; Node.js we pnpm üçin
+DeepSeek Harness desktop, model qurulmuş; əməliyyat üçün Node.js və pnpm.
 
 ## Ýapyklamalar
 
-- AI diňe kanun hereketlerini saýlamak we öwretmek üçin düşündirmeler taýýarlamak üçin ulanylýar; klient oýnamagyň öň ýerli kanun hereketleri royjy bilen deňeşdirilýär.
-- Saved oýunlar diňe oýun görnüşi, hereketleri, taraplary, netijesi we wagt möhürini saklaýarlar ⁇ hiç bir düýşler ýa-da tablon çalt çekiler ýok.
+- AI yalnız qanunlar üzrə hərəkətləri seçib və təlim məlumatlarını yaratır; oynama öncə lokal qanun hərəkət listi ilə müqayisə olunur.
+- Saqlanmış oyunlar yalnız oyun növü, hərəkətlər, tərəf, nəticə və saat məlumatlarını saxlayır — klawish və ya qurultu şəkiləri yoxdur.
 
 ## Lisans we kreditler
 
-GPL-3.0 ýa-da soňky. Kanunlar motory: chess.js (BSD-2-Clause), elephantops (GPL-3.0- ýa-da soňy), @johnmorrisdotca/narabe (MIT); seret III-PARTY-NOTICES.md
+GPL-3.0 və ya daha sonrayı. Qaydalar motorları: chess.js (BSD-2-Clause), elephantops (GPL-3.0 və ya daha sonrayı), @johnmorrisdotca/narabe (MIT); ən çox istifadə olunan üçün THIRD-PARTY-NOTICES.md.
 
 ---
 
