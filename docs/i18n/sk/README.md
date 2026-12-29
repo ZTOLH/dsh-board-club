@@ -1,43 +1,43 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-# Klub predstavenstva DSH
+# DSH Board Club
 
-Plugin pre DeepSeek Harness (DSH) s otvoreným zdrojom, ktorý zahŕňa šachy, Xiangqi (čínske šachy) a Gomoku. Otvorte bočný riadok Board Club, aby ste mohli hrať proti konfigurovaným modelom DSH, zrušiť, restartovať a požiadať o recenzie hry.
+Otvorený plugin na trénovanie hráča pre DeepSeek Harness (DSH), ktorý zahŕňa šach, Xiangqi (chinšké šachy) a Gomoku. Otvorte panel Board Club, aby ste hrali proti nastaveným DSH modelom, vrátili pohyb, spustili novú hru a požiadali o hodnotenie hry.
 
 ## Vytváranie
 
-- Lokálne pravidlá motor potvrdzuje každý pohyb a terminálny stav; AI si vyberá len z právnych pohybov a nikdy nie je zdrojom pravdy
-- Číta aktívneho kataloga poskytovateľa/modelu, preferuje nízku náročnosť rozumu a uplatňuje 90 sekúndový limit na hovor; ukazuje zrejmé dôvody poruchy
-- Hrať ako oboch strán, zrušiť, restartovať, udržať pohyb notáciu, preskúmať hry a uložiť až 20 hier lokálne v prehliadači
-- Referencia na otvorenie šachu z CC0 Lichess Masters Opening Explorer s 1 s časovým výpadkom, ukladaním v predkladoch a tichým spätným odstupom
-- Hladina myši zvyčajne prevráti stránku cez dosku; len zoomovanie Ctrl/ ⁇ +hled (75% ⁇ 150%). Xiangqi používa drevenú dosku a vložené červené/čierne kúsky sprites
+- Lokálny pravidlový motor overuje každý pohyb a konečný stav; umelá inteligencia vyberie len z povolených pohybov a nikdy nie je zdrojom pravdy
+- Číta aktívny katalog poskytovateľa/modelu, preferuje nízku úroveň rozvoja a aplikuje limit 90 sekúnd na volanie; zobrazuje krátky dôvod zlyhania
+- Hrajte ako jednu stranu, vráťte pohyb, spustite novú hru, uchovajte notáciu pohybu, hodnotite hry a uchovajte až 20 hráčskych hier lokálne v prehľadu
+- Referencia na otváranie šachu z CC0 Lichess Masters Opening Explorer s časovým limitom 1 s, cache a tichý fallback
+- Kliknutím myši prehliadka prechádza stránku normálne nad hracím plánom; len Ctrl/⌘+kliknutie myši zväčšuje (75%–150%). Xiangqi používa drevený plán a vložené obrázky červených a čiernych kameňov
 
 ## Rýchly začiatok
 
-Instaľovanie od npm:
+Inštalácia z npm:
 ```sh
 dsh plugin --profile desktop add dsh-board-club
 ```
-Vývoj z zdroja:
+Vývoj z zdrojov:
 ```sh
 git clone https://github.com/ZTOLH/dsh-board-club.git && cd dsh-board-club
 pnpm install --config.node-linker=hoisted && pnpm build
 dsh plugin --profile desktop add "link:<absolute path to clone>"
 ```
-`pnpm typecheck && pnpm test`.
+Kontroly: `pnpm typecheck && pnpm test`.
 
 ## Požiadavky
 
-DeepSeek Harness desktop s konfigurovaným modelom; Node.js a pnpm pre vývoj.
+Desktop prehladávateľho prostredia s nastaveným modelom; Node.js a pnpm pre vývoj.
 
 ## Poznámky
 
-- AI sa používa len na výber právnych pohybov a výroba výučkových vysvetlení; klient pred hraním spĺňa miestny zoznam legálnych pohybov.
-- Zachované hry ukladajú iba typ hry, pohyby, stránku, výsledok a časovú značku ⁇ žiadne klávesy alebo zábery na tabuľke.
+- AI sa používa len na výber právnych pohybov a vytvorenie výkladov pre vyučovanie; klient porovnáva s lokálnym zoznamom právnych pohybov pred hraním.
+- Uložené hry uchovávajú len typ hry, pohyby, stranu, výsledok a čas – žiadne kľúče alebo snímky pozícii.
 
 ## Licencia a kreditné prostriedky
 
-GPL-3.0 alebo novšie. Pravidlá motory: chess.js (BSD-2-Clause), elephantops (GPL-3.0-alebo novšie), @johnmorrisdotca/narabe (MIT); pozri THIRD-PARTY-NOTICES.md.
+GPL-3.0 alebo novšie. Engine pre pravidlá: chess.js (BSD-2-Clause), elephantops (GPL-3.0 alebo novšie), @johnmorrisdotca/narabe (MIT); pozrite sa na súbor THIRD-PARTY-NOTICES.md.
 
 ---
 
