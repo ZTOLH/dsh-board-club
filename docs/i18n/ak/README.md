@@ -2,42 +2,42 @@
 
 # DSH Board Club
 
-Adwumakuo board game practice plugin a ɛwɔ hɔ ma DeepSeek Harness (DSH) a ɛfa Chess, Xiangqi (China chess) ne Gomoku ho.
+Agodie a w'atumi de adi dwuma ma DeepSeek Harness (DSH) a ɛfa Chess, Xiangqi (Chinese chess) ne Gomoku ho.
 
 ## Nneɛma a ɛwɔ hɔ
 
-- Ɛwɔ hɔ mmara mfiri no gye nkontaa biara ne awiei tebea; AI de mmirika a ɛyɛ mmara nkutoo na ɛpaw na ɛnnyɛ nokware no nsunsuansoɛ
-- Kenkan ɔsofoɔ/nsuasuafoɔ a wɔwɔ hɔ no ho nsɛm, gye adwenkyerɛ mmɔdenbɔ a ɛkorɔn na ɔde 90 s wɔ frɛ biara mu; kyerɛ nsɛdi a ɛkɔfa ɔhaw ba
-- Bɔ sɛ ɔfã biara, twe, san bɔ, hwɛ nsesae a wɔatwa, hwɛ agodie no ho nsɛm na fa kɔto agodie 20 wɔ wo browser mu
-- Sεnea wɔde bͻ nnwom a wɔato so no di dwuma no, wͻn de saa nsεm yi nyinaa bͻ wo ho ban.
-- Nkrataa a wɔtotow no fa paneɛ no so; Ctrl/ ⁇ +wheel zooms nko (75% ⁇ 150%). Xiangqi de dua board ne kratafa kɔkɔɔ/nwa a wɔde ahyɛ mu sprites di dwuma
+- Local rules engine no si kwan biara ne terminal state no so dua; AI no di mmara kwan nyinaa akyi na ɛnnyɛ nokwaresɛm no fabea
+- Kenkan dwumadiefoɔ/nkyerεkyerεfoɔ no nkrataa a w'atwerε no, pɛ nsusuyε a εnyε kεse na fa nnɔnhwerew 90 si dwuma biara so; da mfomsoɔ ho nsunsuansoɔ adi pefee
+- Di agorɔ sɛ ɔfã biara, yɛ adeyɛ no, san bɔ no bio, fa nnoɔma no di dwuma, kenkan agodie no na kora agodie bɛyɛ 20 wɔ browser no mu
+- Chess opening reference from the CC0 Lichess Masters Opening Explorer with 1 s timeout, caching and silent fallback
+- Mouse wheel scrolls the page normally over the board; only Ctrl/ ⁇ +wheel zooms (75% ⁇ 150%). Xiangqi uses a wood board and embedded red/black piece sprites
 
 ## Ahyɛase a Ɛtwa Ntɛm
 
-Fa firi npm:
+Siesie firi npm:
 ```sh
 dsh plugin --profile desktop add dsh-board-club
 ```
-Efi baabi a wofii bae:
+Fi beae a efi bae no:
 ```sh
 git clone https://github.com/ZTOLH/dsh-board-club.git && cd dsh-board-club
 pnpm install --config.node-linker=hoisted && pnpm build
 dsh plugin --profile desktop add "link:<absolute path to clone>"
 ```
-Nkrataa ahodoɔ a etwa sɛ yɛhyehyɛ wɔ kasahorow mu:
+Hwԑ ase: `pnpm typecheck && pnpm test`.
 
 ## Nsεm a wɔde di dwuma
 
-DeepSeek Harness desktop a ɛwɔ configured model; Node.js ne pnpm ma nkɔsoɔ.
+DeepSeek Harness desktops a' wɔn de no yɛ model; Node.js ne pnpm ma development.
 
 ## Nkrataa ahodoɔ a etwa sɛ yɛhyehyɛ
 
-- Wɔde AI di dwuma de paw mmaransɛm a ɛfa mmara ho na ɛma nkyerɛkyerɛmu; obi a ɔhwɛ so no gyina mmara a ɛfa mmara mu nsɛm ho wɔ hɔ ansa na ɔreyɛ.
-- Agodie a wɔde sie no gye agodie no ho nsɛm, ne mmirika, ne faako, ne nsεm ne bere stamp ⁇ nketewa anaa board snapshots biara.
+- Wͻde AI di dwuma de paw kwan a wͻn fa so na wͻkyerɛ nkyerɛkyerɛmu; kͻfo no ne wͻn a wͻdi wͻn afa so no di nsεm bere a wͻrekyεε agodie.
+- Agorɔ a wɔde asie no fa agodie, akwantu, afa, nea efii mu bae ne bere ano ⁇ ɛnfa nsaano nkyerɛwee anaa agodie ho mfonini biara.
 
 ## Adwumayɛ ho agyinatuo ne nkontaabu
 
-GPL-3.0 anaa akyire yi. mmara enjini: chess.js (BSD-2-Clause), elephanttops (GPL-3.0-anaa akyire yi), @johnmorrisdotca/narabe (MIT); hwɛ THIRD-PARTY-NOTICES.md.
+GPL-3.0-or-later. Rules engines: chess.js (BSD-2-Clause), elephantops (GPL-3.0 -or-later), @johnmorrisdotca/narabe (MIT); see THIRD-PARTY-NOTICES.md.
 
 ---
 
