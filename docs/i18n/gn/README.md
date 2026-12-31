@@ -1,16 +1,16 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-# DSH Junta Club-pe guarã
+# DSH Atyvete
 
-Peteĩ plug-in de código abierto omboguatáva ñembosarái DeepSeek Harness (DSH) -pe g̃uarã, oikehápe Ajedrez, Xiangqi (ajedrez chino) ha Gomoku.
+Peteĩ plug-in de código abierto omboguatáva DeepSeek Harness (DSH) ha'éva ajedrez, Xiangqi (ajedrez chino) ha Gomoku. Eike Club del Tablero-pe eha'ã hag̃ua umi modelo DSH oñemohendava ndive, embotove, emoñepyrũjey ha eporandu jehechajey.
 
 ## Mba'eporã
 
-- Reglas locales motor omoañete opaite movimiento ha estado terminal; IA oiporavo movimiento legal ha araka'eve ndaha'éi añetegua fuente
-- Omoñe'ê proveedor activo/modelo catálogo, oiporavo esfuerzo de razonamiento sa'i ha omohenda límite 90 s por llamada; ohechauka razón fallida
-- Eha'ã oimeraẽ lado-pe, emboyke, emoñepyrũjey, eñongatu notación de movimiento, ehecha jey umi ñembosarái ha eñongatu 20 ñembosaraipavẽ ne kundahárape
-- Referencia de apertura de ajedrez CC0 Lichess Masters Opening Explorer-gui 1 s tiempo de espera, caché ha ñembohekove kirirĩháme
-- Mávapa oipuru pe ta'ãnga ha mba'e'oka ombojere hag̃ua kuatiarogue, Ctrl/ ⁇ +ta'ãnga añónte oñemombarete (75% ⁇ 150%).
+- Umi mbojojaha rendaguáva omoneĩ opaite ñemongu'e ha estado terminal; IA oiporavo umi movimiento legal-gui añónte ha araka'eve ndaha'éi pe añetegua fuente
+- Ohai catálogo de proveedor activo/modelo, oiporavo esfuerzo razonamiento sa'i ha omohenda límite 90 s por llamada; ohechauka razón fallida
+- Ejapo opaite mba'e, emboyke, emoñepyrũjey, eñongatu ñemongu'e, ehechajey umi ñembosarái ha eñongatu 20 ñembosaraipavẽ ne kundahárape
+- Ojejapo hag̃ua peteĩ referencia CC0 Lichess Masters Opening Explorer-gui, 1 s tiempo de espera, caché ha fallback silencioso ndive
+- Roto de ratón ombojere página normalmente tablero ári; Ctrl/ ⁇ +roto añónte ombohetia'e (75% ⁇ 150%). Xiangqi oipuru peteĩ tablero yvyra ha umi sprite oñemoĩva pytã / hũ
 
 ## Oñepyrũ pya'e
 
@@ -28,16 +28,16 @@ Ohecha: `pnpm typecheck && pnpm test`.
 
 ## Requisitos
 
-DeepSeek Harness escritorio peteĩ modelo configurado ndive; Node.js ha pnpm akãrapu'ãrã.
+DeepSeek Harness escritorio peteĩ modelo configurado; Node.js ha pnpm ñemongu'e hag̃ua.
 
 ## Ñemohenda:
 
-- IA ojeiporu oiporavo hag̃uã umi movimiento legal ha ojapo explicación de enseñanza; cliente ojokupyty lista de movimientos legales local ndive oñembosarái mboyve.
-- Umi ñembosarái oñeñongatúva oguereko mba'eichagua ñembosaráirã, movimiento, lado, resultado ha tiempo ⁇ ndaipóri teclas térã tabla instantánea.
+- IA ojeporu oiporavo hag̃uã movimiento legal ha ojapo explicación mbo'ehaópe g̃uarã; cliente ojokupyty lista de movimientos legales local ndive oñemboguata mboyve.
+- Umi juego oñeñongatúva omboyke tipo de juego, movimiento, lado, resultado ha marca de tiempo ⁇ ndaipóri teclas ni ta'ãnga.
 
 ## Licencia & Créditos rehegua
 
-GPL-3.0- térã ipyahuvéva. Regla motores: chess.js (BSD-2-Clause), elephantops (GPL-3.0 ha ipyahuveva), @johnmorrisdotca/narabe (MIT); ehecha THIRD-PARTY-NOTICES.md.
+GPL-3.0- térã ipyahúva. Regla engines: chess.js (BSD-2-Clause), elephantops (GPL-3.0 ha ipyahúva), @johnmorrisdotca/narabe (MIT); ehecha THIRD-PARTY-NOTICES.md.
 
 ---
 

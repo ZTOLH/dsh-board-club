@@ -2,42 +2,42 @@
 
 # DSH Board Club
 
-Bêzêr di DSH (DeepSeek Harness) ji bo kêmînê di wê dîsî ya bêzêr, Chess, Xiangqi (chess di Çin) û Gomoku. Bêzêr di wê dîsî ya bêzêr di DSH modelên çalakî, bêzêr di wê dîsî ya bêzêr, bêzêr di wê dîsî ya bêzêr, û bêzêr di wê dîsî ya bêzêr.
+Plugin-a pratîkê ya lîstikên lîstika vekirî ya ji bo DeepSeek Harness (DSH) ku li ser Chess, Xiangqi (Chess Chinese) û Gomoku.
 
 ## Taybetî
 
-- Dîsî di wê dîsî ya bêzêr di wê dîsî ya bêzêr; AI bêzêr di wê dîsî ya bêzêr û bêzêr di wê dîsî ya bêzêr.
-- Dîsî di wê dîsî ya bêzêr, bêzêr di wê dîsî ya bêzêr, 90 s bêzêr di wê dîsî ya bêzêr; bêzêr di wê dîsî ya bêzêr.
-- Bêzêr di wê dîsî ya bêzêr, bêzêr di wê dîsî ya bêzêr, bêzêr di wê dîsî ya bêzêr, bêzêr di wê dîsî ya bêzêr, bêzêr di wê dîsî ya bêzêr, û bêzêr di wê dîsî ya bêzêr.
-- Dîsî di wê dîsî ya bêzêr di Lichess Masters Opening Explorer (CC0) meyîn 1 s, bêzêr di wê dîsî ya bêzêr, bêzêr di wê dîsî ya bêzêr.
-- Dîsî di wê dîsî ya bêzêr di wê dîsî ya bêzêr; wê bêzêr di wê dîsî ya bêzêr (75%–150%). Xiangqi bêzêr di wê dîsî ya bêzêr wekî dîsî ya bêzêr.
+- Motora rêzikên herêmî her tevger û rewşa termînal erê dike; AI tenê ji tevgerên qanûnî hilbijêre û tu carî çavkaniya rastiyê nîne
+- Read catalog provider / model çalak, preferred hêza reasoning kêm û bi kar tîne 90 s per call limit; nîşan dide sedema têkçûnê kurt
+- Play wek her aliyekî, paşve bikşîne, ji nû ve dest pê bike, biparêze notation move, lîstikên review û heta 20 lîstikê de herêmî li browser save
+- Referansa vekirina şahî ya ji CC0 Lichess Masters Opening Explorer bi 1 s timeout, caching û paşguhkirina bêdeng
+- Wheel mouse rûpelê bi awayekî asayî li ser tabloyê digire; tenê Ctrl / ⁇ + zoomên wheel (75% ⁇ 150%). Xiangqi tabloyek dar û sprites parçeyên sor / reş ên têkel bikar tîne
 
 ## Destpêkirina Zû
 
-Dîsî di npm:
+Ji npm saz bike:
 ```sh
 dsh plugin --profile desktop add dsh-board-club
 ```
-Bêzêr di wê dîsî ya bêzêr:
+Ji çavkaniyê ve pêşve bibin:
 ```sh
 git clone https://github.com/ZTOLH/dsh-board-club.git && cd dsh-board-club
 pnpm install --config.node-linker=hoisted && pnpm build
 dsh plugin --profile desktop add "link:<absolute path to clone>"
 ```
-Çekîlên: `pnpm typecheck && pnpm test`.
+Kontrol: `pnpm typecheck && pnpm test`.
 
 ## Pêdiviyên
 
-DeepSeek Harness desktop wekî modelê çîn, Node.js û pnpm wekî dîjît.
+Desktopê DeepSeek Harness bi modela konfigûrkirî; Node.js û pnpm ji bo pêşveçûnê.
 
 ## Notên
 
-- AI bê zêr bê hêşîn ji bo selecê wê jê lê bê hêşîn, çalakî di bê hêşînên lokal de bê hêşîn.
-- Jê bê hêşîn wekî tîpê jê, hêzên, sîn, nû, û tîmîn — wê bê hêşîn wekî kîlên û çalakî bê hêşîn.
+- AI tenê ji bo hilbijartina tevgerên qanûnî û hilberîna şîroveyên perwerdeyê tê bikar anîn; muwekîl berî lîstikê li dijî lîsteya tevgera qanûnî ya herêmî digire.
+- Lîstikên rizgarkirî tenê cureya lîstikê, tevger, alî, encam û timestamp ⁇ no keys an board snapshots.
 
 ## License & Credits
 
-GPL-3.0-or-later. Rule engines: chess.js (BSD-2-Clause), elephantops (GPL-3.0-or-later), @johnmorrisdotca/narabe (MIT); see THIRD-PARTY-NOTICES.md.
+GPL-3.0-an paşî. Motoran rêzê: chess.js (BSD-2-Clause), elephantops (GPL-3.0 an paşî), @johnmorrisdotca/narabe (MIT); bibînin THIRD-PARTY-NOTICES.md.
 
 ---
 

@@ -2,15 +2,15 @@
 
 # DSH Board Club
 
-Agodie a w'atumi de adi dwuma ma DeepSeek Harness (DSH) a ɛfa Chess, Xiangqi (Chinese chess) ne Gomoku ho.
+Dwumadi-kyi-nkyerεmu a wͻde ma DeepSeek Harness (DSH) a εfa Chess, Xiangqi (Chinese chess) ne Gomoku. bue Board Club sidebar no na fa di agorɔ tia DSH models a wͻasiesiee no, sesa, reset na bisa game reviews.
 
 ## Nneɛma a ɛwɔ hɔ
 
-- Local rules engine no si kwan biara ne terminal state no so dua; AI no di mmara kwan nyinaa akyi na ɛnnyɛ nokwaresɛm no fabea
-- Kenkan dwumadiefoɔ/nkyerεkyerεfoɔ no nkrataa a w'atwerε no, pɛ nsusuyε a εnyε kεse na fa nnɔnhwerew 90 si dwuma biara so; da mfomsoɔ ho nsunsuansoɔ adi pefee
-- Di agorɔ sɛ ɔfã biara, yɛ adeyɛ no, san bɔ no bio, fa nnoɔma no di dwuma, kenkan agodie no na kora agodie bɛyɛ 20 wɔ browser no mu
+- Local rules engine di every move and terminal state ho dwuma; AI no paw nea mmara kyerɛ na ɛnnyɛ nokware no nnyinaso
+- Ɔkenkan ɔhwɛfoɔ/ɔkyerɛkyerɛfo no nkrataa a ɛwɔ hɔ, pɛ adwenfa a ɛnnyɛ den na ɔde 90 s per-call hyehyε so; kyerɛ nsεmfua a εbͻ yεn so ntεm
+- Di agoru sɛ ɔfã biara, yɛ ade a woayɛ no foforo, san bɔ no bio, fa nnoɔma ho nsɛnkyerɛne di dwuma, hwɛ agodie so na kora agodie 20 wɔ hɔ wɔ browser no mu
 - Chess opening reference from the CC0 Lichess Masters Opening Explorer with 1 s timeout, caching and silent fallback
-- Mouse wheel scrolls the page normally over the board; only Ctrl/ ⁇ +wheel zooms (75% ⁇ 150%). Xiangqi uses a wood board and embedded red/black piece sprites
+- Mouse wheel scrolls the page normally over the board; Ctrl/ ⁇ +wheel zooms (75% ⁇ 150%). Xiangqi uses a wood board and embedded red/black piece sprites
 
 ## Ahyɛase a Ɛtwa Ntɛm
 
@@ -24,16 +24,16 @@ git clone https://github.com/ZTOLH/dsh-board-club.git && cd dsh-board-club
 pnpm install --config.node-linker=hoisted && pnpm build
 dsh plugin --profile desktop add "link:<absolute path to clone>"
 ```
-Hwԑ ase: `pnpm typecheck && pnpm test`.
+Sεnea wobehunu no, εwɔ sɛ wode w'ani to fam.
 
 ## Nsεm a wɔde di dwuma
 
-DeepSeek Harness desktops a' wɔn de no yɛ model; Node.js ne pnpm ma development.
+DeepSeek Harness desktop a' wɔ de no yɛ model; Node.js ne pnpm ma development.
 
 ## Nkrataa ahodoɔ a etwa sɛ yɛhyehyɛ
 
-- Wͻde AI di dwuma de paw kwan a wͻn fa so na wͻkyerɛ nkyerɛkyerɛmu; kͻfo no ne wͻn a wͻdi wͻn afa so no di nsεm bere a wͻrekyεε agodie.
-- Agorɔ a wɔde asie no fa agodie, akwantu, afa, nea efii mu bae ne bere ano ⁇ ɛnfa nsaano nkyerɛwee anaa agodie ho mfonini biara.
+- AI de di dwuma ma wɔpaw mmara kwan so nsesae na ɛde nkyerɛkyerɛmu ma; ɔhwεfoɔ no ne baabi a mmara kwan so asesae no hyia ansa na w'adi agoru.
+- Agorɔ a wɔakora no fa agodie, akwantu, afa, aba ne bere ⁇ abodin anaa board snapshots biara.
 
 ## Adwumayɛ ho agyinatuo ne nkontaabu
 

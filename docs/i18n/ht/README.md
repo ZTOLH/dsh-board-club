@@ -1,43 +1,43 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-# DSH Board Club
+# DSH Club Komisyon Konsèy
 
-Plugin ouvèt pou pratik ak jwenn pou DeepSeek Harness (DSH) ki kapab jou Chess, Xiangqi (chess kòt) ak Gomoku. Ouvre kote Board Club pou jou kontra modèl konfigye nan DSH, annale, reanm, ak demande review pou jwenn.
+Yon louvri-sous tablo-jwèt pratik Plugin pou DeepSeek Harness (DSH) ki kouvri Echaz, Xiangqi (Echaz Chinwa) ak Gomoku. Louvri tab la bò kote Club nan jwe kont modèl DSH configuré, ranvwaye, rdemare epi mande revize jwèt.
 
 ## Karakteristik
 
-- Mekanizm lokal pou validye tout mwa ak etat terminal; AI se genyen pou chwazi mwa lèt ak pa genyen kote sòt
-- Lit nivo aktif pou provider/modèl, prèfere nivo ki genyen pase fòs ak limit 90 s pou kote, ak mèt konpren ak fèt konpren
-- Jou ak lòt kote, annale, reanm, kote notasyon mwa, review jwenn ak genyen jwenn pou 20 jwenn nan navigasyon
-- Referans pou ouverture Chess nan Lichess Masters Opening Explorer (CC0) ak timeout 1 s, kach pou fèt ak fèt silan
-- Kòm kote mwa se genyen pou scroll page ak mwa nan jwenn; se kote Ctrl/⌘+mwa pou zoom (75%–150%). Xiangqi genyen pèmèt kote ak sprite kote red/black
+- Lokal règ motè valides chak mouvman ak eta tèminal; AI a sèlman chwazi soti nan legal deplase epi li se pa janm sous la nan verite
+- Li katalogo a aktif founisè / modèl, prefere efò rezònman ki ba ak aplike yon limit 90 s pou chak apèl; montre rezon kout echèk
+- Jwe kòm nenpòt bò, ranvwaye, rekòmanse, kenbe mouvman notasyon, revize jwèt ak sove jiska 20 jwèt lokalman nan navigatè a
+- Chess ouvèti referans soti nan CC0 Lichess Masters Opening Explorer ak 1 s tan, caching ak silans fallback
+- Wou sourit la ap woulo paj la nòmalman sou tablo a; sèlman Ctrl / ⁇ + wou zoom (75% ⁇ 150%). Xiangqi itilize yon tablo bwa ak entegre sprites moso wouj / nwa
 
 ## Kòmanse rapid
 
-Instale nan npm:
+Enstale nan npm:
 ```sh
 dsh plugin --profile desktop add dsh-board-club
 ```
-Dévelopman nan sòs:
+Devlope soti nan sous:
 ```sh
 git clone https://github.com/ZTOLH/dsh-board-club.git && cd dsh-board-club
 pnpm install --config.node-linker=hoisted && pnpm build
 dsh plugin --profile desktop add "link:<absolute path to clone>"
 ```
-Kote: `pnpm typecheck && pnpm test`.
+Tcheke: `pnpm typecheck && pnpm test`.
 
 ## Rechèch
 
-DeepSeek Harness desktop ak yon modele konfigye; Node.js ak pnpm pou developman.
+DeepSeek Harness Desktop ak yon modèl configuré; Node.js ak pnpm pou devlopman.
 
 ## Nòt
 
-- AI te fèt pou seleksyonn mwa lègal ak prodwòs eksplanasyon pou ensi; klèyen kote te match ak liste mwa lègal lokal avan jwenn.
-- Jèk mwa genyen se tip, mwa, kote, rezilta ak tèmpan — pase kòt oswa ekran.
+- AI se itilize sèlman yo chwazi mouvman legal ak pwodwi eksplikasyon ansèyman; kliyan an matche kont lis la lokal legal-move anvan jwe.
+- Jwèt sove magazen sèlman kalite jwèt, deplase, bò, rezilta ak timestamp ⁇ pa gen okenn kle oswa tablo snapshots.
 
 ## Lisans & Kredi
 
-GPL-3.0 oswa plus. Sèl kote: chess.js (BSD-2-Clause), elephantops (GPL-3.0 oswa plus), @johnmorrisdotca/narabe (MIT); vèye THIRD-PARTY-NOTICES.md.
+GPL-3.0-ou-pi ta. motè règ: chess.js (BSD-2-Klaus), elephantops (GPL-3.0 -ou-pi-ta), @johnmorrisdotca/narabe (MIT); gade THIRD-PARTY-NOTICES.md.
 
 ---
 
