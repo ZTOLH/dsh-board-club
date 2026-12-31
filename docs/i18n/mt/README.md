@@ -1,43 +1,43 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-# DSH Board Club
+# Club tal-Bord DSH
 
-Plugin tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġieħ tal-ġie
+Plugin ta 'prattika tal-logħba ta' bord b'sorsi miftuħa għal DeepSeek Harness (DSH) li jkopri Xake, Xiangqi (Xake Ċiniż) u Gomoku. Ftaħ il-barre laterali tal-Board Club biex tilgħab kontra mudelli DSH ikkontestat, tneħħi, jerġa' tibda u titlob reviżjonijiet tal-logħob.
 
 ## Karatteristiċi
 
-- Il-ġewwa tal-karatter local validat kważi kien il-mużja u il-stato tal-ħajt; l-AI jikkun ħajt minn il-mużja legali u jgħidu li jkunu l-ħajt tal-ħajt
-- Jiddu l-katalog tal-ħajt tal-ġewwa/ġewwa aktivi, jgħid il-karżi tal-ħajt tal-ġewwa, u japplica limit tal-90 s f’kull f’kall; jkunu ħajt li jkunu ħajt tal-ħajt tal-ġewwa
-- Jekk jekk il-karri, annulla, ripulja, jkunu il-ħajt tal-karri, jkunu il-karri u jkunu il-karri fil-karri u jkunu il-karri fil-karri u jkunu il-karri fil-karri u jkunu il-karri fil-karri u jkunu il-karri fil-karri u jkunu il-karri fil-karri u jkunu il-karri fil-karri u jkunu il-karri fil-karri u jkunu il-karri fil-karri u jkunu il-karri fil-karri u jkunu il-karri fil-karri u jkunu il-karri fil-karri u jkunu il-karri fil-karri u jkunu il-karri fil-karri u jkunu il-karri fil-karri u jkunu il-karri fil-karri u jkunu il-karri fil-karri u jkunu il-karri fil-karri u jkunu il-karri fil-karri u jkunu il-karri fil-karri u jkunu il-karri fil-karri u jkunu il-karri fil-karri u jkunu il-karri fil-karri u jkunu il-karri fil-karri u jkunu il-karri fil-karri u jkunu il-karri fil-karri u jkunu il-karri fil-karri u jkunu il-karri fil-karri u jkunu il-karri fil-karri u jkunu il-karri fil-karri u jkunu il-karri fil-karri u jkunu il-karri fil-karri u jkunu il-karri fil-karri u jkunu il-karri fil-karri u jkunu il-karri fil-karri u jkunu il-karri fil-karri u jkunu il-karri fil-karri u jkunu il-karri fil-karri u jkunu il-karri fil-karri u jk
-- Riferiment tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-ħajt tal-
-- Il-karriż tal-mużżi jikbru l-ħajt normalment f’l-ħajt; jkunu ħajt li jkunu Ctrl/⌘+karriż (75%–150%). Xiangqi jikbru l-ħajt tal-ħajt u l-ġdid red/black tal-ġdid
+- Il-magna tar-regoli lokali tivvalida kull moviment u l-istat terminali; l-AI tagħżel biss minn movimenti legali u qatt ma hija s-sors tal-verità
+- Jittella l-katalogu tal-fornitur/mudell attiv, jippreferi l-isforz baxx ta' raġunament u tapplika limitu ta' 90 sekonda għal kull sejħa; juri raġunijiet konċiżi ta' falliment
+- Jgħin bħala kull naħa, jirtiraw, jerġgħu jibdew, iżommu notazzjoni tal-moviment, jirrevedi logħob u jiffrankaw sa 20 logħba lokalment fil-browser
+- Referenza tal-ftuħ ta' xakk mill-Explorer tal-ftugħ CC0 Lichess Masters b'timeout ta' 1 s, cache u falback bla ħsieb
+- Il-rota tal-għasafar tirrossa l-paġna normalment fuq il-bord; Ctrl/ ⁇ +wheel zooms biss (75% ⁇ 150%). Xiangqi juża pjanċa tal-injam u sprites ta' biċċiet ħomor/iswed imwaħħla
 
 ## Bidu malajr
 
-Installa minn npm:
+Installazzjoni minn npm:
 ```sh
 dsh plugin --profile desktop add dsh-board-club
 ```
-Bżid minn ħajt:
+Żviluppa minn sors:
 ```sh
 git clone https://github.com/ZTOLH/dsh-board-club.git && cd dsh-board-club
 pnpm install --config.node-linker=hoisted && pnpm build
 dsh plugin --profile desktop add "link:<absolute path to clone>"
 ```
-Iż-żewġ: `pnpm typecheck && pnpm test`.
+Żekk: `pnpm typecheck && pnpm test`.
 
 ## Rekwiżiti
 
-DeepSeek Harness desktop bil-karatteristika model; Node.js u pnpm għal il-karatteristika.
+DeepSeek Harness desktop b'mudell ikkontestat; Node.js u pnpm għall-iżvilupp.
 
 ## Noti
 
-- L-AI jikbru l-ħajt li jkunu legali u jipproducjoni tal-ħajt li jgħidu; il-klient jikbru kontra il-lista tal-moviment legali lokal li jkunu b’l-ħajt.
-- Il-għammi jkunu qiegħa l-ġewwa, il-moviment, il-bidu, il-riżultat u il-tiem — għal kien ġewwa jew screenshot tal-karatteristika.
+- L-AI tintuża biss biex tagħżel passi legali u tipproduċi spjegazzjonijiet tat-tagħlim; il-klijent jaqbel mal-lista lokali ta' passi legali qabel ma jilagħbu.
+- Logħob imħassra jaħżen biss it-tip tal-logħba, il-movimenti, in-naħa, ir-riżultat u l-istamplu taż-żmien ⁇ ebda tfejjel jew snapshots tal-bord.
 
 ## Il-liċenzja u l-krediti
 
-GPL-3.0-or-later. Il-karatteristika tal-ħajt: chess.js (BSD-2-Clause), elephantops (GPL-3.0-or-later), @johnmorrisdotca/narabe (MIT); jkunu ħajt f’THIRD-PARTY-NOTICES.md.
+GPL-3.0 jew aktar tard. Motori tar-regoli: chess.js (BSD-2-Clause), elephantops (GPL-3.0-jew aktar tard), @johnmorrisdotca/narabe (MIT); ara THIRD-PARTY-NOTICES.md.
 
 ---
 

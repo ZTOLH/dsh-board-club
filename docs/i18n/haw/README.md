@@ -2,42 +2,42 @@
 
 # DSH Board Club
 
-E ʻōlelo i ka hōʻi o ka kaua i ka pāpā i DeepSeek Harness (DSH) i ka lēlē o Chess, Xiangqi (kānaka o ka kānaka) me Gomoku. E mālō ai i ka wāhine o ka Board Club i ka hōʻi i ka kaua i ka kaua, e ʻōlelo ai i ka kaua, e ʻōlelo ai i ka kaua, me ka kaua i ka kaua.
+He hoʻohui pākuʻi pāʻani papa hana no ka DeepSeek Harness (DSH) e uhi ana i nā Chess, Xiangqi (Chinese chess) a me Gomoku. Hoʻokomo i ke kīwī o Board Club e pāʻali pū ai me nā hōʻailona DSH i hoʻonohonoho ʻia, hoʻihoʻi hou, ho'āʻo hou a noi i nā loiloi pāʻalena.
 
 ## Nā Hiʻohiʻona
 
-- E mālō ai i ka kaua o ka kaua i ka kaua; e hōʻi ai i ka kaua i ka kaua i ka kaua, e ʻōlelo ai i ka kaua
-- E mālō ai i ka kaua o ka kaua i ka kaua, e kī ai i ka kaua i ka kaua, me ka kaua i ka kaua; e hōʻi ai i ka kaua i ka kaua
-- E mālō ai i ka kaua i ka kaua, e ʻōlelo ai i ka kaua, e ʻōlelo ai i ka kaua, e ʻōlelo ai i ka kaua, me ka kaua i ka kaua
-- E mālō ai i ka kaua o ka kaua i ka kaua i ka kaua, e hōʻi ai i ka kaua, e hōʻi ai i ka kaua, e hōʻi ai i ka kaua
-- E mālō ai i ka kaua o ka kaua i ka kaua; e ʻōlelo ai i ka kaua i ka kaua, me ka kaua i ka kaua. Xiangqi e mālō ai i ka kaua o ka kaua i ka kaua
+- Hoʻokō ka mīkini kānāwai pae ma nā hana a pau a me ke kūlana terminal; koho wale nō ka AI mai nā hoʻololi kūloko a ʻaʻole ia he kumu o ka pono
+- E heluhelu i ka mea hāʻawi / hōʻailona kūloko, makemake i ka ho'āʻo noʻonoʻo haʻahaʻa a hoʻohana i kahi palena 90 s per-call; Hōʻike nā kumu pōkole o ka nalowale
+- E pāʻani i nā ʻaoʻao like, hoʻihoʻi hou, ho'āʻo hou, mālama i ka hōʻailona o ke kauoha, nānā i nā pāʻana a mālama i 20 mau pāʻini ma ka pūnaewele
+- Ka hoʻouna ʻana i ka hōʻike wehe mai ke CC0 Lichess Masters Opening Explorer me 1 s manawa pau, caching a me ka pale leo
+- Hoʻohuli ka kāwili ʻana o ke kīwī i ka pou ma luna o ka papa; Ctrl/⌘+kāwili wale nō e hoʻonui ai (75%–150%).
 
 ## Ka hoʻomaka wikiwiki
 
-E mālō ai i ka kaua i ka kaua:
+Hoʻonohonoho mai npm:
 ```sh
 dsh plugin --profile desktop add dsh-board-club
 ```
-E mālō ai i ka kaua i ka kaua:
+E hoʻomohala mai ka mea kākau:
 ```sh
 git clone https://github.com/ZTOLH/dsh-board-club.git && cd dsh-board-club
 pnpm install --config.node-linker=hoisted && pnpm build
 dsh plugin --profile desktop add "link:<absolute path to clone>"
 ```
-Pāʻina: `pnpm typecheck && pnpm test`.
+Ka nānā: `pnpm typecheck && pnpm test`.
 
 ## Nā pono
 
-Pōpō kēlā me ka model pūpū, Node.js me pnpm e lelei i lē.
+DeepSeek Harness desktop me kahi hoʻonohonoho i hana ʻia; Node.js a pnpm no ka hoʻomohala.
 
 ## Nā Mana
 
-- Kākau AI e hōʻi mai i ka pōpō lau kākau me ka wāhine pāpā; kākau e mālama i ka pāpā pāpā i lē i lē i lē.
-- Kālai e hōʻi mai i ka pōpō, ka pōpō, ka pāpā, ka pāpā, me ka kaua — e mālama i ka kākau.
+- ʻO AI wale nō e hoʻohana ana i nā hana kānāwai a me ka hānai ʻana i nā wehewehe ʻōlelo; ke kūlike nei ka mea kūʻai aku i ka papa inoa o nā hana kūloko ma mua o ka pāʻani.
+- Nā pāʻani i mālama ʻia e hoʻouna wale ana i ka'ōpala pāʻali, nā ala, ke poʻohiwi, ka hopena a me ka manawa - ʻaʻohe kī a i ʻole mau kiʻi papa.
 
 ## Kaʻana like & Credits
 
-GPL-3.0-or-later. Pōpō kēlā: chess.js (BSD-2-Clause), elephantops (GPL-3.0-or-later), @johnmorrisdotca/narabe (MIT); pāʻina i THIRD-PARTY-NOTICES.md.
+GPL-3.0-a i ʻole ma hope aku. Nā mīkini kānāwai: chess.js (BSD-2-Clause), elephantops (GPL- 3. 0- a i ʻohe mea hou aku), @johnmorrisdotca/narabe (MIT); nānā iā THIRD-PARTY-NOTICES.md.
 
 ---
 

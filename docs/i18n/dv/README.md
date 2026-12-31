@@ -1,43 +1,43 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-# DSH Board Club
+# ޑީއެސްއެޗް ބޯޑް ކްލަބް
 
-DSH (DeepSeek Harness) iku 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a 3a3a
+ޗޭސް، ޒިއަންގްކި (ޗައިނާ ޗޭސްގެ) އަދި ގޯމޮކުގެ ކުޅުން ހިމަނައިގެން ޑިޕްސީކް ހަރނެސް (ޑީއެސްއެޗް) އަށް ޚާއްސަކޮށްގެން ހުންނަ ބޯޑު-ގޭމް ތަމްރީނުކުރުމަށްޓަކައި ބޭނުންކުރެވޭ އޮޕަރޭޓިންގ ސިސްޓަމެއް. ބައްޓަންކޮށްފައިވާ ޑީއެސްއޭ ވައްތަރުތަކާއި ދެކޮޅަށް ކުޅުމަށް ބޮޑް ކްލަބް ސައިޑާބާރު ހުޅުވާށެވެ. ބަދަލުތައް ގެނައުމާއި، އަލުން ފެށުމާއި، ގޭމުގެ ރިވިއުތަކަށް އެދި ހުށަހެޅުމެވެ.
 
 ## ސިފަތައް
 
-- Kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kārī kā
-- Dhaanu 3aariyaa dhaanu kalaanu, kalaanu kaa 90 s kaa kalaanu, kalaanu kaa 3aariyaa kalaanu kaa kalaanu
-- އިއް އުން އުން އިއް, އިއް އުން, އިއް އުން, އިއް އިއް އިއް އިއް އިއް އިއް އިއް އިއް އިއް އިއް އިއް އިއް އިއް އިއް އިއް އިއް އިއް އިއް އިއް އިއް އިއް އިއް އިއް އިއް އިއް އިއް އިއް އިއް އިއް އިއް އިއް އިއް އިއް އިއް އިއް އިއް އިއް އިއް އިއް އިއް އިއް އިއް އިއް އިއް އިއް އިއް އިއް އިއް އ
-- އުއުއު އިއްގެ އުރާއް އުން އުރާއް އުރާއް އުރާއް އުރާއް އުރާއް އުރާއް އުރާއް އުރާއް އުރާއް އުރާއް އުރާއް އުރާއް އުރާއް އުރާއް އުރާއް އުރާއް އުރާއް އުރާއް އުރާއް އުރާއް އުރާއް އުރާއް އުރާއް އުރާއް އުރާއް އުރާއް އުރާއް އުރާއް އުރާއް އުރާއް އުރާއް އުރާއް އުރާއް އުރާއް އުރާއް އުރާއް އުރާއް އުރާއް އުރާ
-- އުގެ އުގެ އުގެ އުގެ އުގެ އުގެ އުގެ އުގެ އުގެ އުގެ އުގެ އުގެ އުގެ އުގެ އުގެ އުގެ އުގެ އުގެ އުގެ އުގެ އުގެ އުގެ އުގެ އުގެ އުގެ އުގެ އުގެ އުގެ އުގެ އުގެ އުގެ އުގެ އުގެ އުގެ އުގެ އުގެ އުގެ އުގެ އުގެ އުގެ އުގެ އުގެ އުގެ އުގެ އުގެ އުގެ އުގެ އުގެ އުގެ އުގެ އުގެ އުގެ އުގެ އުގެ އުގެ އުގެ އުގ
+- ރަށްރަށުގެ ގަވާއިދުތައް ހިންގާ އިންޖީނު ކޮންމެ ހިނގުމެއް އަދި ނިމުމުގެ ހާލަތު ސާބިތުކޮށްދެއެވެ. AIއިން ކަނޑައެޅެނީ ޤަވާޢިދީ ގޮތުން ހިނގޭ ދަތުރުތަކުންނެވެ. އެއީ އެއްވެސް ޙާލަތެއްގައިވެސް ތެދެއްނޫނެވެ
+- ސްކްރީން %s ގައި، %s ގެ ނަމުގައި ހުރި ތަކެތި ނުފެންނަކަމަށް ފާހަގަކޮށް، %d އަށް ބަދަލުކުރަމެވެ.
+- ކޮންމެ ފަރާތެއްގެ ގޮތުގައި ކުޅޭ، ނުކުރާކަންތައް ކުރުން، އަލުން ފެށުން، ހިނގުމުގެ ލިޔުންތައް ބަހައްޓާ، ގޭމްތަކަށް ރިވިއުކޮށް އަދި ބްރައުޒާގައި އެންމެ ގިނަވެގެން 20 ގޭމެއް ރައްކާކުރޭ
+- CC0 Lichess Masters Opening Explorer އިން ޝެހެނާޒް ހުޅުވުމުގެ ރިވާޔަތް 1 ސިކުންތުގެ ވަގުތު ފާއިތުވުމާ، ކެޝިން އަދި އަޑުނުއިވޭގޮތަށް ބަދަލުކުރުމާއެކު
+- މައުސް ވޯލް އިން ސީދާކޮށް ބޯޑުގެ މައްޗަށް ފަތްކޮޅު ގެންދެއެވެ. Ctrl/⌘+ވޯލް ގެ އެހީގައި ކުޑަކުޑަކޮށް (75% -150%) މެނުވީ ނުކުރެވެއެވެ. Xiangqi ގައި ބޭނުންކުރަނީ ގަހުގެ ބޮނޑިއެއް އަދި އެތެރޭގައި ރަތް/ކަޅު ކުދި ބައިތައް ހިމެނޭ sprites
 
 ## އަވަސް ފެށުން
 
-Npm i އުލިން:
+npm އިން ހަރުކުރާށެވެ:
 ```sh
 dsh plugin --profile desktop add dsh-board-club
 ```
-އުންނަ އުންނަ އުންނަ އުންނަ އުންނަ އުންނަ އުންނަ އުންނަ އުންނަ އުންނަ އުންނަ އުންނަ އުންނަ އުންނަ އުންނަ އުންނަ އުންނަ އުންނަ އުންނަ އުންނަ އުންނަ އުންނަ އުންނަ އުންނަ އުންނަ އުންނަ އުންނަ އުންނަ އުންނަ އުންނަ އުންނަ އުންނަ އުންނަ އުންނަ އުންނަ އުންނަ އުންނަ އުންނަ އުންނަ އ
+މަންދޫބުން ތަރައްޤީކުރާށެވެ:
 ```sh
 git clone https://github.com/ZTOLH/dsh-board-club.git && cd dsh-board-club
 pnpm install --config.node-linker=hoisted && pnpm build
 dsh plugin --profile desktop add "link:<absolute path to clone>"
 ```
-Uso: `pnpm typecheck && pnpm test`.
+ޗެކުތައް: `pnpm typecheck && pnpm test`.
 
 ## ބޭނުންތެރިކަން
 
-DeepSeek Harness desktop i modellee kaa; Node.js i pnpm i kalaan.
+ޑިޕްސީކް ރާވާފައިވާ ނަމޫނާއެއް ބޭނުންކޮށްގެން ޑޭސްކްޓޮޕެއް ހަނިކުރާށެވެ. ތަރައްޤީކުރުމަށްޓަކައި Node.js އަދި pnpm
 
 ## ލިއުންތައް
 
-- AI ina wadhaanu lawa kalaanu kudhoo i dhoonin; kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina kalaanu kudhoo ina
-- އުރާއް އުން އުން އުރާއް އުން އުން އުން އުން އުން އުން އުން އުން އުން އުން އުން އުން އުން އުން އުން އުން އުން އުން އުން އުން އުން އުން އުން އުން އުން އުން އުން އުން އުން އުން އުން އުން އުން އުން އުން އުން އުން އުން އުން އުން އުން އުން އުން އުން އުން އުން އުން އުން އުން އުން އުން އުން
+- ހަމައެކަނި ގާނޫނީ ފިޔަވަޅުތައް ކަނޑައަޅައި، ތަމްރީނު ކުރުމަށްޓަކައި ބަޔާންތައް ނެރުމަށް އެއާ ބޭނުންކުރެއެވެ. ކުޅުމުގެ ކުރިން ކްލަޔަންޓްގެ އަމިއްލަ ޤާނޫނީ ފިޔަވަޅުތަކުގެ ލިސްޓާއި ދެކޮޅަށް ކުޅުންތެރިޔާއަށް ގުޅުވާލެވޭނެއެވެ.
+- ކުޅިވަރު ބާވަތް، ހިނގުން، ފަރާތް، ނަތީޖާ އަދި ވަގުތުގެ ލިޔުންތައް އެކަނި ރައްކާކުރާނީ ސަލާމަތްކޮށްފައިވާ ކުޅިވަރެވެ. - ކިއުސް ނުވަތަ ބޯޑުގެ ފޮޓޯއެއް ނުހިމެނޭނެތެވެ.
 
 ## ހުއްދައާއި، ޘަވާބު
 
-GPL-3.0-or-later. Uso އު: chess.js (BSD-2-Clause), elephantops (GPL-3.0-or-later), @johnmorrisdotca/narabe (MIT); see THIRD-PARTY-NOTICES.md.
+GPL-3.0 ނުވަތަ ފަހުން. ގަވާއިދުތައް: chess.js (BSD-2-Clause)، elephantops (GPL- 3. 0 ނުވަތަ ފަހުގައި)، @johnmorrisdotca/narabe (MIT)؛ THIRD-PARTY-NOTICES.md ބަލާށެވެ.
 
 ---
 

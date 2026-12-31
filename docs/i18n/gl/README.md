@@ -1,30 +1,30 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-# DSH Board Club
+# Club de Consellería DSH
 
-Un complemento de práctica para xogos de tablero aberto para DeepSeek Harness (DSH), que cobre o Xadrez, Xiangqi (xadrez chinés) e Gomoku. Abra o panel do Board Club para xogar contra modelos configurados no DSH, desfacer movements, reiniciar e pedir revisións de partidas.
+Un plugin de práctica de xogo de mesa de código aberto para DeepSeek Harness (DSH) que abarca Xaches, Xiangqi (Xaches chinés) e Gomoku.
 
 ## Características
 
-- O motor de regras locais valida cada movemento e estado final; o IA só elixe entre movimentos válidos e nunca é a fonte da verdade
-- Le o catálogo do proveedor/modelo activo, prefírese o esforzo de raciocinio baixo e se aplica un límite de 90 segundos por chamada; mostra razóns concisas de fallo
-- Pode xogar como calquera das partes, desfacer movimentos, reiniciar, gardar a notación dos movements, revisar partidas e gardar ata 20 partidas localmente no navegador
-- Referencia de abertura de xadrez do CC0 Lichess Masters Opening Explorer con tempo de espera de 1 s, caché e fallo silencioso
-- O rodaxe do ratón desliza a páxina normalmente sobre o tablero; só o Ctrl/⌘+rodaxe zooma (75%–150%). O Xiangqi usa un tablero de madeira e sprites embutidos de pezas verdes e negras
+- O motor de regras locais valida cada movemento e estado terminal; a IA só elixe dos movementos legais e nunca é fonte de verdade
+- Ler o catálogo activo do provedor/modelo, preferir o baixo esforzo de razoamento e aplicar un límite de 90 segundos por chamada; mostrar razóns concisas de fallo
+- Xogar como lado, desactivar, reiniciar, manter notación de movemento, revisar xogos e guardar ata 20 xogos localmente no navegador
+- Referencia de apertura de xadrez do CC0 Lichess Masters Opening Explorer con 1 s de tempo, cache e retroceso silencioso
+- A roda do rato rola a páxina normalmente sobre o tablero; só Ctrl/ ⁇ +wheel zooms (75% ⁇ 150%). Xiangqi usa unha placa de madeira e sprites vermello / negro incorporados
 
 ## Comezo rápido
 
-Instale a través do npm:
+Instalación desde npm:
 ```sh
 dsh plugin --profile desktop add dsh-board-club
 ```
-Desenvolva a partir da fonte:
+Desenvolver a partir da fonte:
 ```sh
 git clone https://github.com/ZTOLH/dsh-board-club.git && cd dsh-board-club
 pnpm install --config.node-linker=hoisted && pnpm build
 dsh plugin --profile desktop add "link:<absolute path to clone>"
 ```
-Verificacións: `pnpm typecheck && pnpm test`.
+Cheques: `pnpm typecheck && pnpm test`.
 
 ## Requisitos
 
@@ -32,12 +32,12 @@ DeepSeek Harness desktop con un modelo configurado; Node.js e pnpm para desenvol
 
 ## Notas
 
-- O IA só se usa para seleccionar movements léxicos e producir explicacións de ensino; o cliente compara contra a lista local de movimentos léxicos antes de jugar.
-- Os xogos gardados almacenan só o tipo de xogo, os movements, o bando, o resultado e a marca de tempo — non teñen códigos ni capturas do tablero.
+- A IA só se usa para seleccionar movementos legais e producir explicacións de ensino; o cliente coincide coa lista local de movimentos legais antes de xogar.
+- Os xogos guardados almacenan só o tipo de xogo, movementos, lado, resultado e timestamp ⁇ ningún teclado ou instantáneas do tablero.
 
 ## Licencias e créditos
 
-GPL-3.0 ou posterior. Engines de regras: chess.js (BSD-2-Clause), elephantops (GPL-3.0 ou posterior), @johnmorrisdotca/narabe (MIT); vea THIRD-PARTY-NOTICES.md.
+GPL-3.0 ou posterior. motores de reglas: chess.js (BSD-2-Clause), elephantops (GPL-3.0-ou posterior), @johnmorrisdotca/narabe (MIT); ver THIRD-PARTY-NOTICES.md.
 
 ---
 
