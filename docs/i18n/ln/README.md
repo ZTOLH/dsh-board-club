@@ -1,43 +1,43 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-# Kelasi ya bakambi ya DSH
+# Lisangá ya bakambi ya DSH
 
-Lisungi ya kolakisama ya masano ya board-game mpo na DeepSeek Harness (DSH) oyo ezali na libongoli ya libido mpe ezali kosimba Chess, Xiangqi (Chess ya Chine) mpe Gomoku.
+Plugin ya lisano ya libándá mpo na DeepSeek Harness (DSH) oyo etali Chess, Xiangqi (Chess chinois) mpe Gomoku. Fungola esika ya pembeni ya Club ya Lisanga mpo na kosakana na ba modèles ya DSH oyo etongami, kolongola, kobandisa lisusu mpe kosenga bataleli ya lisano.
 
 ## Bizaleli
 
-- Motuka ya mibeko ya mboka endimaka makambo nyonso oyo ezali kosalema mpe ndenge oyo ezali kosalema; AI eponaka kaka makambo oyo ezali na mibeko mpe ezalaka te esika oyo solo euti
-- Kotánga mokanda ya motambwisi/motamboli oyo azali kosala, koluka mayele ya moke mpe kosalela ndelo ya 90s na ngonga moko; kolakisa bantina ya kozanga bosembo
-- Salá lokola ngambo nyonso mibale, longolá yango, banda sika, kobomba makambo oyo ezali na esika ya liboso, talá masano mpe batela yango kino na 20 na browser
-- Reference ya kofungola na échecs oyo euti na CC0 Lichess Masters Opening Explorer na 1s timeout, caching mpe backback ya kimya
-- Mboloko ya mbeli etambolaka na lokasa na likoló ya liboke; kaka Ctrl/ ⁇ +wheel zooms (75% ⁇ 150%). Xiangqi asalelaka liboke ya mabaya mpe maboke ya motane oyo ezali na langi ya motane to ya moindo
+- Motɛ́lɛ ya mibeko ya mboka endimisaka mobémbo nyonso mpe ezalela ya nsuka; AI eponaka bobele na kati ya mibémbo oyo ezali sembo mpe ezalaka soko moke te liziba ya bosolo
+- Kotanga liste ya ba fournisseurs/ba modèles oyo bazali kosala mosala na bango, kopona mayele moke ya kokanisa mpe kosalela ndelo ya 90 s mpo na kobenga moko; kolakisa polele ntina ya kokwea
+- Kosala na ngambo nyonso mibale, kozonga nsima, kobandisa lisusu, kobomba notation ya botamboli, kotala masano mpe kobomba kino 20 masano na esika moko kati na navigateur
+- Liboke ya bofungoli na lisano ya Chess oyo euti na CC0 Lichess Masters Opening Explorer na 1 s timeout, caching mpe silent fallback
+- Kolo ya souris ekendaka na lokasa ndenge ezalaka; kaka Ctrl/ ⁇ +zoom ya kolo (75% ⁇ 150%). Xiangqi asalelaka etanda ya mabaya mpe ba sprites ya biteni motane / moindo
 
 ## Kobanda mbangu
 
-Kotanda na npm:
+Kotia na npm:
 ```sh
 dsh plugin --profile desktop add dsh-board-club
 ```
-Kobimisa yango na esika oyo euti:
+Kobongisa na esika ya ebandeli:
 ```sh
 git clone https://github.com/ZTOLH/dsh-board-club.git && cd dsh-board-club
 pnpm install --config.node-linker=hoisted && pnpm build
 dsh plugin --profile desktop add "link:<absolute path to clone>"
 ```
-Ba chèques: `pnpm typecheck && pnpm test`.
+Bamonisi: `pnpm typecheck && pnpm test`.
 
 ## Masɛngami
 
-DeepSeek Harness desktop na modèle oyo ebongisami; Node.js mpe pnpm mpo na kobimisa yango.
+Desktop ya DeepSeek Harness na modele oyo etongami; Node.js mpe pnpm mpo na bokolisi.
 
 ## Ba notes
 
-- AI esalemi bobele mpo na kopona makambo ya mibeko mpe kobimisa ndimbola ya mateya; client ekokani na liste ya makambo ya mibeko liboso ya kobɛta.
-- Masano oyo ebombami ezali kobomba kaka lolenge ya masano, misala, pembeni, nsukansuka mpe ngonga ⁇ ata bafungola to ba instant na board te.
+- AI esalemi kaka mpo na kopona ba mouvements ya mibeko mpe kobimisa bandimbola ya mateya; client ekokani na liste ya ba mouvements oyo ezali na mibeko liboso ya kosakana.
+- Masano oyo ebombami ebombaka kaka lolenge ya lisano, ndenge ya kosala masano, ngámbo, mbuma mpe ngonga ⁇ bafungola to bililingi ya lisano te.
 
 ## Licence & Credits
 
-GPL-3.0 to na nsima. ba motɛrɛ ya mibeko: chess.js (BSD-2-Clause), elephantops (GPL-3.0-to na nsima), @johnmorrisdotca/narabe (MIT); tala THIRD-PARTY-NOTICES.md.
+GPL-3.0-to ya sima. Ba motere ya mibeko: chess.js (BSD-2-Clause), elephantops (GPL-3.0 to ya sima), @johnmorrisdotca/narabe (MIT); tala THIRD-PARTY-NOTICES.md.
 
 ---
 

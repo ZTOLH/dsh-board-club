@@ -1,43 +1,43 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-# Club njiitu DSH
+# Club de conseil DSH[Soppi gongikuwaay bi]
 
-Jëfandikukat bu ubbi-yugub jokkook njàngat ngir DeepSeek Harness (DSH) ci xéet, Xiangqi (Xinéew xéet) ak Gomoku.
+Jëfandikukat bu ubbi xët wi mooy DeepSeek Harness (DSH) buy jëfandikoo xaj, Xiangqi (xaj gu Siin) ak Gomoku.
 
 ## Xët yi ci wàll gi
 
-- Fëppal gi ci réew mi di dëggal lépp lu ñu jëfe ak àdduna gu mujj; AI dafa tànn rekk ci jëfandikoo yoon yi te duñu nekk fu jëm dëgg
-- Kàddu kataloogu jëfandikukat bi/modèle bi, gën a gëna néew doole ci jëfekaay bi te jëfe njëkk bu 90 s ci waxtu; wone na ay làquñ yu mujj
-- Jëndal ci ñaari wàllu, di dëddu, di fésuwaat, sàmm ay jëfandikoo, seetlu ay xët yi te sàmm 20 xët ci biir web
-- Xët yi ci wàll gi ci CC0 Lichess Masters Opening Explorer ak 1 s timeout, caching ak silent fallback
-- Xëy-xëy xëy-xaay yi di jàll ci kaw tabla bi; Ctrl/ ⁇ +wheel zooms rekk (75% ⁇ 150%). Xiangqi jëfandikoo tabla gi ak xëy jaaru / sujjóor yu ñu tëj
+- Jëfandikukat yi ci wàllug doxalinu réew mi dañuy ràññee bépp doxalin ak àdduna bu mujj bi; AI dafay tànn rekk ci doxaliin yu jub te du nekk benn yoon lu aju ci dëgg
+- Jàngal catalog bi di jëfandikoo, gën a bëgg ab jéem-néeg bu néew te jëfandikoo 90s ci woote bu nekk; wone ay sabab yu gàtt yu tax mu ñàkk
+- Jëfandikukat:Crown-a-Nation (Xët yi lëkkalook wii) xët ci suuf am nañ ab lëkkalekaay buy jëm Royuwaay bi:
+- Jëfandikukat bu CC0 Lichess Masters Opening Explorer ak 1s timeout, caching and silent fallback
+- Mouse wheel bi dafay dawal xët wi ci board bi; Ctrl/ ⁇ +wheel zooms rekk (75% ⁇ 150%). Xiangqi dafay jëfandikoo wood board ak red/black piece sprites
 
 ## Jëfandikukat bu mucc
 
-Jëfandikukat ci npm:
+Jëfandikoo ci npm:
 ```sh
 dsh plugin --profile desktop add dsh-board-club
 ```
-Wàll ci wàllu:
+Jëfandikoo ci fuur gi:
 ```sh
 git clone https://github.com/ZTOLH/dsh-board-club.git && cd dsh-board-club
 pnpm install --config.node-linker=hoisted && pnpm build
 dsh plugin --profile desktop add "link:<absolute path to clone>"
 ```
-Xët yi ci wàll gi: `pnpm typecheck && pnpm test`.
+Xëti: `pnpm typecheck && pnpm test`.
 
 ## Yëfandikukat yi
 
-DeepSeek Harness desktop ak modél gu ñu koy def; Node.js ak pnpm ngir jëfeel.
+DeepSeek Harness desktop ak benn modil bu ñu samp; Node.js ak pnpm ngir njariñ.
 
 ## Xët yi ci wàll gi
 
-- AI di jëfandikoo rekk ngir tànn ay jëfi yoon ak sàkku làkk yu jàngu; client bi dafa mat ci listu jëfi yoon yi ci réew mi, ba noppi mu xettal.
-- Ci ay xët yi ñu sàmm, ñooy sàkk rekk type du giñ, jëwri, wàllu, mbugal ak timestamp ⁇ amul ci kaw wala ci mbind yuy wàll.
+- AI dafay jëfandikoo rekk ngir tànn ay doxalin yu jub te jural ay leeral ci njàngale; kliin bi dafa ànd ak lijaasa jëfekaayu yoon bu nekk bala muy doxal.
+- Jëf yu ñu denc rekk lañuy denc: type, move, side, result ak timestamp ⁇ no keys or board snapshots.
 
 ## Lisans ak cox-cox
 
-GPL-3.0 walla lu ëpp. Motori gi di jëfe: chess.js (BSD-2-Clause), elephanttops (GPL-3.0-wala lu ëpp), @johnmorrisdotca/narabe (MIT); seet THIRD-PARTY-NOTICES.md.
+GPL-3.0-or-later. Jëfandikukat: chess.js (BSD-2-Clause), elephantops (GPL-3.0 or-later), @johnmorrisdotca/narabe (MIT); xoolal THIRD-PARTY-NOTICES.md.
 
 ---
 
