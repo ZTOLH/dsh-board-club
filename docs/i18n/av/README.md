@@ -1,43 +1,43 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-# ЦIияб клуб
+#  ⁇ ⁇ ⁇ 
 
-ДипСек Харнес (DSH) гIуцIиялъул роцIцIа- лъималияб кодалъул бортазда тIагIамулеб оюнал цIунизе бугеб плагин. Шахмат, Цзянчи (китайскиял шахматал) ва Гомоку. Квере бук1ине ккола Бортазул клубалъул бок1аб панель конфигурациял гьарурал DSH моделазде данде ч1езе, х1алт1изаризе, реапланировать гьабизе ва бозил рецензияби кьезе.
+ ⁇ ️ ⁇ ️ ⁇ 🏻 ⁇ ️ ⁇ 🏼 ⁇ ️ ⁇ 🇪 ⁇ 🇪 ⁇ ️ ⁇ ︎ ⁇ ️ ⁇ ♀️ ⁇ 🇪 ⁇ 🇪 ⁇ ⁇ 🇪 ⁇ 🏼 ⁇ 🇪 ⁇ ✨ ⁇ 🇪 ⁇ 🔥 ⁇ 🇪 ⁇ 💪 ⁇ 🇪 ⁇ 
 
 ## ФункцIиял
 
-- Локалияб рIакълуялъул машина хIалтIизарулеб буго гьаракь ва терминалалъул ахIвал-хIал; ДИИ-ялъ тIалаб гьабулеб буго гIуцIараб хIаракатчилъи, амма гьеб букIинчIо чIахIиял хIасилазул эхетун
-- ХIалтIулев хIалт1ухъан/модель каталог цIализе, 90 с-алъул гlарацги кьун.
-- ЦIализе ккола кIиго рахъалдалъун, хIалтIи нахъчIвазабизе, тIаде босизе, хьвада-чIвадабазул нотациялъулъ чIезе, бозаял рецIел гьабизе ва браузералъ 20-гIан ўйинал рачине
-- Шахматалъул рагьиялъул хIалтIул цIар CC0 Lichess Masters Opening Explorer-алдаса 1 с тIадеги, кешинг ва чIухIараб рефералгун
-- Фаусталъул цIалун бук1ине ккола яги к1вар бугеб бак1алда, амма Ctrl/⌘+цIалул цIигун (75% -150%). Xiangqi-ялъ ч1ваялъул т1аг1ел ва ц1аразда гъорлъе рачун ругел гьумерал х1алт1изарулел руго
+-  ⁇ ️ ⁇ ️ ⁇ 🏻 ⁇ ️ ⁇ 🏼 ⁇ ️ ⁇ 🇪 ⁇ 🇪 ⁇ ️ ⁇ 🔥 ⁇ 🇪 ⁇ ⁇ 🇪 ⁇ 🏼 ⁇ 🇪 ⁇ 💪 ⁇ 🇪 ⁇ 👉 ⁇ 🇪 ⁇ ✨ ⁇ 🇪 ⁇ 🌸 ⁇ 🇪 ⁇ 
+-  ⁇ ⁇ ⁇ - ⁇ ♀ ⁇ ♂ ⁇ ‬ ⁇ ⁇ 
+-  ⁇ ️ ⁇ ️ ⁇ 🏻 ⁇ ️ ⁇ 🏼 ⁇ ️ ⁇ 🇪 ⁇ 🇪 ⁇ 💪 ⁇ 🇪 ⁇ ⁇ 🇪 ⁇ 🔥 ⁇ 🇪 ⁇ 
+-  ⁇ Reference from the CC0 Lichess Masters Opening Explorer with 1 s timeout, caching and silent fallback ⁇ 
+-  ⁇ ⁇ 150% ⁇ ⁇ ♂️ Xiangqi uses a wood board and embedded red/black piece sprites
 
 ## ЦIикIкIун байбихьи
 
-Устанавить с npm:
+ ⁇ Install from npm:
 ```sh
 dsh plugin --profile desktop add dsh-board-club
 ```
-Источник:
+ ⁇ ⁇ ⁇ 
 ```sh
 git clone https://github.com/ZTOLH/dsh-board-club.git && cd dsh-board-club
 pnpm install --config.node-linker=hoisted && pnpm build
 dsh plugin --profile desktop add "link:<absolute path to clone>"
 ```
-ЦIех-рехал: `pnpm typecheck && pnpm test`.
+ ⁇ ⁇ ⁇: `pnpm typecheck && pnpm test`
 
 ## Требования
 
-DeepSeek Harness desktop a configurated model; Node.js and pnpm for development.
+ ⁇ DeepSeek Harness desktop with a configured model; Node.js and pnpm for development.
 
 ## Нужные заметки
 
-- AI-ги хIалтIизабула цояб гIуцIиялъул хIаракатал чIезаризе ва цIалдохъабазе баянал кьезе; клиент букIуна риччалев, гьеб квал-квал гьабизе цебесеб бакIалъул хIакъиял хIасилазул списокалда.
-- Гардарал оюнал чIвабизарула гьеб ўйиналъул хIалтIи, хьвада-чIвадаби, рахъал, хIасил ва замана - клавиши ёки бортазул сураталги гьечIо.
+-  ⁇ ️ AI is used only to select legal moves and produce teaching explanations; the client matches against the local legal-move list before playing.
+-  ⁇ No keys or board snapshots.
 
 ## Лицензиял ва сертификациял
 
-GPL-3.0-яги хадубги. Регламентал: chess.js (BSD-2-Клауз), elephantops (GPL- 3. 0-яб хадубги), @johnmorrisdotca/narabe (MIT); кIалъай THIRD-PARTY-NOTICES.md
+ ⁇ GPL-3.0-or-later. Rule engines: chess.js (BSD-2-Clause), elephantops (GPL-3.0 -or-later), @johnmorrisdotca/narabe (MIT); see THIRD-PARTY-NOTICES.md.
 
 ---
 

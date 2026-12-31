@@ -2,15 +2,15 @@
 
 # Club del Conselh DSH
 
-Un plugin de practica de jòc de taula open-source per DeepSeek Harness (DSH) que cobrís d'escacs, Xiangqi (escacs chinés) e Gomoku.
+Un plugin de practica de jòc de taula open-source per DeepSeek Harness (DSH) que cobrís los jòcs d'escacs, Xiangqi (d'escaques chinés) e Gomoku.
 
 ## Caracteristicas
 
-- Lo motor de règlas localas valida cada movement e estat terminal; l'AI causís pas que dels movements legales e es jamai la font de la vertat
-- Legís lo catalòg del proveïdor/modèl actiu, preferís l'esfòrç de rasonament redusit e aplica una limita de 90 s per crida; mòstra las rasons concisas d'error
-- Jòga coma cada costat, desfar, tornar començar, gardar la notacion dels movements, revisar los jòcs e salvar fins a 20 jòcs localament dins lo navigador
-- Referéncia d'obertura d'escacs del CC0 Lichess Masters Opening Explorer amb 1 s de timeout, caching e silent fallback
-- La ròda de la mirga desplaça la pagina normalament sus lo tablèu; solament Ctrl/ ⁇ +ròda zoòma (75% ⁇ 150%). Xiangqi utiliza una taula de fusta e d'espècias rojas/negras
+- Lo motor de règlas localas valida cada movement e estat terminal; l'AI causís solament d'escasenças legalas e es pas jamai la font de la vertat
+- Legís lo catalogaire de proveïdor/modèl actiu, preferís l'esfòrç de rasonament bas e aplica una limita de 90 s per crida; mòstra las rasons concisas del fracàs
+- Jòga coma un dels dos costats, desfar, tornar començar, gardar la notacion de movements, revisar los jòcs e salvar fins a 20 jòcs localament dins lo navigador
+- Referéncia de dobertura d'escacs del CC0 Lichess Masters Opening Explorer amb 1 s de temps, caching e silent fallback
+- La ròda de la mirga desplaça la pagina normalament sus lo tablèu; solament Ctrl/ ⁇ +ròda zoòma (75% ⁇ 150%). Xiangqi utiliza una taula de fusta e d'espècias rojas/negras incrustadas
 
 ## Començament rapid
 
@@ -18,7 +18,7 @@ Installar a partir de npm:
 ```sh
 dsh plugin --profile desktop add dsh-board-club
 ```
-Desvolopar de la font:
+Desvolopar a partir de la font:
 ```sh
 git clone https://github.com/ZTOLH/dsh-board-club.git && cd dsh-board-club
 pnpm install --config.node-linker=hoisted && pnpm build
@@ -28,7 +28,7 @@ Verificacions: `pnpm typecheck && pnpm test`.
 
 ## Requèstas
 
-DeepSeek Harness desktop amb un modèl configurat; Node.js e pnpm pel desvolopament.
+DeepSeek Harness amb un modèl configurat; Node.js e pnpm pel desvolopament.
 
 ## Notas
 
