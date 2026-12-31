@@ -1,43 +1,43 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-# Club y'inama y'ubuyobozi ya DSH
+# Ikigo cy'ubuyobozi cya DSH
 
-Igishushanyo mbonera cyo gukora umukino wa board-game ku isoko ryuguruye cya DeepSeek Harness (DSH) gihuza Chess, Xiangqi (Chess y'Ubushinwa) na Gomoku. Fungura urubuga rw'urubuga rwa Board Club kugirango ukunde gukina imideli ya DSH yashyizweho, uhagarike, wongere utange ibitekerezo byumukino kandi usabe gusuzuma imikino.
+Porogaramu ya open-source yo gukina umukino wo kwitoza wa DeepSeek Harness (DSH) ikora kuri Chess, Xiangqi (Chess y'Abashinwa) na Gomoku. Fungura uruhande rwa Board Club kugirango ukine n'ibipimo bya DSH byashyizweho, gusiba, kongera gutangira no gusaba gusuzuma imikino.
 
 ## Imirimo
 
-- Injini y'amategeko yo mu karere ihindura buri kintu cyose kigenda gitera imbere n'aho giherereye; AI ihitamo gusa ibintu byemewe n'amategeko kandi nta na rimwe iba ari isoko ry'ukuri
-- Isoma ikinyamakuru cy'abatanga/abakora, yifuza ko hagira umuntu utekereza cyane kandi akareba igihe cyo guhamagara mu masaha 90; yerekana impamvu z'ibanze zituma habaho ikibazo
-- Kuririmba ku mpande zombi, gusesa, kongera gutangiza, gukomeza gukora imyitozo, gusuzuma imikino no kubika imikino igera kuri 20 mu mushakisha
-- Ibimenyetso by'igitaramo cya Lichess Masters Opening Explorer ya CC0 hamwe n'igihe cyo gusama, kubika no guhagarara mu gihe cyihariye
-- Mu gihe cy'iminota itanu, igipimo cy'ibiro by'ibiro bya Xiangqi kigenda gitangazwa n'abantu benshi.
+- Moteri y'amategeko yo mu karere yemeje buri ntambwe n'imiterere ya terminal; AI ihitamo gusa kuva mu bikorwa byemewe kandi ntabwo ari isoko y'ukuri
+- Isoma urutonde rw'abatanga serivisi / imiterere ikora, ihitamo imbaraga nke zo gutekereza kandi igashyiraho imipaka yamasegonda 90 kuri buri guhamagara; yerekana mu buryo bwumvikana impamvu zituma habaho kunanirwa
+- Gukina nk'uruhande urwo arirwo rwose, gusiba, gutangira bundi bushya, gukomeza kwerekana ingendo, gusubiramo imikino no kubika imikino igera kuri 20 muburyo bwabushakisha
+- Igishushanyo cyo gufungura umukino wa chess kivuye muri CC0 Lichess Masters Opening Explorer hamwe n'igihe cy'isaha imwe, guhisha no kugaruka mu mutuzo
+- Uruziga rw'imbeba ruzenguruka urupapuro bisanzwe hejuru y'urwego; gusa Ctrl / ⁇ + uruziga rwagutse (75% ⁇ 150%). Xiangqi ikoresha urwego rw'ibiti kandi yashyizwemo amabara atukura / umukara
 
 ## Gutangira vuba
 
-Gushyiraho npm:
+Gushyiraho kuva npm:
 ```sh
 dsh plugin --profile desktop add dsh-board-club
 ```
-Gutegura umwirondoro:
+Gutegura uhereye ku isoko:
 ```sh
 git clone https://github.com/ZTOLH/dsh-board-club.git && cd dsh-board-club
 pnpm install --config.node-linker=hoisted && pnpm build
 dsh plugin --profile desktop add "link:<absolute path to clone>"
 ```
-Igeragezwa: `pnpm typecheck && pnpm test`.
+Genzura: `pnpm typecheck && pnpm test`.
 
 ## Ibyo usabwa
 
-DeepSeek Harness desktop ifite icyitegererezo cyashyizweho; Node.js na pnpm yo gukora.
+DeepSeek Harness desktop hamwe na moderi yashyizweho; Node.js na pnpm yo guteza imbere.
 
 ## Ibimenyetso
 
-- AI ikoreshwa gusa mu guhitamo ingendo z'amategeko no gutanga ibisobanuro byo kwigisha; umukiriya ahura n'urutonde rw'ingendo z'ubutabera mbere yo gukina.
-- Imikino yazigamishijwe ibika ubwoko bw'umukino gusa, intambwe, uruhande, igisubizo n'ikimenyetso cyigihe ⁇ nta mpfunguruzo cyangwa amashusho yo ku kabati.
+- AI ikoreshwa gusa muguhitamo kwimuka byemewe no gukora ibisobanuro byo kwigisha; umukiriya ahuza na lisiti yimikorere yemewe mbere yo gukina.
+- Imikino ibitswe ibika gusa ubwoko bwimikino, kwimuka, uruhande, ibisubizo n'igihe ⁇ nta mfunguzo cyangwa amafoto y'urwego.
 
 ## Imirimo y'ubucuruzi
 
-GPL-3.0 cyangwa nyuma. Injini z'amategeko: chess.js (BSD-2-Clause), elephantops (GPL-3.0-or later), @johnmorrisdotca/narabe (MIT); reba THIRD-PARTY-NOTICES.md.
+GPL-3.0-cyangwa nyuma. Ingingo z'amategeko: chess.js (BSD-2-Clause), elephantops (GPL-3.0 cyangwa nyuma), @johnmorrisdotca/narabe (MIT); reba THIRD-PARTY-NOTICES.md.
 
 ---
 
