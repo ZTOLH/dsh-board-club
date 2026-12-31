@@ -2,19 +2,19 @@
 
 # Umugwi w'abagize Inama Nyobozi ya DSH
 
-Ni uburyo bwo gukina umukino w'urupapuro (plagi) ku buntu, ukoreshwa mu gukina inkino nka Chess, Xiangqi na Gomoku.
+Urwo rukino rw'umwimerere rwo kwimenyereza gukina urukino rwa DeepSeek Harness (DSH) ruvuga ivyerekeye umukino wa Chess, Xiangqi (Chess y'Abashinwa) na Gomoku.
 
 ## Ibimenyetso
 
-- Imigambi yo mu karere iremeza ko buri ntambwe n'intambwe ya nyuma ari nziza; IA ihitamwo gusa intambwe zemewe kandi ntiyigera iba isoko ry'ukuri
-- Asoma urutonde rw'abatanga serivisi/urw'aberekana imiterere, akihitamwo gukoresha uburyo bworoshe bwo kwiyumvira kandi agakoresha umwanya ntarengwa w'amasegonda 90 ku butumire; yerekana mu buryo burashe impamvu z'uguhomba gukora nabi
-- Gukina ku ruhande rumwe, gusubiramwo, gutangura, kugumana notation y'ingendo, gusuzuma imikino no kuzigama inkino 20 mu kibanza cawe muri browser
-- Icerekana ko umuntu ashobora kwugurura urukino rw'urukino rwa chess muri CC0 Lichess Masters Opening Explorer hamwe n'umwanya w'inyuma w'isegonda 1, caching na fallback itavuga
+- Ubuhinga bw'imico n'akaranga buremeza intambuko zose be n'ibibanza vya nyuma; IA ihitamwo gusa mu ntambuko zemewe kandi ntiyigera iba isoko ry'ukuri
+- Asoma urutonde rw'abatanga serivisi/urw'aberekana imiterere, akihitamwo gukoresha uburyo bworoshe bwo kwiyumvira kandi agakoresha umwanya ntarengwa w'amasegonda 90 ku butumire bumwe; yerekana mu ncamake imvo z'uguhemuka
+- Gukina ku mpande zose, gusubiramwo, gusubira gutangura, kugumana notation y'ingendo, gusuzuma inkino no kuzigama inkino zishika 20 mu kibanza cawe muri browser
+- Ikiganiro c'ivugurura ry'umukino wa chess co muri CC0 Lichess Masters Opening Explorer gifise umwanya w'inyuma w'isegunda 1, caching na fallback itavuga
 - Uruzogi rw'imbeba ruzunguruka urupapuro bisanzwe hejuru y'urupapuro; gusa Ctrl / ⁇ + uruziga rurakwegera (75% ⁇ 150%). Xiangqi akoresha urupapuro rw'ibiti hamwe n'ibice bitukura / vyirabura bishushanijwe
 
 ## Gutangura ningoga
 
-Kwinjiza kuva npm:
+Gushira mu npm:
 ```sh
 dsh plugin --profile desktop add dsh-board-club
 ```
@@ -28,16 +28,16 @@ Amasheke: `pnpm typecheck && pnpm test`.
 
 ## Ibisabwa
 
-DeepSeek Harness desktop hamwe na configured model; Node.js na pnpm yo kwubaka.
+DeepSeek Harness desktop hamwe na configured model; Node.js na pnpm mu iterambere.
 
 ## Amanota
 
-- AI ikoreshwa gusa mu guhitamwo ingendo zemewe no gutanga ibisobanuro vy'inyigisho; umukiriya arerekana urutonde rw'ingendo zemewe imbere yo gukina.
-- Imikino yazigamwe ibika gusa ubwoko bw'umukino, ingendo, uruhande, ingaruka n'umwanya ⁇ nta mpfunguruzo canke amafoto y'urwego.
+- AI ikoreshwa gusa mu guhitamwo ingendo zemewe no gutanga ibisobanuro vy'inyigisho; umukiriya arahuza n'urutonde rw'ingendo zemewe imbere yo gukina.
+- Imikino yazigamwe ibika gusa ubwoko bw'umukino, ingendo, uruhande, ingaruka n'umwanya ⁇ nta mpfunguruzo canke amafoto y'urupapuro.
 
 ## Urutonde rw'ibitabu vy'umutsindo
 
-GPL-3.0-canke-inyuma. Ingingo z'amategeko: chess.js (BSD-2-Clause), elephantops (GPL-3.0 canke-inyuma), @johnmorrisdotca/narabe (MIT); raba THIRD-PARTY-NOTICES.md.
+GPL-3.0-canke-inyuma y'aho. Imashini z'amategeko: chess.js (BSD-2-Clause), elephantops (GPL-3.0 - canke inyuma y'aho), @johnmorrisdotca/narabe (MIT); raba THIRD-PARTY-NOTICES.md.
 
 ---
 
