@@ -1,43 +1,43 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-# Fikambanan'ny Birao DSH
+# DSH Board Club
 
-Plugin iray ho an'ny fampiharana lalao malalaka amin'ny loharano misokatra ho an'i DeepSeek Harness (DSH) izay mandrakotra ny Chess, Xiangqi (Chess Shinoa) ary Gomoku. Sokafy ny sidebar Board Club hilalao mifanohitra amin'ireo maodely DSH voalamina, esory, avereno indray ary angataho ny famerenana ny lalao.
+Ny plugin fahalalana ny fahalalana ny vondrona an’ny DeepSeek Harness (DSH) ary mampiditra ny Chess, Xiangqi (chess syan’ny Tany), ary Gomoku. Famaranana ny fahalalana ny Board Club sy ny vondrona amin’ny DSH model dia nandritra ny vondrona, ny vondrona ny vondrona, ary ny vondrona ny vondrona.
 
 ## Endri-javatra
 
-- Ny motera fitsipika eo an-toerana dia manamarina ny hetsika rehetra sy ny fanjakana farany; ny AI ihany no misafidy amin'ny hetsika ara-dalàna ary tsy loharanom-pahamarinana mihitsy
-- Mamaky ny mavitrika mpamatsy / modely katalaogy, aleony ambany fisainana ezaka sy mampihatra ny 90 s isaky ny antso fetra; mampiseho fohy tsy fahombiazana antony
-- Milalao amin'ny lafiny roa, manafoana, manomboka indray, mitazona ny fanamarihana mihetsika, mandinika lalao ary mitahiry lalao hatramin'ny 20 eo an-toerana ao amin'ny browser
-- Fanokafana fanokafana avy amin'ny CC0 Lichess Masters Opening Explorer miaraka amin'ny 1 s timeout, caching ary fallback mangina
-- Ny kodiaran'ny totozy dia mihodina ny pejy amin'ny ankapobeny; Ctrl / ⁇ + kodiarana ihany no manitatra (75% ⁇ 150%). Xiangqi dia mampiasa tabilao hazo sy sprites mena / mainty
+- Ny engine fahalalana ny vondrona dia mampiditra ny vondrona sy ny vondrona; ny AI dia mampiditra ny vondrona sy ny vondrona ary tsy dia nandritra ny vondrona.
+- Nampiditra ny kely ny provider sy ny model, nampiditra ny vondrona sy ny vondrona, ary nampiditra ny 90 s sy ny vondrona; nampiditra ny vondrona ny vondrona.
+- Famaranana ny vondrona, ny vondrona, ny vondrona, ny vondrona, ny vondrona ary ny vondrona ny vondrona.
+- Ny vondrona fahalalana ny vondrona an’ny CC0 Lichess Masters Opening Explorer, ny vondrona sy ny vondrona, ny vondrona sy ny vondrona.
+- Ny vondrona ny vondrona dia mampiditra ny vondrona sy ny vondrona; ny vondrona ny vondrona dia mampiditra ny vondrona sy ny vondrona. Xiangqi dia mampiditra ny vondrona sy ny vondrona.
 
 ## Manomboka haingana
 
-Mametraka avy amin'ny npm:
+Famaranana ny npm:
 ```sh
 dsh plugin --profile desktop add dsh-board-club
 ```
-Mivoatra avy amin'ny loharano:
+Famaranana ny vondrona:
 ```sh
 git clone https://github.com/ZTOLH/dsh-board-club.git && cd dsh-board-club
 pnpm install --config.node-linker=hoisted && pnpm build
 dsh plugin --profile desktop add "link:<absolute path to clone>"
 ```
-Fanaraha-maso: `pnpm typecheck && pnpm test`.
+N: `pnpm typecheck && pnpm test`.
 
 ## Fepetra takiana
 
-DeepSeek Harness birao miaraka amin'ny modely voaendrika; Node.js sy pnpm ho an'ny fampandrosoana.
+N: DeepSeek Harness desktop sy amin'ny model dia fitarahan'ny fahana; Node.js ary pnpm izay mampiditra ny fahana.
 
 ## Fanamarihana
 
-- Ny AI dia ampiasaina fotsiny hisafidianana hetsika ara-dalàna sy hamokarana fanazavana fampianarana; ny mpanjifa dia mifanandrify amin'ny lisitry ny hetsika ara-drariny eo an-toerana alohan'ny filalaovana.
-- Ny lalao voatahiry ihany no mitahiry ny karazana lalao, ny hetsika, ny lafiny, ny vokatra ary ny mari-potoana ⁇ tsy misy fanalahidy na sary avy amin'ny solaitrabe.
+- N: AI dia nandritra ny fahalalam-baovina sy ny fahalalam-baovina ny vondrona; ny fahalalam-baovina dia nandritra ny fahalalam-baovina amin'ny fahalalam-baovina amin'ny vondrona.
+- N: Ny fahalalam-baovina dia mampiditra ny fahalalam-baovina, ny fahalalam-baovina, ny fahalalam-baovina, ny fahalam-baovina ary ny fahalalam-baovina — dia nandritra ny fahalalam-baovina sy ny fahalalam-baovina.
 
 ## Fahazoan-dàlana sy trosa
 
-GPL-3.0-na taty aoriana. Ny motera fitsipika: chess.js (BSD-2-Clause), elephantops (GPL-3.0 na taty aoriana), @johnmorrisdotca/narabe (MIT); jereo ny THIRD-PARTY-NOTICES.md.
+N: GPL-3.0-or-later. Ny fahalalam-baovina: chess.js (BSD-2-Clause), elephantops (GPL-3.0-or-later), @johnmorrisdotca/narabe (MIT); nandritra ny THIRD-PARTY-NOTICES.md.
 
 ---
 
