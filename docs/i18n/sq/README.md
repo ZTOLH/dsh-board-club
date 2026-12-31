@@ -1,43 +1,43 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-# DSH Board Club
+# Klubi i Bordit të DSH
 
-Një plugin i përbërë me rregullime të ofertës së kësaj për DeepSeek Harness (DSH), që kryen Chess, Xiangqi (shqipja e kësaj) dhe Gomoku. Hyni në menyën e "Board Club" për të luajtur kontra modelëve të konfiguruar DSH, të anashkruheshin, të rikthyesin dhe të kërkojnë analizë të lëndës së luajtjes.
+Një shtojcë praktike e lojës në tabelë me burim të hapur për DeepSeek Harness (DSH) që mbulon Chess, Xiangqi (shah kinez) dhe Gomoku. Hapni shiritin anësor të Board Club për të luajtur kundër modeleve të konfiguruara DSH, zhbëni, rinisni dhe kërkoni rishikime të lojës.
 
 ## Karakteristikat
 
-- Motori i rregullimeve lokale verifikon çdo hyrje dhe vëllim të fundit; AI-i zgjedh vetëm nga hyrjet e lejuara dhe nuk është origjinali i vërtetës
-- Lexon katalogun e provuesit/modelit aktiv, preferon rregullin e përbërës së vogël dhe aplikon limitin e 90 sekondëve për hyrjen; shfaq faqet të thjeshtë për marrjen e vërtetës
-- Luajni si një nga këto lënde, anashkruheshini, rikthyeseni, ruajni notifikimin e hyrjes, analizoni luajtjen dhe ruajni deri te 20 luajtje lokale në browser
-- Referenca e hyrjes së shkallës së shkallës nga CC0 Lichess Masters Opening Explorer me timeout i 1 sekunde, me këmbim dhe rrymë të thjeshtë
-- Këmbi i mjedhës scrollon paginën normalisht mbi tabellën; vetëm Ctrl/⌘+këmbi i mjedhës zgjedh (75%–150%). Xiangqi përdor një tabellë e hollë dhe sprite të këndave të këndave të rrethuara të këndave të këndave të rrethuara
+- Motori i rregullave lokale vërteton çdo lëvizje dhe gjendje terminale; UA zgjedh vetëm nga lëvizjet ligjore dhe nuk është kurrë burimi i së vërtetës
+- Lexon katalogun aktiv të ofruesit/modelit, preferon përpjekjet e ulëta të arsyetimit dhe zbaton një kufi prej 90 sekondash për telefonatë; tregon arsyet koncize të dështimit
+- Luaj në secilën anë, zhbë, rinis, mbaj shënimin e lëvizjes, rishiko lojërat dhe ruaj deri në 20 lojëra në nivel lokal në shfletues
+- Referenca e hapjes së shahut nga CC0 Lichess Masters Opening Explorer me afat 1 s, caching dhe rikthim të heshtur
+- Rrota e miut e rrotullon faqen normalisht mbi tabelë; vetëm Ctrl/⌘+zmadhimet e rrotave (75%–150%). Xiangqi përdor një dërrasë druri dhe sprites të ngulitur me pjesë të kuqe/zi
 
 ## Filloni shpejt
 
-Instalo nga npm:
+Instaloni nga npm:
 ```sh
 dsh plugin --profile desktop add dsh-board-club
 ```
-Zgjedhni nga origjinë:
+Zhvilloni nga burimi:
 ```sh
 git clone https://github.com/ZTOLH/dsh-board-club.git && cd dsh-board-club
 pnpm install --config.node-linker=hoisted && pnpm build
 dsh plugin --profile desktop add "link:<absolute path to clone>"
 ```
-Kontrollime: `pnpm typecheck && pnpm test`.
+Kontrollet: `pnpm typecheck && pnpm test`.
 
 ## Kërkesat
 
-DeepSeek Harness desktop me modelin e konfiguruar; Node.js dhe pnpm për zhvillim.
+DeepSeek Harness desktop me një model të konfiguruar; Node.js dhe pnpm për zhvillim.
 
 ## Notat
 
-- AI është përdorur vetëm për selektimin e kryesoreve të lejuar dhe produksionin e shpjegimeve të mësimtarë; klienti bëhet në një listë lokale e kryesoreve të lejuar para se të luajë.
-- Shkruarit e ruajtura thjeshtojnë tipin e lëndës, dhjetërat, anët, rezultatin dhe kohën — nuk kanë klave apo shkrimet e tabellës.
+- AI përdoret vetëm për të përzgjedhur lëvizjet ligjore dhe për të prodhuar shpjegime mësimore; klienti përputhet me listën lokale të lëvizjes ligjore përpara se të luajë.
+- Lojërat e ruajtura ruajnë vetëm llojin e lojës, lëvizjet, anën, rezultatin dhe vulën kohore - pa çelësa ose fotografi të tabelës.
 
 ## Licenca & Kredite
 
-GPL-3.0 ose më vonë. Gjendjet e rekomandimit: chess.js (BSD-2-Clause), elephantops (GPL-3.0 ose më vonë), @johnmorrisdotca/narabe (MIT); shih THIRD-PARTY-NOTICES.md.
+GPL-3.0-ose më vonë. Motorët e rregullave: chess.js (BSD-2-Klause), elefantops (GPL-3.0-ose më vonë), @johnmorrisdotca/narabe (MIT); shih NJOFTIMET E PALËS SË TRETË.md.
 
 ---
 

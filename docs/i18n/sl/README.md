@@ -1,16 +1,16 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-# DSH Board Club
+# Odborni klub DSH
 
-Odporni plugin za prakso igre na ploščah za DeepSeek Harness (DSH), ki vključuje šah, xiangqi (kineski šah) in gomoku. Odpri stran Board Club za igro proti konfiguriranim DSH modelom, ponovite, ponovno začnite in zahtevajte pregled igre.
+Odprtokodni vtičnik za vadbo družabnih iger za DeepSeek Harness (DSH), ki pokriva šah, Xiangqi (kitajski šah) in Gomoku. Odprite stransko vrstico Board Cluba, da igrate proti konfiguriranim modelom DSH, razveljavite, znova zaženete in zahtevate pregled igre.
 
 ## Značilnosti
 
-- Lokalni pravilni motor preverja vsak pohod in konec igre; AI izbere le legalne poteze in nikoli ni izvor resnosti
-- Prebere katalog aktivnega posrednika/načina, prednostno uporablja manjši razlog za razmišljanje in vključuje limit 90 sekund po povzročanju; prikazuje koncizne razloge neuspeha
-- Igrajte kot eno stran, ponovite, ponovno začnite, shranite notacijo potez, pregledajte igre in shranite do 20 lokalnih igr v brskalniku
-- Vodnik za odprto počasno začetek iz CC0 Lichess Masters Opening Explorer z 1 s časovnim limitom, predvidenim cache in nezaznanim prehodom
-- Zavrti miške normalno prehaja po strani nad ploščo; le s Ctrl/⌘+zavrti se zmanjša (75%–150%). Xiangqi uporablja drevo in vgrajene črtovalne slike rdečih in modrih kamenov
+- Mehanizem lokalnih pravil potrdi vsako potezo in stanje terminala; umetna inteligenca izbira le med zakonitimi potezami in nikoli ni vir resnice
+- Bere katalog aktivnih ponudnikov/modelov, daje prednost nizkemu naporu sklepanja in uporablja omejitev 90 s na klic; prikazuje jedrnate razloge za neuspeh
+- Igrajte kot katera koli stran, razveljavite, znova zaženite, ohranite zapis poteze, pregledajte igre in shranite do 20 iger lokalno v brskalnik
+- Sklicevanje na otvoritev šaha iz CC0 Lichess Masters Opening Explorer z 1 s časovno omejitvijo, predpomnjenjem in tiho rezervno
+- Kolešček miške se normalno pomika po strani po tabli; samo Ctrl/⌘ + kolesce poveča (75 %–150 %). Xiangqi uporablja leseno ploščo in vdelane rdeče/črne sprite
 
 ## Hitro začetek
 
@@ -18,26 +18,26 @@ Namestite iz npm:
 ```sh
 dsh plugin --profile desktop add dsh-board-club
 ```
-Razvijte iz viru:
+Razviti iz vira:
 ```sh
 git clone https://github.com/ZTOLH/dsh-board-club.git && cd dsh-board-club
 pnpm install --config.node-linker=hoisted && pnpm build
 dsh plugin --profile desktop add "link:<absolute path to clone>"
 ```
-Preverjanje: `pnpm typecheck && pnpm test`.
+Preveri: `pnpm typecheck && pnpm test`.
 
 ## Zahteve
 
-DeepSeek Harness desktop s konfiguriranim modelom; Node.js in pnpm za razvoj.
+Namizje DeepSeek Harness s konfiguriranim modelom; Node.js in pnpm za razvoj.
 
 ## Opombe
 
-- AI se uporablja le za izbiro pravilnih potez in ustvarjanje objašnjevanj za učenje; klient primerjava z lokalno seznamom pravilnih potez pred igro.
-- Shranih igr sprožajo samo tip igre, poteze, stran, rezultat in časovni žarek — brez ključev ali snimki plošč.
+- AI se uporablja samo za izbiro pravilnih potez in pripravo učnih razlag; stranka se pred igranjem ujema z lokalnim seznamom zakonitih potez.
+- Shranjene igre shranjujejo samo vrsto igre, poteze, stran, rezultat in časovni žig – brez ključev ali posnetkov plošče.
 
 ## Licenca in krediti
 
-GPL-3.0 ali kasnejše. Vodilni sistemi: chess.js (BSD-2-Clause), elephantops (GPL-3.0 ali kasnejše), @johnmorrisdotca/narabe (MIT); glej THIRD-PARTY-NOTICES.md.
+GPL-3.0 ali novejši. Motorji pravil: chess.js (BSD-2-Clause), elephantops (GPL-3.0-ali novejši), @johnmorrisdotca/narabe (MIT); glejte THIRD-PARTY-NOTICES.md.
 
 ---
 

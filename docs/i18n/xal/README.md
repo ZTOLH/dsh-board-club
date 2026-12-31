@@ -24,7 +24,7 @@ git clone https://github.com/ZTOLH/dsh-board-club.git && cd dsh-board-club
 pnpm install --config.node-linker=hoisted && pnpm build
 dsh plugin --profile desktop add "link:<absolute path to clone>"
 ```
-Цутхлнг: 100.
+Цутхлнг `pnpm typecheck && pnpm test`: 100.
 
 ## Нууцла
 

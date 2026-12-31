@@ -2,42 +2,42 @@
 
 # DSH Board Club
 
-DeepSeek Harness (DSH)eko abiadurazko jokoa egiteko plugina, Chess, Xiangqi (China jokoak) eta Gomoku. Board Club ezarpenaren barruan jokatu, bidezko jokotik ateratzea, berrezarri, jokoa azaldu eta jokoen azalpena eskatu.
+Xakea, Xiangqi (Txinako xakea) eta Gomoku biltzen dituen DeepSeek Harness (DSH) kode irekiko mahai-jokoen praktika plugina. Ireki Board Club alboko barra konfiguratutako DSH modeloen aurka jolasteko, desegin, berrabiarazi eta jokoen berrikuspenak eskatzeko.
 
 ## Berezitasunak
 
-- Jokoa egiteko egiaztadura mota bat egiten du, eta AI ez da jokoa egiteko egiaztatzen, baina ez da egiaztatzen.
-- Egiaztatzen dago aktiboki dagoen erabiltzailea/erabiltzailea, zehaztutako gaitasunak eta 90 s/konexioa limita; azalpena konpontzeko aukera du.
-- Jokoa batean jokatu, berrezarri, jokotik ateratzea, jokoen notazioa gorde, jokoen azalpena eta gehienez 20 joko egiteko gorde.
-- CC0 Lichess Masters Opening Explorerren jokoa, 1 s timeout, cache eta gaitasunak.
-- Zerbitzua jokotan, bidezko jokotan, Ctrl/⌘+wheel zoom (75%–150%). Xiangqi zehaztutako zerbaita eta zerbaita.
+- Tokiko arauen motorrak mugimendu eta terminal egoera guztiak balioztatzen ditu; AIak mugimendu legaletatik bakarrik aukeratzen du eta ez da inoiz egiaren iturria
+- Hornitzaile/eredu aktiboaren katalogoa irakurtzen du, arrazoiketa-esfortzu txikia nahiago du eta dei bakoitzeko 90 s-ko muga aplikatzen du; hutsegite-arrazoi zehatzak erakusten ditu
+- Jolastu alde batetik bestera, desegin, berrabiarazi, mantendu mugimenduaren notazioa, berrikusi jokoak eta gorde 20 joko lokalean arakatzailean
+- CC0 Lichess Masters Opening Explorer-ren xakearen irekiera-erreferentzia 1 s-ko denbora-muga, caching-a eta isil-errepidea duena
+- Saguaren gurpilak orria korritzen du normalean arbelaren gainean; Ktrl/⌘+gurpileko zoomak soilik (%75–%150). Xiangqi-k egurrezko ohol bat eta txertatutako pieza gorri/beltzak erabiltzen ditu
 
 ## Azkar hasi
 
-npm-tik instalatu:
+Instalatu npm-tik:
 ```sh
 dsh plugin --profile desktop add dsh-board-club
 ```
-Aukeratzen da: ZTP*Z
+Sortutik garatu:
 ```sh
 git clone https://github.com/ZTOLH/dsh-board-club.git && cd dsh-board-club
 pnpm install --config.node-linker=hoisted && pnpm build
 dsh plugin --profile desktop add "link:<absolute path to clone>"
 ```
-Egiaztapenak: `pnpm typecheck && pnpm test`.
+Txekeak: `pnpm typecheck && pnpm test`.
 
 ## Beharrezkoak
 
-DeepSeek Harness desktopa, modeloa konfiguratua; Node.js eta pnpm ezarriko da erabiltzeko.
+DeepSeek Harness mahaigaina konfiguratutako modelo batekin; Node.js eta pnpm garapenerako.
 
 ## Oharrak
 
-- AI bakarrik erabili daiteke lehendako hizkuntzak hautatzeko eta egiazko aukerak sortzeko; kendu egingo dugu lehendako hizkuntzak ezagutzen dituzten zerbitzuari.
-- Jokabideak soilik joko mota, hizkuntza, gaindian, emaitza eta data egiten dituzte — ez dago gaiak edo taldeak.
+- AI mugimendu legalak hautatzeko eta azalpen didaktikoak sortzeko soilik erabiltzen da; bezeroak tokiko lege-mugimenduen zerrendarekin bat egiten du jolastu aurretik.
+- Gordetako jokoek joko mota, mugimenduak, alboak, emaitza eta denbora-zigilua soilik gordetzen dituzte; ez dago teklarik edo taulako argazkirik.
 
 ## Lizentzia eta kredituak
 
-GPL-3.0 edo gehiago. Zerbitzu-mekanismoak: chess.js (BSD-2-Clause), elephantops (GPL-3.0 edo gehiago), @johnmorrisdotca/narabe (MIT); ikusi: THIRD-PARTY-NOTICES.md.
+GPL-3.0-edo geroago. Arauen motorrak: chess.js (BSD-2-Clause), elephantops (GPL-3.0-edo geroago), @johnmorrisdotca/narabe (MIT); ikus HIRUGARRENENTZAKO OHARRAK.md.
 
 ---
 

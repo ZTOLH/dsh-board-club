@@ -1,43 +1,43 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-# DSH Board Club
+# DSH Kōhanga Kaiwhakahaere
 
-He tāwhai whakauru mātātoko e whakauru ana i te DeepSeek Harness (DSH) e hāngai ana ki te tāwhai o te tāwhai, me te tāwhai o te tāwhai, me te tāwhai o te tāwhai. Whakauru te tāwhai o te tāwhai i te tāwhai o te tāwhai, whakauru, whakauru, me te whakauru o te tāwhai.
+He mono-pūtake tuwhera-kōpae-kōrero mo DeepSeek Harness (DSH) e hipoki ana i te Chess, Xiangqi (Chess Chinese) me Gomoku. Whakatuwheratia te papa pae o te Poari Poari ki te takaro ki nga tauira DSH kua whirihorahia, whakakorea, whakaara ano ka tono arotake kēmu.
 
 ## Ngā āhuatanga
 
-- He whakamātai o te kōrero tātai i te tātai o te tātai me te hōhonu; kāore te AI e whakauru ana i te tātai me te whakapā ana i te tātai o te tātai
-- Kī ia te whakauru o te kātata o te whakauru, kāore i te whakauru, me te whakauru o te 90 s i te whakauru; kī ia te whakauru o te whakauru o te whakauru
-- Tūhono kia tūhono, whakauru, tūhono kia tūhono, whakauru, tūhono kia tūhono, whakauru, tūhono kia tūhono, whakauru, tūhono kia tūhono, whakauru, tūhono kia tūhono, whakauru, tūhono kia tūhono, whakauru, tūhono kia tūhono, whakauru, tūhono kia tūhono, whakauru, tūhono kia tūhono, whakauru, tūhono kia tūhono, whakauru, tūhono kia tūhono, whakauru, tūhono kia tūhono, whakauru, tūhono kia tūhono, whakauru, tūhono kia tūhono, whakauru, tūhono kia tūhono, whakauru, tūhono kia tūhono, whakauru, tūhono kia tūhono, whakauru, tūhono kia tūhono, whakauru, tūhono kia tūhono, whakauru, tūhono kia tūhono, whakauru, tūhono kia tūhono, whakauru, tūhono kia tūhono, whakauru, tūhono kia tūhono, whakauru, tūhono kia tūhono, whakauru, tūhono kia tūhono, whakauru, tūhono kia tūhono, whakauru, tūhono kia tūhono, whakauru, tūhono kia tūhono, whakauru, tūhono kia tūhono, whakauru, tūhono kia tūhono, whakauru, tūhono kia tūhono, whakaur
-- Tāwhai whakauru o te whakauru kōrero i te CC0 Lichess Masters Opening Explorer me te 1 s timeout, me te whakauru kōrero me te whakauru kōrero i te tāwhai
-- He whakauru tā tātou kōrero i te tāwhai, i te whakauru o te kōrero i te tāwhai; i te whakauru o te Ctrl/⌘+whakauru, he whakauru (75%–150%). Xiangqi tūhono te tāwhai kōrero me te kōrero kōrero kōrero red/black
+- Ka whakamanahia e te miihini ture a rohe nga nekehanga katoa me te mana mutunga; ko te AI anake ka whiriwhiri i nga nekehangatanga ture kaore ano kia puta mai te pono
+- Pānui i te kaiwhakarato / tauira pukapuka, pai te kaha whakaaro iti, me te tono i te 90 hēkona ia karanga rohe; whakaatu poto take kore
+- Play rite tetahi taha, undo, tīmata anō, pupuri nekehanga tohu, arotake kēmu me te whakaora ake ki te 20 kēmu rohe i roto i te pūtirotiro
+- Whakapāho whakatuwhera mai i te CC0 Lichess Masters Opening Explorer me te 1 s wa roa, te penapena me te whakahoki puku
+- Ko te wira kiore e huri ana i te whaarangi i runga i te papa; ko nga Ctrl / + wira anake e whakanuia (75% 150%). Ka whakamahia e Xiangqi he papa rakau me nga sprites piriti / pango kua whakauruhia
 
 ## Te Tīmata Tere
 
-Tāwhai i te npm:
+Tāuta mai i te npm:
 ```sh
 dsh plugin --profile desktop add dsh-board-club
 ```
-Whakauru ki te whakauru:
+Te whakawhanake mai i te pūtake:
 ```sh
 git clone https://github.com/ZTOLH/dsh-board-club.git && cd dsh-board-club
 pnpm install --config.node-linker=hoisted && pnpm build
 dsh plugin --profile desktop add "link:<absolute path to clone>"
 ```
-Kī te tāwhai: `pnpm typecheck && pnpm test`.
+He tirotiro: `pnpm typecheck && pnpm test`.
 
 ## Ngā whakaritenga
 
-Whakauru DeepSeek i te whāinga, me te Node.js me te pnpm i te whakauru.
+DeepSeek Harness papamahi ki te tauira whirihora; Node.js me pnpm mo te whanaketanga.
 
 ## Ngā mōhiohio
 
-- Kī te whakauru ai i te whakamātai o te tīmata kāore i te whakamātai, i te whakamātai e hiahiatia ana i te tīmata mō te whakamātai.
-- Kī te whakauru ai i te whakamātai, te whakamātai, te tīmata, te whakamātai me te hōhonu — kāore i te whakamātai me te whakamātai o te whakamātai.
+- Ka whakamahia te AI hei whiriwhiri i nga nekehanga ture me te whakaputa whakamarama whakaako; ka rite te kiritaki ki te raarangi nekehanga-ture o te rohe i mua i te purei.
+- Ka taea e koe te tiki i nga mea katoa mai i te papaanga o te papa.
 
 ## Raihana & Ngā Kaupapa
 
-GPL-3.0-or-later. Whakauru mō te whakamātai: chess.js (BSD-2-Clause), elephantops (GPL-3.0-or-later), @johnmorrisdotca/narabe (MIT); kī te THIRDPARTYNOTICES.md.
+GPL-3.0-ranei muri. Nga miihini ture: chess.js (BSD-2-Aronga), elephantops (GPL-3.0 ranei-i muri mai), @johnmorrisdotca/narabe (MIT); tirohia te THIRD-PARTY-NOTICES.md.
 
 ---
 

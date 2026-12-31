@@ -2,42 +2,42 @@
 
 # DSH Board Club
 
-E open-source board-spel oefenplugin vir DeepSeek Harness (DSH) wat Chess, Xiangqi (Chinees speler) en Gomoku dek. Open de Board Club sidebar om te spelen tegen geconfigureerde DSH modellen, terugkeer, opnieuw beginnen en spelreview verzoeken.
+In iepen boarne boerdspulpraktykplugin foar DeepSeek Harness (DSH) dy't Chess, Xiangqi (Sineesk skaken) en Gomoku dekt. Iepenje de sydbalke fan 'e Board Club om te spyljen tsjin konfigureare DSH-modellen, ûngedien meitsje, opnij starte en spielbeoardielingen oanfreegje.
 
 ## Funksjes
 
-- Lokale regelengine validera elke beweging en eindtoestand; de AI kieze sjeal oonder legale bewegingen en is nooit de bron vaan waarheid
-- Lees de aktieve provider/model catalogus, kier de laag reëns inspanning en toepas ‘n 90 s per-call limiet; toont konkreet mislukt oorzaak
-- Spel as eige side, terugkeer, opnieuw beginnen, beweging notatie behoude, spelreview en sla op tot 20 spellen lokaal op in de browser
-- Chess opening reference vaan de CC0 Lichess Masters Opening Explorer mei 1 s timeout, caching en stil fallback
-- Muisrol scrollt de pagina normaal oonder de bord; sjeu ‘n Ctrl/⌘+rol zoomt (75%–150%). Xiangqi bruijt e houten bord en ingebouwde rood/zoe piece sprites
+- Lokale regels motor falidearret elke beweging en terminal steat; de AI kiest allinich út juridyske bewegingen en is nea de boarne fan 'e wierheid
+- Lês de aktive provider / model katalogus, leaver de lege redenearring ynspannings en jildt in 90 s per-oprop limyt; toant beknopte mislearring redenen
+- Spielje as beide kanten, ûngedien meitsje, opnij starte, ferpleatse notaasje hâlde, spultsjes beoardielje en maksimaal 20 spultsjes lokaal opslaan yn 'e browser
+- Referinsje fan skaak iepening fan 'e CC0 Lichess Masters Opening Explorer mei 1 s time-out, caching en stille fallback
+- Mûs tsjil rôlet de side normaal oer it boerd; allinich Ctrl/⌘+wielzooms (75%–150%). Xiangqi brûkt in houten boerd en ynbêde reade / swarte stik sprites
 
 ## Snelstart
 
-Installeer vaan npm:
+Ynstallearje fan npm:
 ```sh
 dsh plugin --profile desktop add dsh-board-club
 ```
-Ontwikkel vaan bron:
+Untwikkelje fan boarne:
 ```sh
 git clone https://github.com/ZTOLH/dsh-board-club.git && cd dsh-board-club
 pnpm install --config.node-linker=hoisted && pnpm build
 dsh plugin --profile desktop add "link:<absolute path to clone>"
 ```
-Kontrole: `pnpm typecheck && pnpm test`.
+kontrôles: `pnpm typecheck && pnpm test`.
 
 ## Fersiken
 
-DeepSeek Harness desktop mei in geconfigureerd model; Node.js en pnpm foar ontwikkeling.
+DeepSeek Harness buroblêd mei in ynsteld model; Node.js en pnpm foar ûntwikkeling.
 
 ## Notysje
 
-- AI is gebrukte oonder ‘t kiezen vaan wèrlegge bewegingen en produksje vaan lesverklaringen; de klant kontroleert ‘t lokal wèrlegge bewegingslijst voordat ‘t speelt.
-- Geleide spelen opslaege sjeuwe oonder speltype, bewegingen, kant, resultaot en tijdstip — gein sleutels of bordsnaphaak.
+- AI wurdt allinich brûkt om juridyske bewegingen te selektearjen en learferklearrings te produsearjen; de klant komt oerien mei de lokale list mei juridyske bewegingen foardat se spielje.
+- Opsleine spultsjes bewarje allinich spultsjetype, bewegingen, kant, resultaat en tiidstempel - gjin toetsen of boerdsnapshots.
 
 ## Lisinsje en tankbewiis
 
-GPL-3.0-of-later. Regelsysteme: chess.js (BSD-2-Clause), elephantops (GPL-3.0-or-later), @johnmorrisdotca/narabe (MIT); zien THIRD-PARTY-NOTICES.md.
+GPL-3.0-of-letter. Regel motoren: chess.js (BSD-2-Clause), elephantops (GPL-3.0-of-letter), @johnmorrisdotca/narabe (MIT); sjoch THIRDE-PARTY-NOTICES.md.
 
 ---
 

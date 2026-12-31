@@ -2,15 +2,15 @@
 
 # DSH Board Club
 
-Otvorený plugin na trénovanie hráča pre DeepSeek Harness (DSH), ktorý zahŕňa šach, Xiangqi (chinšké šachy) a Gomoku. Otvorte panel Board Club, aby ste hrali proti nastaveným DSH modelom, vrátili pohyb, spustili novú hru a požiadali o hodnotenie hry.
+Open-source doplnok na cvičenie stolových hier pre DeepSeek Harness (DSH) pokrývajúci šach, Xiangqi (čínsky šach) a Gomoku. Otvorte postranný panel Board Club, aby ste mohli hrať proti nakonfigurovaným modelom DSH, vrátiť späť, reštartovať a požiadať o recenzie hry.
 
 ## Vytváranie
 
-- Lokálny pravidlový motor overuje každý pohyb a konečný stav; umelá inteligencia vyberie len z povolených pohybov a nikdy nie je zdrojom pravdy
-- Číta aktívny katalog poskytovateľa/modelu, preferuje nízku úroveň rozvoja a aplikuje limit 90 sekúnd na volanie; zobrazuje krátky dôvod zlyhania
-- Hrajte ako jednu stranu, vráťte pohyb, spustite novú hru, uchovajte notáciu pohybu, hodnotite hry a uchovajte až 20 hráčskych hier lokálne v prehľadu
-- Referencia na otváranie šachu z CC0 Lichess Masters Opening Explorer s časovým limitom 1 s, cache a tichý fallback
-- Kliknutím myši prehliadka prechádza stránku normálne nad hracím plánom; len Ctrl/⌘+kliknutie myši zväčšuje (75%–150%). Xiangqi používa drevený plán a vložené obrázky červených a čiernych kameňov
+- Modul miestnych pravidiel overuje každý pohyb a stav terminálu; AI si vyberá len z legálnych ťahov a nikdy nie je zdrojom pravdy
+- Číta katalóg aktívnych poskytovateľov/modelov, uprednostňuje nízke úsilie a uplatňuje limit 90 s na hovor; ukazuje stručné príčiny zlyhania
+- Hrajte za obe strany, vráťte späť, reštartujte, ponechajte zápis pohybu, skontrolujte hry a uložte si až 20 hier lokálne v prehliadači
+- Referencia na otvorenie šachu z prieskumníka CC0 Lichess Masters Opening Explorer s časovým limitom 1 s, ukladaním do vyrovnávacej pamäte a tichým návratom
+- Koliesko myši posúva stránku normálne cez tabuľu; približuje iba Ctrl/⌘+koleso (75 % – 150 %). Xiangqi používa drevenú dosku a vložené červeno-čierne škriatkovia
 
 ## Rýchly začiatok
 
@@ -18,7 +18,7 @@ Inštalácia z npm:
 ```sh
 dsh plugin --profile desktop add dsh-board-club
 ```
-Vývoj z zdrojov:
+Vyvinúť zo zdroja:
 ```sh
 git clone https://github.com/ZTOLH/dsh-board-club.git && cd dsh-board-club
 pnpm install --config.node-linker=hoisted && pnpm build
@@ -28,16 +28,16 @@ Kontroly: `pnpm typecheck && pnpm test`.
 
 ## Požiadavky
 
-Desktop prehladávateľho prostredia s nastaveným modelom; Node.js a pnpm pre vývoj.
+Desktop DeepSeek Harness s nakonfigurovaným modelom; Node.js a pnpm pre vývoj.
 
 ## Poznámky
 
-- AI sa používa len na výber právnych pohybov a vytvorenie výkladov pre vyučovanie; klient porovnáva s lokálnym zoznamom právnych pohybov pred hraním.
-- Uložené hry uchovávajú len typ hry, pohyby, stranu, výsledok a čas – žiadne kľúče alebo snímky pozícii.
+- Umelá inteligencia sa používa iba na výber legálnych pohybov a vytváranie vysvetlení pre vyučovanie; klient sa pred hraním zhoduje s miestnym zoznamom legálnych ťahov.
+- Uložené hry ukladajú iba typ hry, ťahy, stranu, výsledok a časovú pečiatku – žiadne klávesy ani snímky hracej plochy.
 
 ## Licencia a kreditné prostriedky
 
-GPL-3.0 alebo novšie. Engine pre pravidlá: chess.js (BSD-2-Clause), elephantops (GPL-3.0 alebo novšie), @johnmorrisdotca/narabe (MIT); pozrite sa na súbor THIRD-PARTY-NOTICES.md.
+GPL-3.0 alebo novšia. Pravidlá pravidiel: chess.js (BSD-2-Clause), elephantops (GPL-3.0 alebo novšia), @johnmorrisdotca/narabe (MIT); pozri THIRD-PARTY-NOTICES.md.
 
 ---
 

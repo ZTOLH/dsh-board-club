@@ -1,20 +1,20 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-# DSH Board Club
+# DSH valdes klubs
 
-Atvieglojuma plugins, kas palīdz veidot šahu, Xiangqi (kinesu šahu) un Gomoku spēles DeepSeek Harness (DSH) sistēmā. Atvērt Board Club pārēju sānu paneli, lai spēlētu pret konfigurētajiem DSH modeliem, atceltu, atkārtotu spēli un pieprasītu spēles novērtējumu.
+Atvērtā pirmkoda galda spēļu prakses spraudnis DeepSeek Harness (DSH), kas aptver šahu, Xiangqi (ķīniešu šahu) un Gomoku. Atveriet Board Club sānjoslu, lai spēlētu ar konfigurētiem DSH modeļiem, atsauktu, restartētu un pieprasītu spēļu apskatus.
 
 ## Īpaši
 
-- Lokālā noteikumu sistēma pārbauda katru kārtu un beigu stāvokli; AI izvēlējas tikai no legalām kārtām un nevar būt patiesības avots
-- Lasīt aktīvo nodrošinātāja/modelu katalogu, preferē nelielu izpratnes strādājumu un piešķir 90 sekundes uz apsvešanu; parāda vienkāršus neveiksmes iemeslus
-- Spēlējiet abos puses, atceliet, atkārtojiet, saglabājiet kārtu notāciju, novērtējiet spēles un saglabājiet līdz 20 spēlēm vietējās brīvās izpildes
-- Šahu atvēršanas referenca no CC0 Lichess Masters Opening Explorer ar 1 sekundes laiku, kā arī kārtošanu un tukšu atgriešanu
-- Mīkla rādītājs normāli pārvieto lapu virzienā uz šahas plakni; tikai Ctrl/⌘+mīkla pārveido (75%–150%). Xiangqi izmanto dēļu plakni un ievietotus redzamos/sarkano kārtu sprite
+- Vietējo noteikumu dzinējs apstiprina katru kustību un gala stāvokli; AI izvēlas tikai no likumīgām darbībām un nekad nav patiesības avots
+- Izlasa aktīvo pakalpojumu sniedzēju/modeļu katalogu, dod priekšroku zemam argumentācijas piepūlei un piemēro 90 s ierobežojumu vienam zvanam; parāda īsus neveiksmju iemeslus
+- Spēlējiet kā abās pusēs, atsaukiet, restartējiet, saglabājiet kustības pierakstus, pārskatiet spēles un saglabājiet līdz 20 spēlēm lokāli pārlūkprogrammā
+- Šaha sākuma atsauce no CC0 Lichess Masters Opening Explorer ar 1 s taimautu, kešatmiņu un klusu atkāpšanos
+- Peles ritenītis parasti ritina lapu virs tāfeles; tikai Ctrl/⌘+riteņa tālummaiņa (75%–150%). Xiangqi izmanto koka dēli un iegultos sarkanos/melnos sprites
 
 ## Spiediet ātri
 
-Instalēt no npm:
+Instalēšana no npm:
 ```sh
 dsh plugin --profile desktop add dsh-board-club
 ```
@@ -24,20 +24,20 @@ git clone https://github.com/ZTOLH/dsh-board-club.git && cd dsh-board-club
 pnpm install --config.node-linker=hoisted && pnpm build
 dsh plugin --profile desktop add "link:<absolute path to clone>"
 ```
-Izmērījumi: `pnpm typecheck && pnpm test`.
+Pārbaudes: `pnpm typecheck && pnpm test`.
 
 ## Prasības
 
-DeepSeek Harness desktop ar iestatītu modelu; Node.js un pnpm attīstībai.
+DeepSeek Harness darbvirsma ar konfigurētu modeli; Node.js un pnpm izstrādei.
 
 ## Piezīmes
 
-- AI tiek izmantots tikai lai izvēlētu juridiskos kārtības un veidotu mācību izskaidrojumus; klienta kārtība pārbauda pret vietējo juridisko kārtību sarakstu pirms spēles.
-- Saturētās spēles saglabā tikai spēles veidu, kārtības, puses, rezultātu un laiku — nav atslēgu vai šķirņu sniepšanas attēliem.
+- AI tiek izmantots tikai, lai atlasītu likumīgas darbības un sagatavotu mācību paskaidrojumus; pirms spēlēšanas klients sakrīt ar vietējo likumīgo gājienu sarakstu.
+- Saglabātajās spēlēs tiek glabāti tikai spēles veidi, kustības, sāni, rezultāts un laikspiedols — nav taustiņu vai galda momentuzņēmumu.
 
 ## Licences & Kredīti
 
-GPL-3.0 vai vēlāk. Regulas ieraksti: chess.js (BSD-2-Clause), elephantops (GPL-3.0 vai vēlāk), @johnmorrisdotca/narabe (MIT); skatīt THIRD-PARTY-NOTICES.md.
+GPL-3.0 vai jaunāka versija. Noteikumu dzinēji: chess.js (BSD-2-Clause), elephantops (GPL-3.0 vai jaunāka versija), @johnmorrisdotca/narabe (MIT); skatiet TREŠĀS PERSONAS-NOTICES.md.
 
 ---
 

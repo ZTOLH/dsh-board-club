@@ -1,43 +1,43 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-#  ⁇ ⁇ ⁇ 
+# Бодунуң сайтызы
 
- ⁇ Open-source board-game practice plugin for DeepSeek Harness (DSH) covering Chess, Xiangqi (Chinese chess) and Gomoku. ⁇ Open the Board Club sidebar to play against configured DSH models, undo, restart and request game reviews.
+Бир ажык-дузалыг чартык-чечен оюннар практиказының плагини DeepSeek Harness (DSH) дээш, шахматтар, Xiangqi (Чынгыс чүс) болгаш Gomoku. Чартык-кежиктиг клубтуң бокталдарын ажыткаш, DSH моделдерин ойнаар, кылбас, катап эгелей бээр, база чамдык чуруктарны дилеп алыр.
 
 ## Функциялар
 
--  ⁇ Local rules engine validates every move and terminal state; the AI only chooses from legal moves and is never the source of truth
--  ⁇ ️ ⁇ ️ ⁇ 🏻 ⁇ ️ ⁇ 🏼 ⁇ ️ ⁇ ♀️ ⁇ ♂️ ⁇ ♀♀️ ⁇ 
--  ⁇ ️ ⁇ ️ ⁇ ⁇ ️ ⁇ Play as either side, undo, restart, keep move notation, review games and save up to 20 games locally in the browser
--  ⁇ Reference from the CC0 Lichess Masters Opening Explorer with 1 s timeout, caching and silent fallback
--  ⁇ ⁇ 150% Xiangqi uses a wood board and embedded red/black piece sprites
+- Төлевилел-биле башкарып турар машинаның дүрүмнерин шын деп санап, хөйүг-даа болза, чамдыкта ол база шын эвес болур.
+- Активтиг провайдер/модель каталогун номчуур, дең аргументацияны сонуургаар болгаш 90 секунданың чалалга-биле чеде бээр; чок болганының негелделерин көргүзер
+- Эки таланың даалгазын күүседир, чарлыыр, катап эгелей бээр, хөмелдер бижиирин сагып калыр, оюннарны хайгаарап көөр болгаш 20-ге чедир оюннарны локалдыг браузерде сактырар
+- Шаблон:Cite CC0 Lichess Masters Opening Explorer with 1 s timeout, caching and silent fallback
+- Тышкынның чаңчылы-биле хууданы шынары-биле ойнаар доска үстүнде скриптинг кылыр; Ctrl/⌘+чынчыктың чаңчылчаан чаңчылдызы-биле zoom (75% -150%) кылдыр алыр. Xiangqi бир дашка болгаш ооң иштинден кызыл/сары күжүктерни ажыглап турар
 
 ## Шынжыры-биле эгелей бээр
 
- ⁇ Install from npm:
+npm-ден саңнап алыр:
 ```sh
 dsh plugin --profile desktop add dsh-board-club
 ```
- ⁇ ⁇ ⁇ 
+Координаттар:
 ```sh
 git clone https://github.com/ZTOLH/dsh-board-club.git && cd dsh-board-club
 pnpm install --config.node-linker=hoisted && pnpm build
 dsh plugin --profile desktop add "link:<absolute path to clone>"
 ```
- ⁇: `pnpm typecheck && pnpm test`
+Сүт-Хөл: Т `pnpm typecheck && pnpm test` ОО «ТЭК».
 
 ## Негелделер
 
- ⁇ DeepSeek Harness desktop with a configured model; Node.js and pnpm for development.
+DeepSeek Harness desktop конфигурациялыг модель-биле; Node.js and pnpm for development.
 
 ## _Чаа
 
--  ⁇ ️ AI is used only to select legal moves and produce teaching explanations; the client matches against the local legal-move list before playing.
--  ⁇ no keys or board snapshots.
+- AI-ни уставтың хоойлужудулгазын хүлээп алыр дээш болгаш өөредиглиг чугааны кылып бээрге ажыглап болур; клиенти оюнда киришпес мурнунда, ол доозукчуларның уставының хоойлузу-биле холбашкан.
+- Сактып каан оюннар ойнаар хевир, хөөрежип чоруптар үези, түңнели болгаш үеден аңгыда — клавиштер азы досканың фотосураглары чок.
 
 ## Лицензия
 
- ⁇ GPL-3.0-or-later. Rule engines: chess.js (BSD-2-Clause), elephantops (GPL-3.0 -or-later), @johnmorrisdotca/narabe (MIT); see THIRD-PARTY-NOTICES.md.
+ГПЛ-3.0 азы өскерилгени. Нормаларның машиналары: chess.js (BSD-2-Клауза), elephantops (ГПЛ 3.1-не өскертилген), @johnmorrisdotca/narabe (MIT); көөрге, ТИИСКИ-ЧАРЛЫКЧЫЛАРНЫҢ БАЙЛААНЫНДА.
 
 ---
 

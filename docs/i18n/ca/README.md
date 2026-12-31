@@ -2,42 +2,42 @@
 
 # DSH Board Club
 
-Un plugin d'exercici de joc de taula obert per DeepSeek Harness (DSH) que cobreix el xèss, xiangqi (xèss chinesos) i gomoku. Obre el menú lateral del Board Club per jugar contra models configurats de DSH, anul·lar, reiniciar i demanar revisió de joc.
+Un complement de pràctica de jocs de taula de codi obert per a DeepSeek Harness (DSH) que cobreix els escacs, Xiangqi (escacs xinès) i Gomoku. Obriu la barra lateral del Board Club per jugar contra models DSH configurats, desfer, reiniciar i sol·licitar revisions del joc.
 
 ## Característiques
 
-- L'enginyeria local de regles valida cada moviment i estat final; l'IA només escull entre moviments vàlids i mai és la font de veritat.
-- Llegeix el catàleg del proveïdor/model actiu, prefereix el baix esforç de raonament i aplica un límit de 90 segons per petició; mostra raons concises d'error.
-- Juga com a qualsevol dels dos costats, anul·la, reinicia, conserva la notació del moviment, revisa jocs i guarda fins a 20 jocs localment al navegador.
-- Referència d'obertures de xèss del Lichess Masters Opening Explorer amb temps de 1 segon, cacheig i fallback silenciós.
-- El ròtol de ratolí recorre normalment la pàgina sobre la taula; només amb Ctrl/⌘+ròtol es fa zoom (75%–150%). Xiangqi utilitza una taula de muntanya i imatges embatades de peces vermelles i negres.
+- El motor de regles locals valida cada moviment i estat terminal; la IA només tria entre els moviments legals i mai és la font de la veritat
+- Llegeix el catàleg de proveïdor/model actiu, prefereix el baix esforç de raonament i aplica un límit de 90 s per trucada; mostra concises raons de fracàs
+- Juga com a banda i banda, desfer, reinicia, manté la notació de moviment, revisa jocs i desa fins a 20 jocs localment al navegador
+- Referència d'obertura d'escacs de l'Explorador d'obertura CC0 Lichess Masters amb temps d'espera d'1 s, memòria cau i reserva silenciosa
+- La roda del ratolí desplaça la pàgina normalment per sobre del tauler; només Ctrl/⌘+zoom de rodes (75%–150%). Xiangqi utilitza un tauler de fusta i sprites de peces vermelles/negres incrustades
 
 ## Un començament ràpid
 
-Instal·la des d'npm:
+Instal·lar des de npm:
 ```sh
 dsh plugin --profile desktop add dsh-board-club
 ```
-Desenvolupa des del codi font:
+Desenvolupa des de la font:
 ```sh
 git clone https://github.com/ZTOLH/dsh-board-club.git && cd dsh-board-club
 pnpm install --config.node-linker=hoisted && pnpm build
 dsh plugin --profile desktop add "link:<absolute path to clone>"
 ```
-Comprovació: `pnpm typecheck && pnpm test`.
+Comprovacions: `pnpm typecheck && pnpm test`.
 
 ## Requisits
 
-DeepSeek Harness per desktop amb un model configurat; Node.js i pnpm per al desenvolupament.
+Escriptori DeepSeek Harness amb un model configurat; Node.js i pnpm per al desenvolupament.
 
 ## Notes
 
-- L'IA s'utilitza només per seleccionar moviments lògics i generar explicacions d'ensenyament; el client compara amb la llista local de moviments lògics abans de jugar.
-- Els jocs guardats contenen només el tipus de joc, els moviments, el costat, el resultat i la marca de temps — cap clau ni snapshots de la posició del tauler.
+- La IA només s'utilitza per seleccionar moviments legals i produir explicacions didàctiques; el client coincideix amb la llista local de moviments legals abans de jugar.
+- Els jocs desats només emmagatzemen el tipus de joc, els moviments, el costat, el resultat i la marca de temps, sense claus ni instantànies de tauler.
 
 ## Licència i crèdits
 
-GPL-3.0 o posterior. Engines de regles: chess.js (BSD-2-Clause), elephantops (GPL-3.0 o posterior), @johnmorrisdotca/narabe (MIT); veure THIRD-PARTY-NOTICES.md.
+GPL-3.0 o posterior. Motors de regles: chess.js (BSD-2-Clause), elephantops (GPL-3.0-o posterior), @johnmorrisdotca/narabe (MIT); vegeu NOTÍCIES-DE-TERCERS.md.
 
 ---
 

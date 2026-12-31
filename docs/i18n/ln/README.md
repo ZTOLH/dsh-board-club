@@ -2,19 +2,19 @@
 
 # Lisangá ya bakambi ya DSH
 
-Plugin ya lisano ya libándá mpo na DeepSeek Harness (DSH) oyo etali Chess, Xiangqi (Chess chinois) mpe Gomoku. Fungola esika ya pembeni ya Club ya Lisanga mpo na kosakana na ba modèles ya DSH oyo etongami, kolongola, kobandisa lisusu mpe kosenga bataleli ya lisano.
+Plugin ya lisano ya liboke mpo na DeepSeek Harness (DSH) oyo ezali kofungola Chess, Xiangqi (Chess ya Chine) mpe Gomoku. Fungola Barre latérale ya Club ya Lisanga mpo na kosakana na ba modèles DSH oyo etongami, kolongola, kozongisa lisusu mpe kosenga ba examens ya masano.
 
 ## Bizaleli
 
-- Motɛ́lɛ ya mibeko ya mboka endimisaka mobémbo nyonso mpe ezalela ya nsuka; AI eponaka bobele na kati ya mibémbo oyo ezali sembo mpe ezalaka soko moke te liziba ya bosolo
-- Kotanga liste ya ba fournisseurs/ba modèles oyo bazali kosala mosala na bango, kopona mayele moke ya kokanisa mpe kosalela ndelo ya 90 s mpo na kobenga moko; kolakisa polele ntina ya kokwea
-- Kosala na ngambo nyonso mibale, kozonga nsima, kobandisa lisusu, kobomba notation ya botamboli, kotala masano mpe kobomba kino 20 masano na esika moko kati na navigateur
-- Liboke ya bofungoli na lisano ya Chess oyo euti na CC0 Lichess Masters Opening Explorer na 1 s timeout, caching mpe silent fallback
-- Kolo ya souris ekendaka na lokasa ndenge ezalaka; kaka Ctrl/ ⁇ +zoom ya kolo (75% ⁇ 150%). Xiangqi asalelaka etanda ya mabaya mpe ba sprites ya biteni motane / moindo
+- Motuka ya mibeko ya mboka endimaka eloko nyonso oyo ezali kotambola mpe ezalela ya nsuka; AI eponaka kaka na kati ya makambo oyo ezali kolanda mibeko mpe ezalaka soko moke te esika ya bosolo
+- Kotanga liste ya ba fournisseurs/ba modèles oyo bazali kosala mosala, kolinga te ete moto asala makasi mingi mpo na kokanisa mpe kosalela ndelo ya 90 s na ngonga moko; kolakisa polele ntina ya kokwea
+- Kosala na ngambo nyonso, kozongisa nsima, kobandisa lisusu, kobomba notation ya botamboli, kotala masano mpe kobomba kino masano 20 na esika moko kati na navigateur
+- Botala esika ya kofungola na CC0 Lichess Masters Opening Explorer na 1 s timeout, caching mpe silent fallback
+- Roue ya souris e défiler lokasa yango normalement likolo ya tableau; kaka ba zooms ya Ctrl/⌘+roue (75%–150%). Xiangqi asalelaka etanda ya mabaya mpe ba sprites ya eteni ya motane/ya moindo oyo ekɔtisami
 
 ## Kobanda mbangu
 
-Kotia na npm:
+Kofandisa na npm:
 ```sh
 dsh plugin --profile desktop add dsh-board-club
 ```
@@ -24,20 +24,20 @@ git clone https://github.com/ZTOLH/dsh-board-club.git && cd dsh-board-club
 pnpm install --config.node-linker=hoisted && pnpm build
 dsh plugin --profile desktop add "link:<absolute path to clone>"
 ```
-Bamonisi: `pnpm typecheck && pnpm test`.
+Bazali kotala: `pnpm typecheck && pnpm test`.
 
 ## Masɛngami
 
-Desktop ya DeepSeek Harness na modele oyo etongami; Node.js mpe pnpm mpo na bokolisi.
+DeepSeek Harness na bureau na modèle ya configuré; Node.js mpe pnpm mpo na développement.
 
 ## Ba notes
 
-- AI esalemi kaka mpo na kopona ba mouvements ya mibeko mpe kobimisa bandimbola ya mateya; client ekokani na liste ya ba mouvements oyo ezali na mibeko liboso ya kosakana.
-- Masano oyo ebombami ebombaka kaka lolenge ya lisano, ndenge ya kosala masano, ngámbo, mbuma mpe ngonga ⁇ bafungola to bililingi ya lisano te.
+- AI esalemi kaka mpo na kopona ba mouvements ya mibeko mpe kobimisa mateya; client ekokani na liste ya ba mouvements oyo ezali na mibeko liboso ya kosakana.
+- Masano oyo ebombami ebombaka kaka lolenge ya lisano, ba mouvements, côté, résultat mpe timestamp — ba touches to ba snapshots ya tableau te.
 
 ## Licence & Credits
 
-GPL-3.0-to ya sima. Ba motere ya mibeko: chess.js (BSD-2-Clause), elephantops (GPL-3.0 to ya sima), @johnmorrisdotca/narabe (MIT); tala THIRD-PARTY-NOTICES.md.
+GPL-3.0-to-na nsima. Ba motere ya mibeko: chess.js (BSD-2-Clause), elephantops (GPL-3.0 to na sima), @johnmorrisdotca/narabe (MIT); tala THIRD-PARTY-NOTICES.md.
 
 ---
 
