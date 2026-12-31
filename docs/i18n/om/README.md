@@ -1,43 +1,43 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-#  ⁇ ⁇ ⁇ 
+# DSH Board Club
 
- ⁇ Open-source board-game practice plugin for DeepSeek Harness (DSH) covering Chess, Xiangqi (Chinese chess) and Gomoku. ⁇ Open the Board Club sidebar to play against configured DSH models, undo, restart and request game reviews.
+Afaan laa kalaan oo jiraan kalaan oo ina kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan
 
 ## Fakkii
 
--  ⁇ Local rules engine validates every move and terminal state; the AI only chooses from legal moves and is never the source of truth
--  ⁇ ️ ⁇ ️ ⁇ 🏻 ⁇ ️ ⁇ 🏼 ⁇ ️ ⁇ ♀️ ⁇ ♂️ ⁇ ♀♀️ ⁇ 
--  ⁇ ️ ⁇ ️ ⁇ ⁇ ️ ⁇ Play as either side, undo, restart, keep move notation, review games and save up to 20 games locally in the browser
--  ⁇ Reference from the CC0 Lichess Masters Opening Explorer with 1 s timeout, caching and silent fallback
--  ⁇ ⁇ 150% Xiangqi uses a wood board and embedded red/black piece sprites
+- Dhaan ka midhaan oo jirii inaa lagu qabaa ina kalaan kalaan, AI ina qabaa ina kalaan kalaan ina kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kala
+- Dhaaqaan kuwaan dhaaqaan kuwaan kanaa dhaaqaan kuwaan kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa kanaa
+- Kuu dhaa kanaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa dhaa, kaa d
+- Chessi kalaan oo jirii kalaan kuu yaadni CC0 Lichess Masters Opening Explorer, 1 s timeout, caching iyo fallback oo qabaa kuu
+- Waa’i kaa dhaan kuwaan kalaan kuu dhaan kalaan; laa kaa dhaan kalaan kuu dhaan kalaan (75%–150%). Xiangqi inaa kaa dhaan kalaan kuu dhaan kalaan oo dhaan kalaan kuu dhaan kalaan
 
 ## Bituu Fuulaa
 
- ⁇ Install from npm:
+Neejaa dhaaqaan npm:
 ```sh
 dsh plugin --profile desktop add dsh-board-club
 ```
- ⁇ ⁇ ⁇ 
+Dhaan ku dhaan:
 ```sh
 git clone https://github.com/ZTOLH/dsh-board-club.git && cd dsh-board-club
 pnpm install --config.node-linker=hoisted && pnpm build
 dsh plugin --profile desktop add "link:<absolute path to clone>"
 ```
- ⁇: `pnpm typecheck && pnpm test`
+`pnpm typecheck && pnpm test` oo kala.
 
 ## Filannoo
 
- ⁇ DeepSeek Harness desktop with a configured model; Node.js and pnpm for development.
+DeepSeek Harness desktop waxaad ugu 3aada model; Node.js iyo pnpm la xidhi waaqo.
 
 ## Xiqqaa
 
--  ⁇ ️ AI is used only to select legal moves and produce teaching explanations; the client matches against the local legal-move list before playing.
--  ⁇ no keys or board snapshots.
+- AI waxaad ugu 3aada dhaan leedhni iyo ku jira waxaad ugu 3aada dhaan leedhni; waaqo kala waxaad ugu 3aada dhaan leedhni in ka qabda.
+- Dhaan leedhni waxaad ugu 7aada game type, moves, side, result iyo timestamp — laa ku 3aada keya iyo board snapshots.
 
 ## Liiziinii fi Bu'aawwan
 
- ⁇ GPL-3.0-or-later. Rule engines: chess.js (BSD-2-Clause), elephantops (GPL-3.0 -or-later), @johnmorrisdotca/narabe (MIT); see THIRD-PARTY-NOTICES.md.
+GPL-3.0-or-later. Rule engines: chess.js (BSD-2-Clause), elephantops (GPL-3.0-or-later), @johnmorrisdotca/narabe (MIT); see THIRD-PARTY-NOTICES.md.
 
 ---
 

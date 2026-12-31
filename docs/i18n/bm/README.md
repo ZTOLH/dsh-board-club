@@ -2,15 +2,15 @@
 
 # DSH Board Club
 
-A ye forobaciyɛn dayɛlɛlen ye ka tabolo-dugukolo tulon kɛ DeepSeek Harness (DSH) kɔnɔ min bɛ Chess, Xiangqi (Chess Chine) ani Gomoku.
+Nin ye forobaciyɛn dayɛlɛlen tabali-ɲɛnajɛ taabolo plugin dɔ DeepSeek Harness (DSH) min bɛ Chess, Xiangqi (Chess Chine) ani Gomoku.
 
 ## Fɛɛrɛw
 
-- Sariyaw motɛri bɛ jɔyɔrɔ don a ka tagaɲɛ bɛɛ la ani a laban cogo; AI bɛ sugandi sariya sira fɛ dɔrɔn, a tɛ tiɲɛ sɔrɔ yɔrɔ ye
-- A bɛ baara kɛ ni fɛn min ye, o bɛ a yira ko a ka di a ye ka baara kɛ ni minɛn fitini ye ani k'a to a tɛ se ka kuma siɲɛ kelen dɔrɔn fo miniti 90
-- I bé séka i yèrè bila, ka a kè ko kura, ka a to i ka donni la, ka a filè ni a bè ye ani ka a to a bè se ka 20 kisi
-- Chess dayɛlɛli tagabɔ CC0 Lichess Masters Opening Explorer fɛ ni 1 s waati, ka a mara ani ka a bila
-- Mouse wheel bɛ page scrolling kɛ board kan; Ctrl/ ⁇ +wheel zooms dɔrɔn de bɛ (75% ⁇ 150%). Xiangqi bɛ jiri board labaara ani ka red/black piece sprites don
+- Local rules engine bɛ ko bɛɛ jatebɔ ani a laban cogoya; AI bɛ sugandi ka bɔ sariya siraw dɔrɔn na wa a tɛ tiɲɛ sɔrɔyɔrɔ ye abada
+- A bɛ baarakɛla/modeli ka katalogi lakika kalan, a ka di a ye hakilila baara dɔgɔya ani a bɛ segin 90 kɛ wele kelen o wele kelen kama; a bɛ fili sababuw jira
+- Play as either side, undo, restart, keep move notation, review games and save up to 20 games locally in the browser
+- Chess dayɛlɛli tagabɔ ka bɔ CC0 Lichess Masters Opening Explorer ni 1 s waati, cache ani silent fallback
+- Souris roue défilé la page normalement sur le conseil; seulement Ctrl/ ⁇ +roue zooms (75% ⁇ 150%). Xiangqi utilise un conseil de bois et des sprites encastrés rouge/noir
 
 ## Aw bɛ aw ka baara daminɛ joona
 
@@ -18,13 +18,13 @@ K'a sigi ni npm ye:
 ```sh
 dsh plugin --profile desktop add dsh-board-club
 ```
-Ka bɔ kunnafoniw la:
+Ka yiriwa bɔyɔrɔ la:
 ```sh
 git clone https://github.com/ZTOLH/dsh-board-club.git && cd dsh-board-club
 pnpm install --config.node-linker=hoisted && pnpm build
 dsh plugin --profile desktop add "link:<absolute path to clone>"
 ```
-Jɛkulu: `pnpm typecheck && pnpm test`.
+Jɛkuluw: `pnpm typecheck && pnpm test`.
 
 ## Kanw ni kanw
 
@@ -32,12 +32,12 @@ DeepSeek Harness baara kɛyɔrɔ ni modɛli labɛnnen; Node.js ani pnpm yiriwali
 
 ## Fɛɛrɛ min bɛ fɔ
 
-- AI bɛ labaara dɔrɔn ka sariya labatow sugandi ani ka kalan ɲɛfɔliw dilan; a tigilamɔgɔ bɛ bɛn ni sariya labatocogo sɛbɛn ye sani a ka tulon kɛ.
-- Ɲinɛw minɛnenw bɛ ɲɔgɔndan suguya, u taama, u fan, u laban ani waati ⁇ tɛ fɛn kɔrɔmanw wala kalafiliw.
+- AI bɛ labaara dɔrɔn ka sariya labɛniw sugandi ani ka kalanni ɲɛfɔliw dilan; client bɛ bɛn ni sigida sariya-labɛn lisi ye sani a ka tulon kɛ.
+- Ɲɛnɛmaya minnu maralen don, olu bɛ ɲɔgɔndan suguya dɔrɔn de mara, u taamasiraw, u kɛrɛw, u labanw ani waati tagamasiyɛn ⁇ tnɛ foyi tɛ walima kalafiliw.
 
 ## Lisiɛnsi ni juruw
 
-GPL-3.0-walima-koura. Sariya dilani: chess.js (BSD-2-Clause), elephantops (GPL-3.0 -koura), @johnmorrisdotca/narabe (MIT); a filɛ THIRD-PARTY-NOTICES.md.
+GPL-3.0-walima kɔfɛ. Sariya motɛriw: chess.js (BSD-2-Clause), elephantops (GPL-3.0 walima kɔfɛ), @johnmorrisdotca/narabe (MIT); a filɛ THIRD-PARTY-NOTICES.md.
 
 ---
 

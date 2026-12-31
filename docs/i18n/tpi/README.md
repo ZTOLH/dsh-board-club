@@ -1,16 +1,16 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-# DSH Bodi Klup
+# DSH Bodi Kalap
 
-Wanpela open source-bord-game prais plugin bilong DeepSeek Harness (DSH) karamapim Chess, Xiangqi (Chinese chess) na Gomoku. Opim sidebar bilong Board Club long pilai wantaim ol DSH model, undo, restart na askim long lukim gen ol gem.
+Wanpela open-source board-game practice plugin bilong DeepSeek Harness (DSH) i karamapim Chess, Xiangqi (Chinese chess) na Gomoku. Opim sidebar bilong Board Club long pilai wantaim ol DSH model, undo, restart and request game reviews.
 
 ## Ol samting
 
-- Lokal lo enjin i save skelim olgeta samting ol man i mekim na stat bilong ol long ples we ol i laik go long en; AI i save makim tasol ol samting em i orait long en, na em i no as bilong tok tru
-- Ritim ol buk na nius bilong ol bratasista i wok long mekim wok, em i no gat bikpela tingting na em i putim 90 seken tasol long olgeta wan wan toktok; soim klia as bilong ol hevi
-- Yu ken pilai long wanpela hap, rausim, statim gen, notim ol senis, skelim ol gem na seivim 20 gem long browser
-- Chess opensing referans long CC0 Lichess Masters Opening Explorer wantaim 1 s timeout, caching na silent fallback
-- Mouse wil i scroll long pes normal long bodi; Ctrl/ ⁇ +wil tasol i zoom (75% ⁇ 150%). Xiangqi i yusim diwai board na ol retpela/black piece sprites
+- Local rule engine i save validim olgeta wokabaut na terminal stat; AI i makim tasol ol lo i orait long en na em i no as bilong tok tru
+- Ritim ol tok i stap long katalog bilong ol bratasista/model, mekim liklik wok bilong skelim na putim 90 seken limit long wan wan singaut; kamapim klia as bilong fail
+- Yu ken pilai olsem wanpela hap, rausim, statim gen, holim notesen bilong wokabaut, skelim ol gem na seivim inap 20 gem long ples insait long browser
+- Chess opensing referans bilong CC0 Lichess Masters Opening Explorer wantaim 1 s timeout, caching na silent fallback
+- Mouse wil i save scroll long pes olsem normal antap long bodi; Ctrl/ ⁇ +wil tasol i zoom (75% ⁇ 150%). Xiangqi i yusim wanpela diwai bodi na em i putim retpela/black pipia sprites
 
 ## Kisim Wok hariap
 
@@ -18,26 +18,26 @@ Instal long npm:
 ```sh
 dsh plugin --profile desktop add dsh-board-club
 ```
-Kisim save long as bilong ol tok:
+Kisim save long as bilong en:
 ```sh
 git clone https://github.com/ZTOLH/dsh-board-club.git && cd dsh-board-club
 pnpm install --config.node-linker=hoisted && pnpm build
 dsh plugin --profile desktop add "link:<absolute path to clone>"
 ```
-Ol i skelim: `pnpm typecheck && pnpm test`.
+Sekim: `pnpm typecheck && pnpm test`.
 
 ## Ol samting ol i mas mekim
 
-DeepSeek Harness desktops wantaim wanpela konfigurarim model; Node.js na pnpm bilong divelopmen.
+DeepSeek Harness despot wantaim wanpela konfigurarim model; Node.js na pnpm bilong divelopmen.
 
 ## Ol not
 
-- AI i save mekim wok long en bilong makim ol samting em lo i tok ol i ken mekim na kamapim ol tok bilong skulim man long en; klient i mas skelim ol samting em gavman i tok ol inap mekim paslain long em i pilai.
-- Ol gem i save stap long ol, em ol kain gem tasol, ol singsing, sait, resis na taimstamp ⁇ no gat ki o piksa bilong bodi.
+- AI i save mekim wok long en bilong makim ol samting em lo i orait long mekim na kamapim ol tok bilong skulim man long en. Klient i mas skelim lista bilong ol samting i stret long mekim paslain long em i pilai.
+- Ol pilai i save stap long ol, ol i save putim tasol kain pilai, pasin bilong pilai, sait, resis na taim ⁇ no gat ki o piksa bilong bodi.
 
 ## Tok Pisin na Ol Kredit
 
-GPL-3.0-or-later. Ol rule engine: chess.js (BSD-2-Clause), elephantops (GPL-3.0 -or-later), @johnmorrisdotca/narabe (MIT); lukim THIRD-PARTY-NOTICES.md.
+GPL-3.0-or-later. Ol rule engine: chess.js (BSD-2-Clause), elephantops (GPL-3.0 or-later), @johnmorrisdotca/narabe (MIT); lukim THIRD-PARTY-NOTICES.md.
 
 ---
 
