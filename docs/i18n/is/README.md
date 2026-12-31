@@ -1,43 +1,43 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-# Stjórnarsveitarfélag DSH
+# Stjórnarfélag DSH
 
-Opinn kildilborðsleikur æfingar viðbót fyrir DeepSeek Harness (DSH) sem nær yfir skák, Xiangqi (kínsk skák) og Gomoku. Opnaðu síðubanninn í Board Club til að spila gegn uppfærðum DSH-módelum, afnema, endurbyrja og óska eftir skoðunum á leiknum.
+Opinn-uppruna borð-leikur æfa viðbót fyrir DeepSeek Harness (DSH) sem nær yfir skák, Xiangqi (Kínverska skák) og Gomoku. Opnaðu Borð Club hliðarlínuna til að spila gegn stilltu DSH módelum, afturkalla, endurræsa og óska eftir leikja endurskoðun.
 
 ## Líkleikar
 
-- Staðbundin reglur staðfesta hverja hreyfingu og stöðugleika. Gagnvélinn velur aðeins úr löglegum hreyfingum og er aldrei heimild sannleikanum
-- Lesir virkan veitara/mönnunarkatalóg, velur lágan rökstörf og beitir 90 sek. af mörkum fyrir hringingu; sýnir samkvæmt ástæðum fyrir mislög
-- Leika sem hvor hlið, afnema, endurbyrja, halda hreyfingarmerki, skoða leiki og vista allt að 20 leiki staðbundinn í vafra
-- Sjásköpunarviðmið frá CC0 Lichess Masters Opening Explorer með 1s tímalausn, geymslu og þögnu fallback
-- Hjól músar hræðir síðu yfir borðið venjulega; aðeins Ctrl/ ⁇ +hjól stækkar (75% ⁇ 150%). Xiangqi notar tréborð og innbyggðar rauð/svarta píkur sprites
+- Staðbundin reglur vél staðfestir hvert hreyfingu og enda ástand; AI velur aðeins frá löglegum færslum og er aldrei uppspretta sannleikans
+- Lesur virkan veitanda/módelskjal, kýs lágt rökhugsunarþörf og beitir 90 sekúndum á hvert símtal; sýnir nákvæmar ástæður fyrir bilun
+- Spila sem hvorri hlið, afturkalla, endurræsa, halda flytja merkingu, endurskoða leiki og vista allt að 20 leikjum á staðnum í vafranum
+- Miða við skákopnun frá CC0 Lichess Masters Opening Explorer með 1 s timeout, geymslu og hljóðlausum fallback
+- Músshjólið rennur blaðsíðunni venjulega yfir brettið; aðeins Ctrl / ⁇ + hjól zoomar (75% ⁇ 150%). Xiangqi notar trébretti og innbyggðar rauðar/svartar stykki sprites
 
 ## Hraða byrjun
 
-Setja upp frá npm:
+Setja frá npm:
 ```sh
 dsh plugin --profile desktop add dsh-board-club
 ```
-Útbygging frá uppspretta:
+Þróa frá uppsprettu:
 ```sh
 git clone https://github.com/ZTOLH/dsh-board-club.git && cd dsh-board-club
 pnpm install --config.node-linker=hoisted && pnpm build
 dsh plugin --profile desktop add "link:<absolute path to clone>"
 ```
-Sjónarmið: `pnpm typecheck && pnpm test`.
+Gæta: `pnpm typecheck && pnpm test`
 
 ## Þörf
 
-DeepSeek Harness skrifborð með módel sem er stillt; Node.js og pnpm til þróunar.
+DeepSeek Harness skrifborð með samstilltu módeli; Node.js og pnpm til þróunar.
 
 ## Viðskiptablaði
 
-- AI er aðeins notað til að velja réttar hreyfingar og framleiða kennslu útskýringar; viðskiptavinurinn samsvarar við staðbundna lög-beinlistann áður en hann spilar.
-- Sparað leikur geyma aðeins leik tegund, hreyfingar, hlið, niðurstaða og tíma stempla ⁇ engin lyklar eða skyndir á borði.
+- AI er eingöngu notuð til að velja löglegar hreyfingar og framleiða kennslu útskýringar; viðskiptavinurinn passar við staðbundinn löglegan hreyfingarlista áður en hann spilar.
+- Sparaðir leikir geyma aðeins tegund leiksins, hreyfingar, hlið, niðurstöðu og tímamörk ⁇ engin lyklar eða skyndimyndir.
 
 ## Leyfingar og lán
 
-GPL-3.0 eða síðar. Regluvélar: chess.js (BSD-2-Clause), elephanttops (GPL-3.0- eða síðar), @johnmorrisdotca/narabe (MIT); sjá THIRD-PARTY-NOTICES.md.
+GPL-3.0-eða síðar. Reglumotorar: chess.js (BSD-2-grein), elephantops (GPL-3.0 eða síðar), @johnmorrisdotca/narabe (MIT); sjá THIRD-PARTY-NOTICES.md.
 
 ---
 

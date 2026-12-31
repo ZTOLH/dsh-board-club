@@ -2,42 +2,42 @@
 
 # DSH valdybos klubas
 
-Atvirais šaltiniais platinamas žaidimų praktikavimo įtaisas DeepSeek Harness (DSH), apimantis šachus, Xiangqi (Kinijos šachus) ir Gomoku. Atverti "Board Club" puslapį žaisti prieš konfigūruotus DSH modelius, atšaukti, iš naujo pradėti ir paprašyti žaidimo apžvalgų.
+Atviras šaltinis stalo žaidimų pratybų įskiepis "DeepSeek Harness" (DSH), apimantis šachmatus, Xiangqi (kinų šachmatais) ir Gomoku. Atidarykite "Board Club" šalutinę juostą, kad galėtumėte žaisti su konfigūruotais DSH modeliais, atšaukti, iš naujo paleisti ir paprašyti žaidimo apžvalgų.
 
 ## Įvairūs požymiai
 
-- Vietinės taisyklės variklis patvirtina kiekvieną judėjimą ir terminalinę padėtį; KI tik pasirenka iš teisinių judėjimų ir niekada nėra tiesos šaltinis
-- Skaito aktyvų teikėjo/modelo katalogą, mėgsta mažą motyvavimo pastangas ir taikomas 90 sekundžių per skambučius ribas; rodo trumpas nesėkmių priežastis
-- Žaidykite kaip viena pusė, atšaukite, pradėkite iš naujo, laikykite judėjimo notą, persvarstykite žaidimus ir išsaugokite iki 20 žaidimų vietiniu būdu naršyklėje
-- Šachmų atidarymo nuorodos iš CC0 Lichess Masters atidarymo Explorer su 1 s laiko pertrauka, atsarginis saugyklas ir tylus atšaukimas
-- Žirgo ratas paprastai perplaukia puslapį ant plokštės; tik Ctrl/ ⁇ +rūdų zooms (75% ⁇ 150%). Xiangqi naudoja medinį plokštę ir įterptus raudoną ir juodą spalvą.
+- Vietinės taisyklės variklis patvirtina kiekvieną judėjimą ir galutinę būseną; DI tik renkasi iš teisėtų judesių ir niekada nėra tiesos šaltinis
+- Skaito aktyvų paslaugų teikėjo/modelo katalogą, renkasi nedidelę motyvacijos pastangą ir taiko 90 sekundžių per skambutį apribojimą; glaustai rodo gedimo priežastis
+- Žaisti kaip bet pusė, atšaukti, iš naujo paleisti, išlaikyti judėti žymėjimo, peržiūrėti žaidimus ir išsaugoti iki 20 žaidimų vietoje naršyklėje
+- Šachmatų atidarymo nuoroda iš CC0 "Lichess Masters Opening Explorer" su 1 s laiko tarpu, talpykla ir tyliu atkūrimu
+- Pelės ratas paprastai perkeliamas per plokštę; tik Ctrl/ ⁇ +ratas zoomuoja (75% ⁇ 150%). Xiangqi naudoja medinę lentą ir įterptus raudonus / juodus gabalus sprites
 
 ## Greitas pradžia
 
-Įmontuoti nuo npm:
+Įdiegti iš npm:
 ```sh
 dsh plugin --profile desktop add dsh-board-club
 ```
-Išradimas iš šaltinio:
+Parengti iš šaltinio:
 ```sh
 git clone https://github.com/ZTOLH/dsh-board-club.git && cd dsh-board-club
 pnpm install --config.node-linker=hoisted && pnpm build
 dsh plugin --profile desktop add "link:<absolute path to clone>"
 ```
-`pnpm typecheck && pnpm test`.
+Patikrinimai: `pnpm typecheck && pnpm test`
 
 ## Reikalavimas
 
-DeepSeek Harness darbelis su konfigūruotu modeliu; Node.js ir pnpm plėtrai.
+"DeepSeek Harness" darbalaukis su konfigūruotu modeliu; Node.js ir pnpm kūrimui.
 
 ## Pastabos
 
-- KTO naudojamas tik pasirinkti teisinius judėjimus ir gaminti mokymosi paaiškinimus; klientas prieš žaidimą atitinka vietinį teisinį judėjimą.
-- Išsaugoti žaidimai saugomi tik žaidimo tipą, judėjimus, pusę, rezultatą ir laiko ženklą ⁇ jokių raktų ar plokštės nuotraukų.
+- Dirbtinis intelektas naudojamas tik teisiniams žingsniams pasirinkti ir pateikti mokymo paaiškinimus; klientas prieš žaidimą susieja su vietiniu teisinių žingsnių sąrašu.
+- Išsaugotose žaidynėse saugomi tik žaidimo tipas, judesiai, pusė, rezultatas ir laiko ženklas ⁇ nėra raktų ar stalo nuotraukų.
 
 ## Licencijos ir kreditai
 
-GPL-3.0 arba vėlesnė. taisyklės varikliai: šachmas.js (BSD-2-Clause), Elephanttops (GPL-3.0 ar vėlesnė), @johnmorrisdotca/narabe (MIT); žr. THIRD-PARTY-NOTICES.md.
+GPL-3.0 ir vėlesni. Taisyklės varikliai: chess.js (BSD-2-Clause), elephantops (GPL-3.0-or-later), @johnmorrisdotca/narabe (MIT); žr. THIRD-PARTY-NOTICES.md.
 
 ---
 

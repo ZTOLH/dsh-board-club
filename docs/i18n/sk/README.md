@@ -2,42 +2,42 @@
 
 # Klub predstavenstva DSH
 
-Plugin pre DeepSeek Harness (DSH) s otvoreným zdrojom, ktorý zahŕňa šachy, Xiangqi (čínske šachy) a Gomoku. Otvorte bočný riadok Board Club, aby ste mohli hrať proti konfigurovaným modelom DSH, zrušiť, restartovať a požiadať o recenzie hry.
+Otvorte bočný panel Board Club, aby ste mohli hrať proti konfigurovaným modelom DSH, zrušiť, reštartovať a požiadať o recenzie hier.
 
 ## Vytváranie
 
-- Lokálne pravidlá motor potvrdzuje každý pohyb a terminálny stav; AI si vyberá len z právnych pohybov a nikdy nie je zdrojom pravdy
-- Číta aktívneho kataloga poskytovateľa/modelu, preferuje nízku náročnosť rozumu a uplatňuje 90 sekúndový limit na hovor; ukazuje zrejmé dôvody poruchy
-- Hrať ako oboch strán, zrušiť, restartovať, udržať pohyb notáciu, preskúmať hry a uložiť až 20 hier lokálne v prehliadači
-- Referencia na otvorenie šachu z CC0 Lichess Masters Opening Explorer s 1 s časovým výpadkom, ukladaním v predkladoch a tichým spätným odstupom
-- Hladina myši zvyčajne prevráti stránku cez dosku; len zoomovanie Ctrl/ ⁇ +hled (75% ⁇ 150%). Xiangqi používa drevenú dosku a vložené červené/čierne kúsky sprites
+- Lokálne pravidlá motora overuje každý ťah a terminálny stav; AI si vyberá len z legálnych pohybov a nikdy nie je zdrojom pravdy
+- Číta aktívneho katalógu poskytovateľa/modelu, uprednostňuje nízke úsilí o odôvodnenie a uplatňuje limit 90 sekúnd na jeden hovor; uvádza stručné dôvody zlyhania
+- Hrať ako ľubovoľná strana, zvrátiť, restartovať, udržať pohyb notácie, preskúmať hry a uložiť až 20 hier lokálne v prehliadači
+- Odkaz na šachové otvorenia z CC0 Lichess Masters Opening Explorer s 1 s timeout, cache a tichým fallbackom
+- Koliesko myši prechádza stránkou normálne cez dosku; iba zoom Ctrl/ ⁇ +koles (75% ⁇ 150%). Xiangqi používa drevenú dosku a vložené červené/čierne kúsky sprites
 
 ## Rýchly začiatok
 
-Instaľovanie od npm:
+Inštalácia z npm:
 ```sh
 dsh plugin --profile desktop add dsh-board-club
 ```
-Vývoj z zdroja:
+Rozvíjanie zo zdroja:
 ```sh
 git clone https://github.com/ZTOLH/dsh-board-club.git && cd dsh-board-club
 pnpm install --config.node-linker=hoisted && pnpm build
 dsh plugin --profile desktop add "link:<absolute path to clone>"
 ```
-`pnpm typecheck && pnpm test`.
+Kontroly: `pnpm typecheck && pnpm test`.
 
 ## Požiadavky
 
-DeepSeek Harness desktop s konfigurovaným modelom; Node.js a pnpm pre vývoj.
+DeepSeek Harness desktop s nakonfigurovaným modelom; Node.js a pnpm pre vývoj.
 
 ## Poznámky
 
-- AI sa používa len na výber právnych pohybov a výroba výučkových vysvetlení; klient pred hraním spĺňa miestny zoznam legálnych pohybov.
-- Zachované hry ukladajú iba typ hry, pohyby, stránku, výsledok a časovú značku ⁇ žiadne klávesy alebo zábery na tabuľke.
+- Umelá inteligencia sa používa len na výber legálnych ťahov a vytváranie výučbových vysvetlení; klient pred hraním porovnáva miestny zoznam legálnych pohybov.
+- Uložené hry ukladajú iba typ hry, pohyby, stranu, výsledok a časovú pečiatku ⁇ žiadne kľúče alebo snímky dosky.
 
 ## Licencia a kreditné prostriedky
 
-GPL-3.0 alebo novšie. Pravidlá motory: chess.js (BSD-2-Clause), elephantops (GPL-3.0-alebo novšie), @johnmorrisdotca/narabe (MIT); pozri THIRD-PARTY-NOTICES.md.
+GPL-3.0 alebo novšie. Pravidlá: chess.js (BSD-2-Clause), elephantops (GPL-3.0-or-later), @johnmorrisdotca/narabe (MIT); pozri THIRD-PARTY-NOTICES.md.
 
 ---
 
