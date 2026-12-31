@@ -1,43 +1,43 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-# DSH Board Club
+# Club do Consello DSH
 
-Un complemento de práctica para xogos de tablero aberto para DeepSeek Harness (DSH), que cobre o Xadrez, Xiangqi (xadrez chinés) e Gomoku. Abra o panel do Board Club para xogar contra modelos configurados no DSH, desfacer movements, reiniciar e pedir revisións de partidas.
+Un complemento de práctica de xogos de taboleiro de código aberto para DeepSeek Harness (DSH) que abarca Xadrez, Xiangqi (Xadrez chinés) e Gomoku. Abrir a barra lateral do Board Club para xogar contra modelos configurados de DSH, desfacer, reiniciar e solicitar revisións de xogos.
 
 ## Características
 
-- O motor de regras locais valida cada movemento e estado final; o IA só elixe entre movimentos válidos e nunca é a fonte da verdade
-- Le o catálogo do proveedor/modelo activo, prefírese o esforzo de raciocinio baixo e se aplica un límite de 90 segundos por chamada; mostra razóns concisas de fallo
-- Pode xogar como calquera das partes, desfacer movimentos, reiniciar, gardar a notación dos movements, revisar partidas e gardar ata 20 partidas localmente no navegador
-- Referencia de abertura de xadrez do CC0 Lichess Masters Opening Explorer con tempo de espera de 1 s, caché e fallo silencioso
-- O rodaxe do ratón desliza a páxina normalmente sobre o tablero; só o Ctrl/⌘+rodaxe zooma (75%–150%). O Xiangqi usa un tablero de madeira e sprites embutidos de pezas verdes e negras
+- O motor de regras locais valida cada movemento e estado terminal; a IA só escolle movementos legais e nunca é a fonte da verdade
+- Le o catálogo activo de provedores/modelos, prefire un esforzo de razoamento baixo e aplica un límite de 90 segundos por chamada; mostra concisamente os motivos do fallo
+- Xoga como calquera lado, desfacer, reiniciar, manter a notación de movemento, revisar xogos e gardar ata 20 xogos localmente no navegador
+- Referencia de apertura de xadrez do CC0 Lichess Masters Opening Explorer con 1 s timeout, caching e fallback silencioso
+- A roda do rato despraza a páxina normalmente sobre o taboleiro; só Ctrl/ ⁇ + zoom de roda (75% ⁇ 150%). Xiangqi usa un taboleiro de madeira e sprites de pezas vermellas/negras incrustadas
 
 ## Comezo rápido
 
-Instale a través do npm:
+Instalar desde npm:
 ```sh
 dsh plugin --profile desktop add dsh-board-club
 ```
-Desenvolva a partir da fonte:
+Desenvolver a partir da fonte:
 ```sh
 git clone https://github.com/ZTOLH/dsh-board-club.git && cd dsh-board-club
 pnpm install --config.node-linker=hoisted && pnpm build
 dsh plugin --profile desktop add "link:<absolute path to clone>"
 ```
-Verificacións: `pnpm typecheck && pnpm test`.
+Comprobas: `pnpm typecheck && pnpm test`.
 
 ## Requisitos
 
-DeepSeek Harness desktop con un modelo configurado; Node.js e pnpm para desenvolvemento.
+DeepSeek Harness desktop cun modelo configurado; Node.js e pnpm para o desenvolvemento.
 
 ## Notas
 
-- O IA só se usa para seleccionar movements léxicos e producir explicacións de ensino; o cliente compara contra a lista local de movimentos léxicos antes de jugar.
-- Os xogos gardados almacenan só o tipo de xogo, os movements, o bando, o resultado e a marca de tempo — non teñen códigos ni capturas do tablero.
+- A IA úsase só para seleccionar movementos legais e producir explicacións didácticas; o cliente coincide coa lista local de movementos legales antes de xogar.
+- Os xogos gardados só almacenan o tipo de xogo, os movementos, a lateral, o resultado e a marca de tempo ⁇ sen teclas ou instantáneas do taboleiro.
 
 ## Licencias e créditos
 
-GPL-3.0 ou posterior. Engines de regras: chess.js (BSD-2-Clause), elephantops (GPL-3.0 ou posterior), @johnmorrisdotca/narabe (MIT); vea THIRD-PARTY-NOTICES.md.
+GPL-3.0 ou posterior. Motores de regras: chess.js (BSD-2-Clause), elephantops (GPL-3.0-or-later), @johnmorrisdotca/narabe (MIT); ver THIRD-PARTY-NOTICES.md.
 
 ---
 

@@ -2,42 +2,42 @@
 
 # DSH Board Club
 
-Ɓaɓɓitol fijirde jaangirde ngam DeepSeek Harness (DSH) je ɗon laara Chess, Xiangqi (chess Cayna'en) be Gomoku. Maɓɓu dabare ha ɓaawo fijirde Board Club ngam waɗugo fijirle DSH je ɗum waɗi, itta, fuɗɗita e ɗaɓɓa bayaanuuji fijirle.
+Ɗuum woni ɓesngu-ɓesngu-ngurgal jokkondiral jokkondiral dowla ngam DeepSeek Harness (DSH) hawtaade Chess, Xiangqi (Chess Chinese) e Gomoku. Furu jokkondiral boordi Club to jokkondirgol modelle DSH haɓɓiiɗe, firo, fuɗɗitaaki e ɗaɓɓude no ɓe njotiri jokkondire.
 
 ## Feddeeji
 
-- Moftal dookaaji je wakkere ɗon tabbitina kala yahde be darnde keerol; AI footi suɓa daga yahde lawol tan nden wala fuɗɗoode goonga
-- Njannginugo jaɓɓorgo kujeji/jaɓɓorgo misaalu je ɗon huuwa, ɓuri yiɗugo dabareji je mari daliilaji je lesdi be huwtinol dooka 90 sekonɗe; holli daliilaji kalluɗum
-- Play bana ko'e ɗiɗi, ummina, fuɗɗita, aynugo nootasiyool yahde, laarugo fijirle be hisna fijirle 20 ha nder browser
-- Ballal maɓɓitol chess diga CC0 Lichess Masters Opening Explorer be 1 s timeout, caching e silent fallback
-- Mouse wheel scrolls the page normally over the board; only Ctrl/ ⁇ +wheel zooms (75% ⁇ 150%). Xiangqi ɗon naftirta wood board be embedded red/black piece sprites
+- L' mootore e nder nokku ɗon holla ko fuɗɗii e dowla; AI ɗon suɓo tan daga nder kuuɗe ɗe sariya waɗi, nden walaa gooŋgaaku
+- Njaɓɓo ko'e jaaynde/maandu ɗon huutora, o yiɗi ɓesngu faamuki e waɗugo dabare 90 s ngam nodda; holla daliilaji ɗi mbaawataa
+- Play dow go'o, reboot, jaɓɓude, jokkude notation, reviewing games e rokkata haa 20 game ha nokku nder browser
+- Firo fuɗugo fuɗugo daga CC0 Lichess Masters Opening Explorer bee 1 s timeout, caching e silent fallback
+- Mouse wheel scrolls page dow laamaare; Ctrl/ ⁇ +wheel zooms tan (75% ⁇ 150%). Xiangqi huutoroo laamaare wood e ɓesngu cembiɗɗo/leɓu
 
 ## Fedde fuɗɗam
 
-Wurtinugo diga npm:
+Wondirde diga npm:
 ```sh
 dsh plugin --profile desktop add dsh-board-club
 ```
-Wurtinugo diga aslu:
+Ɓamta diga fuɗɗam:
 ```sh
 git clone https://github.com/ZTOLH/dsh-board-club.git && cd dsh-board-club
 pnpm install --config.node-linker=hoisted && pnpm build
 dsh plugin --profile desktop add "link:<absolute path to clone>"
 ```
-Lartolji: `pnpm typecheck && pnpm test`.
+Cekki: `pnpm typecheck && pnpm test`.
 
 ## Kootol
 
-DeepSeek Harness desktoop be model je ɗum waɗi; Node.js e pnpm ngam ɓamtaare.
+DeepSeek Harness desktop be model haɓɓii; Node.js e pnpm ngam ɓamtaare.
 
 ## Nootaaji
 
-- AI naftiree tan ngam suɓugo lawolji e' wurtinugo bayanu ekkitinki; jaɓɓoowo man hawti be limtol lawol-lawol gal gal yeeso fijirde.
-- Fijirdeji je ɗum resani ɗon taska iri fijirde man tan, yahugo, dabare, jahol yeeso be wakkati ⁇ wala maɓɓol mala foto'en.
+- AI huutoroo tan ngam suɓugo jokkondirɗe kiita e waɗugo baylitol ekkitinol; jaayndiyanke ɗon haɓa dow limgal jokkondirɗum kiita yeeso.
+- Ciwɗi ɗi ɗon hoola tan ko no ciwri, jokkondirɗe, ɓaawo, jaaynde e sahaa ⁇ walaa keyji koo fotooji dow laato.
 
 ## License & Credits
 
-GPL-3.0-ko ɓaawo. Rule engines: chess.js (BSD-2-Clause), elephantops (GPL-3.0 ko ɓaawo), @johnmorrisdotca/narabe (MIT); ndaaru THIRD-PARTY-NOTICES.md.
+GPL-3.0 ko ɓaawo. Lataji jannde: chess.js (BSD-2-Clause), elephantops (GPL-3.0-ko ɓaawo), @johnmorrisdotca/narabe (MIT); ndaari THIRD-PARTY-NOTICES.md.
 
 ---
 

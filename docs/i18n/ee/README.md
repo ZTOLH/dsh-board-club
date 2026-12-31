@@ -1,43 +1,43 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-# DSH Dɔdzikpɔha ƒe Habɔbɔ
+# DSH Dɔdzikpɔha Ƒe Klubu
 
-Aʋatsonuƒomɔ̃ si le ʋuʋu na DeepSeek Harness (DSH) si ƒo nu tso Chess, Xiangqi (Chinese chess) kple Gomoku ŋu. Ʋu Board Club ƒe axa dzi be nàkpɔ DSH modela siwo woɖo la, trɔ asi le wo ŋu, gbugbɔ wo ɖo anyi eye nàbia be woaɖo game ŋuti nyatakakawo ɖe ye.
+Xexeame ƒe game-play-srɔ̃gbalẽvi si nye Open Source plugin aɖe na DeepSeek Harness (DSH) si me woŋlɔa Xexea, Xiangqi (Xinatɔwo ƒe xexea) kple Gomoku le. Ʋu Board Club ƒe axaɖaka la ne nàɖu DSH ƒe modela siwo woɖo ɖi, nàɖe asi le wo ŋu, nàgbugbɔ adze egɔme eye nàbia be woabu woƒe gamewo ŋu kpɔ.
 
 ## Nɔnɔmeawo
 
-- Xexeame ƒe sewo ŋuti mɔ̃a léa afɔ ɖe sia ɖe si wòɖe kple eƒe nɔnɔmewo me ɖe asi; A.I. tiae le afɔɖeɖe siwo le se nu dome ko eye menye nyateƒe tsoƒe o
-- Xlẽa dɔwɔla si le dɔ wɔm la ƒe ŋkɔwo kple eƒe kpɔɖeŋu me nyawo, medina be woabu nuwo ŋu fũu o eye wòzãa sekɛnd 90 ɖe wo ŋu; eɖea nu gbegblẽ wɔwɔ ŋuti susuwo fiana kpuie
-- Fefe abe akpa eveawo dometɔ ɖesiaɖe ene, trɔ asi le wo ŋu, gbugbɔ dze egɔme, dzra zɔzɔme ƒe dzesi ɖo, dzro fefewo me eye nàdzra fefe siwo ade 20 ɖo le browser la me
-- Chess opening reference tso CC0 Lichess Masters Opening Explorer kple 1 s timeout, caching kple silent fallback
-- Aʋala ƒe ʋuʋu le axa dzi le ɖoɖo nu; Ctrl/ ⁇ +aʋala ƒe ʋeʋẽ koe (75% ⁇ 150%). Xiangqi zãa atifɔti eye wòna wotrɔ asi le dzĩ kple yibɔ ŋu
+- Dukɔwo ƒe sewo ƒe mɔ̃a wɔa ɖoɖo ɖe nuwɔna ɖesiaɖe kple nɔnɔme si me woto ŋu; nuŋububuwɔwɔ ƒe numekukuwo koe wowɔna le se siwo dzi woda asi ɖo dome eye menye nyateƒe o
+- Xlẽa dɔwɔƒegbadzikpɔla/mɔdenu ƒe nuŋɔŋlɔgbalẽvi, tia susu nyui si mebɔ o eye wòzãa 90s ƒe seƒoƒo ɖeka ƒe seɖoƒe; ɖe vodada siwo ta wòdo kpoe la fia
+- Wɔe abe akpa eveawo dometɔ ɖeka ene, gbugbɔe ɖa, wɔe wòadze egɔme, lé ŋku ɖe gamewo ŋu, kpɔ game siwo nèwɔ la ŋu eye nàdzra game 20 ɖo le afi si nèle le browser me
+- Xexemeɖokuiʋuʋuŋutinya tso CC0 Lichess Masters Opening Explorer si me ɣeyiɣi aɖe, nuxexlẽ kple tɔtɔ ɖiɖi le
+- Tsitretsiʋɔ si le nuƒoa dzi la nɔa axawo ŋu tom; Ctrl/ ⁇ +tsitretsi ʋua koe wɔa dɔ ɖe edzi (75% ⁇ 150%).
 
 ## Dze egɔme kaba
 
-Ðoɖo tso npm:
+Tsɔe ɖo npm:
 ```sh
 dsh plugin --profile desktop add dsh-board-club
 ```
-Dzidziɖedzi tso dzɔtsoƒe:
+Wotsɔ nya siwo gbɔna ɖo ŋgɔ:
 ```sh
 git clone https://github.com/ZTOLH/dsh-board-club.git && cd dsh-board-club
 pnpm install --config.node-linker=hoisted && pnpm build
 dsh plugin --profile desktop add "link:<absolute path to clone>"
 ```
-Kpɔ: `pnpm typecheck && pnpm test`.
+Gaɖegbalẽvi: `pnpm typecheck && pnpm test`.
 
 ## Ele be woawɔ nu
 
-DeepSeek Harness desktop kple configured model; Node.js kple pnpm na development.
+DeepSeek Harness dɔtakpɔ si me nuwɔwɔ ƒe nɔnɔme le; Node.js kple pnpm hena ŋgɔyiyi.
 
 ## Ŋɔŋlɔwo
 
-- Wozãa A.I. tsɔ tiaa afɔɖeɖe siwo le se nu ko eye wònana wofiaa alesi woawɔ nuawoe; ewɔa ɖeka kple esiwo le se me la ƒe ŋkɔwo hafi dzea fefe gɔme.
-- Fefe siwo woɖena ɖi la nyea fefenuwo, afɔɖeɖewo, akpaawo, nu si dzɔ kple ɣeyiɣi ƒe dzesi ko ⁇ keys alo board snapshots aɖeke meli o.
+- Wotsɔa AI wɔa dɔ ɖe se siwo wowɔna la ŋu koe heɖea nufialawo ƒe numeɖeɖewo fiana; ele be ame si le dɔa wɔm la nawɔ ɖeka kple se siwo wowɔa le nutoa me hafi wòate ŋu awɔ dɔ.
+- Fefe siwo woɖe la ƒe nɔnɔme, nuwɔnawo, akpa si wowɔna, nu si dzɔ kple ɣeyiɣi si woɖo dzi koe woɖuna ⁇ fefe alo aɖabaƒoƒo aɖeke mele eme o.
 
 ## Mɔɖeɖe & Gaɖenɔnɔ
 
-GPL-3.0-or-later. Rule engines: chess.js (BSD-2-Clause), elephantops (GPL-3.0 or-later), @johnmorrisdotca/narabe (MIT); see THIRD-PARTY-NOTICES.md.
+GPL-3.0 alo esi va yi. Se ƒe mɔ̃wo: chess.js (BSD-2-Clause), elephantops (GPL-3.0-alo esi va yi), @johnmorrisdotca/narabe (MIT); kpɔ THIRD-PARTY-NOTICES.md.
 
 ---
 
