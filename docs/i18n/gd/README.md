@@ -1,43 +1,43 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-# Club Bòrd DSH
+# DSH Board Club
 
-Plugin cleachdaidh geama bùird fo-fhoinse fosgailte airson DeepSeek Harness (DSH) a 'còmhdach Chess, Xiangqi (chess Sìneach) agus Gomoku. Fosgail am bàr taobh Club Bòrd gus cluich an aghaidh mhodalan DSH air an rèiteachadh, cuir às, ath-thòiseachadh agus ath-sgrùdadh geamannan iarraidh.
+Am bith a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’ chlachd a’
 
 ## Feartan
 
-- Bidh einnsean riaghailtean ionadail a 'dearbhadh gach gluasad agus staid chrìochnachaidh; chan eil an AI ach a' taghadh bho ghluasadan laghail agus cha bhith e a-riamh na stòr fìrinn
-- Leugh an catalog solaraiche / modail gnìomhach, is fheàrr leis an oidhirp reusanachaidh ìosal agus bidh crìoch 90 s gach gairm; tha adhbharan fàilligeadh goirid
-- Cluich mar aon taobh, cuir air ais, ath-thòiseachadh, cùm gluasad notaichean, ath-sgrùdadh geamannan agus a shàbhaladh suas ri 20 geamannan gu h-ionadail anns an brabhsair
-- Co-chomharran fosglaidh ceàrn bho CC0 Lichess Masters Opening Explorer le 1 s timeout, caching agus fallback ciùin
-- Bidh roth na luchag a 'cromadh an duilleig gu h-àbhaisteach thairis air a' bhòrd; chan eil ach zooms Ctrl / ⁇ + ruidhle (75% ⁇ 150%). Xiangqi a 'cleachdadh bòrd fiodha agus sprites pìos dearg / dubh air am meas
+- Mòr a' chleas a thàlaidh agus a' chleas a' chleas a' chleas; an AI a bheil a' chleas a' chleas agus a' chleas a' chleas a' chleas
+- Tàlaidh an catálog dàna agus dòmhan, cuimhneachd air a’ bheul a’ fheàrr, agus cuimhneachd a’ fheàrr agus a’ chleachd 90s; bheir an t-àird a’ fheàrr agus a’ fheàrr
+- Tàlaidh as fàilte, cuimhneach, dèan annam, cuimhneach an t-àm, agus cuimhneach an t-àm agus cuimhneach 20 àm agus cuimhneach i gceàr agus i gceàr
+- Fhàiltean chheist a’ chlàr a chuir i gceàrran leis Lichess Masters Opening Explorer agus 1 s timeout, caching agus fallback a’ fheàrran
+- Mòr a’ chlàr a’ fheàrr air an t-sgìth; b’ ann an dàin a’ chlàr agus dòcha (75%–150%). Xiangqi chuir a’ bòrd a’ fheàrr agus a’ bòrd a’ fheàrr agus a’ bòrd a’ fheàrr agus a’ bòrd a’ fheàrr agus a’ bòrd a’ fheàrr agus a’ bòrd a’ fheàrr agus a’ bòrd a’ fheàrr agus a’ bòrd a’ fheàrr agus a’ bòrd a’ fheàrr agus a’ bòrd a’ fheàrr agus a’ bòrd a’ fheàrr agus a’ bòrd a’ fheàrr agus a’ bòrd a’ fheàrr agus a’ bòrd a’ fheàrr agus a’ bòrd a’ fheàrr agus a’ bòrd a’ fheàrr agus a’ bòrd a’ fheàrr agus a’ bòrd a’ fheàrr agus a’ bòrd a’ fheàrr agus a’ bòrd a’ fheàrr agus a’ bòrd a’ fheàrr agus a’ bòrd a’ fheàrr agus a’ bòrd a’ fheàrr agus a’ bòrd a’ fheàrr agus a’ bòrd a’ fheàrr agus a’ bòrd a’ fheàrr agus a’ bòrd a’ fheàrr agus a’ bòrd a’ fheàrr agus a’ bòrd a’ fheàrr agus a’ bòrd a’ fheàrr agus a’ bòrd a’ fheàrr agus a’ bòrd a’ fheàrr agus a’ bòrd a’ fheàrr agus a’ bòrd a’ fheàrr agus a’ bòrd a’ fheàrr agus
 
 ## Tòisich luath
 
-Install bho npm:
+Buidh an t-sùil i npm:
 ```sh
 dsh plugin --profile desktop add dsh-board-club
 ```
-Leasachadh bho stòr:
+Tàmhach an t-soràid:
 ```sh
 git clone https://github.com/ZTOLH/dsh-board-club.git && cd dsh-board-club
 pnpm install --config.node-linker=hoisted && pnpm build
 dsh plugin --profile desktop add "link:<absolute path to clone>"
 ```
-Seic: `pnpm typecheck && pnpm test`.
+Cuir i ghlac: `pnpm typecheck && pnpm test`.
 
 ## Riatanasan
 
-DeepSeek Harness deasg le modail rèiteichte; Node.js agus pnpm airson leasachadh.
+DeepSeek Harness desktop le model cuidh; Node.js agus pnpm chun tòr a’ bheul.
 
 ## Notaichean
 
-- Tha AI air a chleachdadh a-mhàin gus gluasadan laghail a thaghadh agus mìneachaidhean teagaisg a thoirt gu buil; bidh an neach-dèiligidh a 'maidseadh an aghaidh an liosta gluasaid laghail ionadail mus cluich e.
-- Bidh geamannan a chaidh a shàbhaladh a 'stòradh dìreach seòrsa geama, gluasadan, taobh, toradh agus timestamp ⁇ chan eil iuchair no dealbhan-luirg air a' bhòrd.
+- Is fheàrr a’ AI a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr a’ fheàrr
+- B’ ann an t-sgrìobh agus an t-àireamh, an t-àird, an t-àrd agus an t-àireamh a’ chleas — gu bheir an t-àireamh agus an t-àireamh a’ chleas.
 
 ## Cead & Crìdean
 
-GPL-3.0 no nas fhaide air adhart. Innealan riaghailtean: chess.js (BSD-2-Clausle), elephantops (GPL-3.0-or-later), @johnmorrisdotca/narabe (MIT); faic THIRD-PARTY-NOTICES.md.
+GPL-3.0-oir. Fàiltean: chess.js (BSD-2-Clause), elephantops (GPL-3.0-oir), @johnmorrisdotca/narabe (MIT); b’ ann am b’ ar aon t-sùil, THIRD-PARTY-NOTICES.md.
 
 ---
 

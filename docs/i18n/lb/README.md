@@ -2,15 +2,15 @@
 
 # DSH Board Club
 
-En Open-Source Board-Spill Praxis Plugin fir DeepSeek Harness (DSH) deckt Chess, Xiangqi (chinesesch Schach) an Gomoku.
+Een open-source Plugin fir DeepSeek Harness (DSH) fir Schach, Xiangqi (chinesesch Schach) an Gomoku. Öppne d'Board Club-Seitenleiste, um géint konfiguriert DSH-Modelle ze spelen, Bewegung zu rëckgängig, neie Sitzung ze starten an Spälerreview ze erheben.
 
 ## Features
 
-- Lokal Regelen Motor validéiert all Bewegung an Terminal Staat; d'AI wielt nëmmen aus legal bewegt a ass ni d'Quell vun der Wourecht
-- Liest den aktive Provider/Modell Katalog, léiwer de niddrege Grondversuergungsaufwand an applizéiert eng 90 s pro Call Limit; weist präzis Ausfallgrënn
-- Spillt wéi all Säit, zréckzéien, nei starten, halen Bewegung Notatioun, iwwerpréiwen Spiller a späicheren bis zu 20 Spiller lokal am Browser
-- Schachöffnungsreferenz vum CC0 Lichess Masters Opening Explorer mat 1 s Timeout, Cache a rouegem Fallback
-- Mausrad scrollt d'Säit normalerweis iwwer de Board; nëmmen Ctrl / ⁇ + Rad zoomt (75% ⁇ 150%). Xiangqi benotzt e Holzbrett an agebett rout / schwaarz Stéck Sprites
+- Lëtze lokal Regelsystem validéiert all Bewegung an Endzustand; d'KI wëllt nur aus legalen Bewegungen wäi ass nie d'Quelle vun Wahrheit
+- Lëscht d'aktuell Provider/Model-Katalog, wëllt d'käschte Rechenspëtz an wäert e 90 s pro-Aufruf-Limite; zei kürzere Misserfolg-Gronden
+- Spielet als eischt Seit, Bewegung zënn, neie Sitzung ze starten, Bewegung notéieren, Spälerreview ze mëttlech an bis zu 20 Späler opgespäret im Browser
+- Schach-Startverzehl aus dem CC0 Lichess Masters Opening Explorer mat 1 s Timeout, Caching an stille Fallback
+- Mausrad scrolléiert de Seite normalerweise über d'Plaz; eischt Ctrl/⌘+Räder zoomt (75%–150%). Xiangqi benotzt e Holzplaz an eingebauten roter/blaue Stück-Sprites
 
 ## Schnell Start
 
@@ -18,26 +18,26 @@ Installéiert vun npm:
 ```sh
 dsh plugin --profile desktop add dsh-board-club
 ```
-Entwéckelen aus der Quell:
+Entwësselt vun der Quelle:
 ```sh
 git clone https://github.com/ZTOLH/dsh-board-club.git && cd dsh-board-club
 pnpm install --config.node-linker=hoisted && pnpm build
 dsh plugin --profile desktop add "link:<absolute path to clone>"
 ```
-Kontrolléiert: `pnpm typecheck && pnpm test`.
+Kontroll: `pnpm typecheck && pnpm test`.
 
 ## D'Erfuerderunge
 
-DeepSeek Harness Desktop mat engem konfiguréierte Modell; Node.js an pnpm fir Entwécklung.
+DeepSeek Harness Desktop mat e konfiguriert Model; Node.js an pnpm fir Entwëttung.
 
 ## Notzen
 
-- D'AI gëtt nëmmen benotzt fir legal Schrëtt auszewielen an d'Léier Erklärungen ze produzéieren; de Client passt géint déi lokal legal-Move Lëscht virum Spill.
-- Späichert Spiller späicheren nëmmen Spilltyp, Beweegungen, Säit, Resultat an Zäitstempel ⁇ keng Schlësselen oder Board Snapshots.
+- AI gëtt eischt fir d'legalen Bewegungen auszewiechen an didaktiesch Erklärungen ze erzeugen; d'Klient verféierdt sicht d'lokale Liste vun legalen Bewegungen, bevor hie spielt.
+- Gespeicherte Spëtz lässe eischt den Spëtztyp, Bewegungen, Seit, Resultat an Timestamp — kee Schlësser oder Brett-Snapshots.
 
 ## Lizenz & Kreditt
 
-GPL-3.0-oder méi spéit. Regelmotoren: chess.js (BSD-2-Klausel), elephantops (GPL-3.0 oder méi spéit), @johnmorrisdotca/narabe (MIT); kuckt THIRD-PARTY-NOTICES.md.
+GPL-3.0-oder-später. Regelsysteme: chess.js (BSD-2-Clause), elephantops (GPL-3.0-oder-später), @johnmorrisdotca/narabe (MIT); vun der Datei THIRD-PARTY-NOTICES.md.
 
 ---
 
