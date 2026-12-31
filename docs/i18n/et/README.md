@@ -1,43 +1,43 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-# DSH Plokk
+# DSH juhatusklubi
 
-Avatud allikas, mida kasutatakse DeepSeek Harness (DSH) ja kattub shakri, Xiangqi (kina kõrvalt) ning Gomoku. Avage Plokk-vaatele ja mängige konfigeeritud DSH mõõdudega, annake tagasi, alusta uuesti ja soovita mängu arvestust.
+Avatud allikas laua-mäng praktika plugin DeepSeek Harness (DSH) katmiseks šah, Xiangqi (Hiinake šah) ja Gomoku.
 
 ## Eesmärgid
 
-- Kogu liikme kohaselt kontrollitakse ja lõppkäigus; AI valib ainult õige liikmete vahel ja ei ole tõene andmeallikas
-- Loobub aktiivseks toetuseks ja mõõdetud kogu, valitakse väikest kogu ja rakendatakse 90 s kutsutuse piir; näitab lühidaid ebaõnnestumise põhjusid
-- Mängige kahel poolt, annake tagasi, alusta uuesti, säege liikme kirjeldus, arvestage mänge ja salvestage kuni 20 mängu brauseris
-- Shakkimise alguse viitab CC0 Lichess Masters Opening Explorerist, 1 s timeoutiga, kohandatud ja tugevad vahetused
-- Märgi kõver on normaalselt kogutud pinnal; ainult Ctrl/⌘+kõver suurendab (75%–150%). Xiangqi kasutab puu pinnat ja sisendatud punase ja valge kohustuse kujundite
+- Kohalikud reeglite mootor kinnitab iga liikumist ja lõppstaadi; AI valib ainult juriidilisi liikumisi ning pole kunagi tõe allikas
+- Loeb aktiivset teenuseosutaja/mudelit kataloogi, eelistab väikest põhjendust ja kohaldab 90 sekundit kõne kohta piirangut; näitab lühidalt ebaõnnestumise põhjuseid
+- Mängida mõlemas pool, tühistada, uuesti alustada, hoida liikumine notatsiooni, vaadata mänge ja salvestada kuni 20 mängu kohalikult brauseris
+- CC0 Lichess Masters Opening Exploreris tehtud šahmide avamise viite 1 s'ga ajakoha, kaasistamine ja vaikne tagasilask
+- Hiirelüri rullib lehekülge tavaliselt laud üle; ainult Ctrl/ ⁇ +röögi zoomid (75% ⁇ 150%). Xiangqi kasutab puitplaati ja sisestatud punast/must tükki sprite
 
 ## Kiire algus
 
-Installeerimine npm-st:
+Install npm:
 ```sh
 dsh plugin --profile desktop add dsh-board-club
 ```
-Koodi loomine allikast:
+Arendada allikalt:
 ```sh
 git clone https://github.com/ZTOLH/dsh-board-club.git && cd dsh-board-club
 pnpm install --config.node-linker=hoisted && pnpm build
 dsh plugin --profile desktop add "link:<absolute path to clone>"
 ```
-Kinnitused: `pnpm typecheck && pnpm test`.
+Tsekid: `pnpm typecheck && pnpm test`.
 
 ## Nõuded
 
-DeepSeek Harness põhjendatud kohale; Node.js ja pnpm arendamiseks.
+DeepSeek Harness töölaua konfiguratsiooniga mudel; Node.js ja pnpm arendamiseks.
 
 ## Märkused
 
-- AI kasutatakse ainult õigustatud liikmete valiku ja õpetuse tõlgenduse loomiseks; klient võrdub kohalikus õigustatud-liikme loetelus enne mängimist.
-- Säästetud mängud sisaldavad ainult mängu tüüpi, liikmeid, poole, tulemust ja aja – mitte võtmeid ega mängupõhiseid skandeerimisi.
+- AI kasutatakse ainult õiguslike liikmete valimiseks ja õpetamise selgituste tootmiseks; kliend vastab enne mängimist kohalike seaduslike liikmelude nimekirjaga.
+- Salvestatud mängud salvestatakse ainult mängu tüübi, liigutusi, külge, tulemust ja ajajälgi ⁇ puudub võtmed või lauda pildid.
 
 ## Litsents ja krediidid
 
-GPL-3.0 või täpsustatud. Reguleerijad: chess.js (BSD-2-Clause), elephantops (GPL-3.0 või täpsustatud), @johnmorrisdotca/narabe (MIT); vaata THIRD-PARTY-NOTICES.md.
+GPL-3.0 või hiljem. reeglite mootorid: chess.js (BSD-2-Clause), elephantops (GPL-3.0- või hiljem), @johnmorrisdotca/narabe (MIT); vaata THIRD-PARTY-NOTICES.md.
 
 ---
 

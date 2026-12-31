@@ -1,43 +1,43 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-# DSH Board Club
+# Clwb Bwrdd DSH
 
-Gweithredu ar gyfer ddefnyddiadau ar gyfer y gweithredu ar gyfer DeepSeek Harness (DSH) yn cynnig Chess, Xiangqi (chess Cynhlynol) a Gomoku. Gwnewch y gweithredu ar gyfer y gweithredu i ddynod rhwng y gweithredu DSH, gweithredu, gweithredu a gweithredu ar gyfer y gweithredu.
+Plugin ymarfer gêm bwrdd ffynhonnell agored ar gyfer DeepSeek Harness (DSH) sy'n cynnwys Chess, Xiangqi (chach Tsieineaidd) a Gomoku. Agorwch y bar ochr Club Bwrdd i chwarae yn erbyn modelau DSH wedi'u gosod, atgychwyn, ail-bwyth a gofyn am adolygiadau gêm.
 
 ## Mae'r nodweddion
 
-- Mewn gweithredu ar gyfer y gweithredu, mae'n cynnig y gweithredu a'r gweithredu; mae AI yn gweithredu ar gyfer y gweithredu a'r gweithredu.
-- Gwnewch y gweithredu ar gyfer y gweithredu, mae'n cynnig y gweithredu a'r gweithredu, ac yn ddefnyddio 90 s ar gyfer y gweithredu; mae'n cynnig y gweithredu ar gyfer y gweithredu.
-- Gwnewch ar gyfer y gweithredu, gweithredu, gweithredu, gweithredu ar gyfer y gweithredu a gweithredu ar gyfer y gweithredu a gweithredu i 20 gweithredu ar gyfer y gweithredu.
-- Gwnewch y gweithredu ar gyfer y gweithredu ar gyfer y gweithredu ar gyfer Lichess Masters Opening Explorer, gyda 1 s ar gyfer y gweithredu, a gweithredu a gweithredu.
-- Mewn gweithredu ar gyfer y gweithredu, mae'n cynnig y gweithredu ar gyfer y gweithredu; mae'n cynnig y gweithredu ar gyfer y gweithredu (75%–150%). Mewn Xiangqi, mae'n cynnig gweithredu ar gyfer y gweithredu a'r gweithredu.
+- Mae'r enjin rheolau lleol yn cadarnhau pob symud a phennod terfynol; mae'r AI yn dewis ond o symudiadau cyfreithiol ac nid yw byth yn ffynhonnell y gwir
+- Mae'n darllen y catalogur darparwr/model gweithredol, yn dewis yr ymdrech rhesymegol isel ac yn defnyddio terfyn 90 s am yr alwad; mae'n dangos rhesymau am ddiffyg cyfyngedig
+- Chwarae fel y ddwy ochr, atgyweirio, ail-ddymuno, cadw nodi symud, adolygu gemau a achub hyd at 20 gêm yn lleol yn y porwr
+- Cyfeiriad agor sgwâr o'r CC0 Lichess Masters Opening Explorer gyda 1 s timeout, caching a fallback di-ddyfalu
+- Mae'r ratel llygoden yn sgrolio'r dudalen fel arfer dros y bwrdd; dim ond Ctrl/ ⁇ +rwydiau zooms (75% ⁇ 150%).
 
 ## Dechreuad cyflym
 
-Gwnewch o npm:
+Adnewyddu o npm:
 ```sh
 dsh plugin --profile desktop add dsh-board-club
 ```
-Gwnewch o'r gweithredu:
+Datblygu o ffynhonnell:
 ```sh
 git clone https://github.com/ZTOLH/dsh-board-club.git && cd dsh-board-club
 pnpm install --config.node-linker=hoisted && pnpm build
 dsh plugin --profile desktop add "link:<absolute path to clone>"
 ```
-Gwnewch: `pnpm typecheck && pnpm test`.
+Cewch: `pnpm typecheck && pnpm test`.
 
 ## Gofynion
 
-Ddysgu DeepSeek Harness ar gyfer ddechrau ar gyfer model; Node.js a pnpm iawn i ddyni.
+DeepSeek Harness desktops gyda model wedi'i gosodi; Node.js a pnpm ar gyfer datblygu.
 
 ## Nodynnau
 
-- Yn ymddangos, mae AI yn cael ei gynnal ar gyfer ymddangos o fathau lawer ac yn credu ffordd o gynllunio; mae'r ddechrau yn gweithredu ar gyfer y fathau lawer yn y gweithredu.
-- Mewn ddyddiau ar gyfer y gweithredu, mae'n cynnig y fath, y dechrau, y gweithredu, y gweithredu a'r gwybod — ni all y gweithredu o ddyni neu o gynllunio.
+- Mae AI yn cael ei ddefnyddio dim ond i ddewis symudiadau cyfreithiol a chynhyrchu esboniadau dysgu; mae'r cleient yn cyd-fynd â'r rhestr symud cyfreithiol lleol cyn chwarae.
+- Mae gemau arbed yn storio dim ond math y gêm, symud, ochr, canlyniad a thema amser ⁇ heb slew neu snapshots bwrdd.
 
 ## Cyfarwydded & Credyd
 
-GPL-3.0 neu fwy. Yn ymddangos: chess.js (BSD-2-Clause), elephantops (GPL-3.0 neu fwy), @johnmorrisdotca/narabe (MIT); gweld THIRD-PARTY-NOTICES.md.
+GPL-3.0 neu'n ddiweddarach. Enweithiau rheolaeth: chess.js (BSD-2-Clause), elephanttops (GPL-3.0-neu'n ddiweddarach), @johnmorrisdotca/narabe (MIT); gweler THIRD-PARTY-NOTICES.md.
 
 ---
 
