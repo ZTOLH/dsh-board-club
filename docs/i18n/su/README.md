@@ -1,43 +1,43 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-# Klub Déwan DSH
+# DSH Board Club
 
-Plugin latihan kaulinan dewan open-source pikeun DeepSeek Harness (DSH) ngawengku Catur, Xiangqi (catur Cina) jeung Gomoku. Buka bilah sisi Board Club pikeun maén ngalawan model DSH anu dikonfigurasi, ngabatalkeun, ngamimitian deui sareng nyungkeun ulasan game.
+Plugin praktik permainan papan terbuka bagian DeepSeek Harness (DSH) yaitu Chess, Xiangqi (catur Tiongkok) sareng Gomoku. Buka sidebar Board Club utuk main lawan model DSH yang diatur, batalkan, mulai ulang, sarta minta peninjauan permainan.
 
 ## Fitur-fitur
 
-- Mesin aturan lokal ngavalidasi unggal gerak jeung kaayaan terminal; AI ngan ukur milih tina gerakan hukum sareng henteu pernah sumber bebeneran
-- Maca katalog panyadia / modél aktip, prefers usaha reasoning low jeung ngalamar wates 90 s per panggero; nembongkeun alesan gagalna singket
-- Maén salaku boh sisi, undo, ngabalikan, tetep pindah notasi, review kaulinan jeung nyimpen nepi ka 20 kaulinan sacara lokal dina panyungsi
-- Rujukan bubuka catur ti CC0 Lichess Masters Opening Explorer kalawan 1 s timeout, caching jeung silent fallback
-- Roda beurit ngagulung halaman biasana dina papan; ngan Ctrl/⌘+roda zooms (75%–150%). Xiangqi ngagunakeun papan kai jeung diselapkeun beureum / sprites sapotong hideung
+- Mesin aturan lokal validasi setiap gerakan sareng keadaan akhir; AI cuma memilih dari gerakan sah, sareng tida jadi sumber kebenaran.
+- Membaca katalog penyedia/model aktif, memilih yang kurang membutuhkan usaha berpikir, lan menerapkeun batas 90 detik per panggilan; menunjukkan alasan gagal singkat.
+- Main bagian kana sarta kana, batalkan, mulai ulang, simpan notasi gerakan, tinjau permainan, sareng simpan sampai 20 permainan lokal di browser.
+- Referensi pembukaan catur dari Lichess Masters Opening Explorer CC0 denan timeout 1 detik, penampungan, sareng fallback tanpa suara.
+- Scroll gulungan mouse mangkuek halaman biasa di atas papan; hanyalah Ctrl/⌘+gulungan zoom (75%–150%). Xiangqi gunakkeun papan kayu sareng sprite warna merah/hitam.
 
 ## Mimiti Gancang
 
-Pasang ti npm:
+Pasang dari npm:
 ```sh
 dsh plugin --profile desktop add dsh-board-club
 ```
-Ngembangkeun tina sumber:
+Kembangkan dari sumber:
 ```sh
 git clone https://github.com/ZTOLH/dsh-board-club.git && cd dsh-board-club
 pnpm install --config.node-linker=hoisted && pnpm build
 dsh plugin --profile desktop add "link:<absolute path to clone>"
 ```
-Cék: `pnpm typecheck && pnpm test`.
+Cek: `pnpm typecheck && pnpm test`.
 
 ## Syarat
 
-DeepSeek Harness desktop kalawan model dikonfigurasi; Node.js jeung pnpm pikeun ngembangkeun.
+DeepSeek Harness desktop sareng model anyar; Node.js éta ngan pnpm pikeun pengembangan.
 
 ## Catetan
 
-- AI ngan dipaké pikeun milih gerakan hukum jeung ngahasilkeun penjelasan pangajaran; klien cocog ngalawan daptar lokal hukum-pindahkeun saméméh maén.
-- Kaulinan disimpen ukur tipe kaulinan, gerakan, sisi, hasilna jeung timestamp - euweuh kenop atawa snapshots dewan.
+- AI digunakeun henteu mungkin pikeun nangonkeun gerak hukum sareng ngeunaan penjelasan pelajaran; klien dipikareka tiasa dina daftar gerak hukum lokal sebelum main.
+- Game disimpen anyar ngagaduh tipe game, gerak, sisi, hasil, sareng waktu - tanpa kunci atawa snapshot papan.
 
 ## Lisénsi & Kredit
 
-GPL-3.0-atawa-tuluy. Mesin aturan: chess.js (BSD-2-Klausul), elephantops (GPL-3.0 atawa-tuluyna), @johnmorrisdotca/narabe (MIT); tingali THIRD-PARTY-NOTICES.md.
+GPL-3.0-atau-leter. Sistem aturan: chess.js (BSD-2-Clause), elephantops (GPL-3.0-atau-leter), @johnmorrisdotca/narabe (MIT); lihat THIRD-PARTY-NOTICES.md.
 
 ---
 

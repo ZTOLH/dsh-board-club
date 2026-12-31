@@ -2,42 +2,42 @@
 
 # DSH Board Club
 
-Ihe mgbakwunye na-emeghe maka DeepSeek Harness (DSH) nke na-ekpuchi Chess, Xiangqi (Chinese chess) na Gomoku. Mepee ogwe osisi Club iji kpọọ megide ụdị DSH ahaziri, kagbuo, malitegharịa ma rịọ nyocha egwuregwu.
+Plugin ezele ebe ezele na DeepSeek Harness (DSH) ebe ezele na Chess, Xiangqi (Chinese chess) na Gomoku. Omae ezi ezele sidebar na Board Club ebe ezele na model ebe ezele, undo, restart, na request review na game.
 
 ## Ihe Ndị Dị Mkpa
 
-- Usoro iwu mpaghara na-enyocha ọ bụla na ọnọdụ njedebe; AI na-ahọrọ naanị site na iwu iwu ma ọ bụghị isi iyi nke eziokwu
-- Na-agụ ndị na-arụsi ọrụ ike na-eweta / nlereanya katalọgụ, prefers ala arụmụka mgbalị na-emetụta a 90 s kwa oku ịgba; egosi nkenke ọdịda ihe
-- Gwuo dị ka akụkụ ọ bụla, dozie, malitegharịa, debe akara ngosi, nyochaa egwuregwu ma chekwaa ihe ruru egwuregwu 20 na mpaghara na ihe nchọgharị ahụ
-- Chess na-emepe ihe site na CC0 Lichess Masters Opening Explorer na 1 s timeout, caching and silent fallback
-- Mouse wheel pịgharịa ibe na-emekarị n'elu osisi; naanị Ctrl/⌘+ mbugharị wheel (75%-150%). Xiangqi na-eji bọọdụ osisi yana sprites na-acha uhie uhie/oji agbakwunyere
+- Engine ezi ezele ebe ezele na move na terminal state; AI ezi ezele ebe ezele na move ebe ezele, na ebe ezele ebe ezele.
+- Ezi ezele provider/model catalog ebe ezele, ebe ele ezi ezele na low reasoning effort, na apply 90 s per-call limit; ezi ezele ebe ezele na reason failure.
+- Omae ezi ezele na side, undo, restart, keep notation na move, review game, na save up to 20 game na browser.
+- Chess opening reference na CC0 Lichess Masters Opening Explorer na 1 s timeout, caching na silent fallback.
+- Mouse wheel ezi ezele ebe ezele na page na board; only Ctrl/⌘+wheel ezi ezele zoom (75%–150%). Xiangqi ezi ezele na wood board na embedded red/black piece sprites.
 
 ## Malite Ngwa ngwa
 
-Wụnye site npm:
+Install na npm:
 ```sh
 dsh plugin --profile desktop add dsh-board-club
 ```
-Mepụta site na isi iyi:
+Develop na source:
 ```sh
 git clone https://github.com/ZTOLH/dsh-board-club.git && cd dsh-board-club
 pnpm install --config.node-linker=hoisted && pnpm build
 dsh plugin --profile desktop add "link:<absolute path to clone>"
 ```
-Nyocha: `pnpm typecheck && pnpm test`.
+Eze na `pnpm typecheck && pnpm test`.
 
 ## Ihe Ndị A Chọrọ
 
-DeepSeek Harness desktọọpụ nwere ụdị ahaziri; Node.js na pnpm maka mmepe.
+DeepSeek Harness desktop na model ezie, Node.js na pnpm ede iwe.
 
 ## Ihe odide
 
-- A na-eji AI eme ihe naanị iji họrọ iwu na-agagharị ma mepụta nkọwa nkuzi; onye ahịa ahụ kwekọrọ na ndepụta iwu mpaghara tupu ị na-egwu egwu.
-- Egwuregwu echekwara na-echekwa naanị ụdị egwuregwu, mmegharị, akụkụ, nsonaazụ yana timestamp - enweghị igodo ma ọ bụ bọọdụ snapshots.
+- AI eze na iche na ebele na nke na ebele, na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele ezi ebele na ebele
+- Eze ebe eze na ebe, ebe, ebe, ebe na ebe ebe — eze ebe ebe ebe ebe ebe
 
 ## Akwụkwọ ikike & Ebe E Si Nweta
 
-GPL-3.0-ma ọ bụ mgbe e mesịrị. Iwu iwu: chess.js (BSD-2-Clause), elephantops (GPL-3.0 ma ọ bụ mgbe emechara), @johnmorrisdotca/narabe (MIT); lee THIRD-PARTY-NOTICES.md.
+GPL-3.0-or-later. Eze ezi aha: chess.js (BSD-2-Clause), elephantops (GPL-3.0-or-later), @johnmorrisdotca/narabe (MIT); eze THIRD-PARTY-NOTICES.md.
 
 ---
 

@@ -2,23 +2,23 @@
 
 # Club de Dirección DSH
 
-Mä Open-source Plugin de práctica de juegos de mesa para DeepSeek Harness (DSH) ukamp Chess, Xiangqi (ajllaña chino) ukat Gomoku.
+DeepSeek Harness (DSH) uka wakichata anatañ yant'añataki mä plug-in de código abierto ukana, ukax ajedrez, Xiangqi (ajedrez chino) ukatx Gomoku ukanakanwa.
 
 ## Características
 
-- Motor de reglas locales ukax sapa unxtasiw ukat terminal estado ukaruw chiqachayi; IA ukax mäkix legal uka unxtasiwinak taypit ajllisiwa, janiw kunapachas chiqa kankañan jutatapäkiti
-- Qilqiri/mä modelo catalogon ullart'i, juk'a amuyt'aw lurañak munaraki, ukatx 90 s sapa jawsañanakamp apnaqi; pantjasïwinakat mä juk'a qhanañchäwi
-- Maysatx anat'am, jan walt'ayamti, wasitamp qalltam, janiw nayrar sarkätati, anatañanak uñakipam ukat 20 anatäwinakatx imapxama
-- Referencia de apertura de ajedrez del Explorador de Aperturas de Lichess Masters CC0 con 1 s tiempo muerto, almacenamiento en caché y respaldo silencioso
-- Rueda del ratón: rueda ukata mä tamiz de madera ukat 150%-175% ukata. Xiangqi: ruedita ukata mayt'i, jan ukasti rueda de mouse ukanx ch'amachatäni (Ctrl/⌘+rueda)
+- Motor de reglas locales ukax sapa movimiento ukat estado terminal ukanakarux uñt'ayi; IA ukax movimientos legales ukakiw ajlli, janiw kunapachas chiqpach yatiyawinakas utjkiti
+- Qilqiri/mä modelo cataloguxa uñakipatawa, juk'a amuyt'awinakarakiw munasi, ukatx 90 s sapa jawsañanakaruw apnaqi; pantjasïwipatak mä suma qhanañchäw uñacht'ayi
+- Maysatx anatt'am, kutkatam, wasitamp qalltam, anatäwinakax uñakipt'askakim ukatx 20 anatañanakarakiw imtaxa.
+- Referencia de apertura de ajedrez CC0 Lichess Masters Opening Explorer 1 s timeout, caching ukatx silent fallback ukampi
+- Ruto ruedax pajina uksanwa qillqt'i; Ctrl/ ⁇ +rued zooms (75%-150%). Xiangqi ukax mä tabla de madera ukat ch'iyar wila piezas sat uñtasitanakamp apnaqata
 
 ## Inicio Rápido
 
-Npm uksatpachx instali:
+Npm uksat wakichata:
 ```sh
 dsh plugin --profile desktop add dsh-board-club
 ```
-Qhipata sartayaña:
+Jamuqa:
 ```sh
 git clone https://github.com/ZTOLH/dsh-board-club.git && cd dsh-board-club
 pnpm install --config.node-linker=hoisted && pnpm build
@@ -28,12 +28,12 @@ Uñakipawi: `pnpm typecheck && pnpm test`.
 
 ## Requerimientos
 
-DeepSeek Harness desktop ukamp mä modelo wakicht'ata; Node.js ukat pnpm ukamp sartayañataki.
+DeepSeek Harness desktop ukamp mä modelo configuratampi; Node.js ukat pnpm ukamp sartayañataki.
 
 ## Nota
 
-- AI ukax movimientos legales uk ajlliñataki ukatx explicaciones de enseñanza ukanak lurañatakiw apnaqata; anatt'irix listas locales de movimientos legalas ukanakampiw anatki.
-- Juegos guardados almacenan solamente el tipo de juego, movimientos, lado, resultado y fecha — no hay teclas ni instantáneas del tablero.
+- AI ukax movimientos legales uk ajlliñataki ukatx explicaciones de enseñanza ukanak lurañatakiw apnaqata; clientex listas locales de movimiento legal ukanakampiw anataski.
+- Jark'ayat anatäwinakax anatañ kasta, sarnaqawinaka, chikancht'asiña, tukuyawi ukat pacha chimpuw imaña ⁇ janiw kuna k'achacht'awinakas jan ukax tabla jamuqanakas imañäkiti.
 
 ## Licencia & Créditos
 

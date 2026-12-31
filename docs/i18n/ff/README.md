@@ -2,15 +2,15 @@
 
 # DSH Board Club
 
-Ɓaɓɓol jaangirde je ɗon foonda ngam DeepSeek Harness (DSH) je ɗon mari kujeji Chess, Xiangqi (chess Cayna'en) be Gomoku. Maɓɓu dabare ha ɓaawo to fijirde Board Club ngam fija dow DSH modelji je ɗon waɗa, itta, fuɗɗita be ɗaɓɓa bayaanuuji game.
+Ɓaɓɓitol fijirde jaangirde ngam DeepSeek Harness (DSH) je ɗon laara Chess, Xiangqi (chess Cayna'en) be Gomoku. Maɓɓu dabare ha ɓaawo fijirde Board Club ngam waɗugo fijirle DSH je ɗum waɗi, itta, fuɗɗita e ɗaɓɓa bayaanuuji fijirle.
 
 ## Feddeeji
 
-- Moftal dookaaji je galle ɗon tabbitina kala yahde be darnde; AI footi suɓa daga yahde habaru tan nden wala fuɗɗoode goonga
-- Njaɓata jaangirdeji je ɗon kuɗa, ɓuri yiɗugo dabareji je ɗon mari hakkiilo be ɗo huwida bee darnde 90 sekonɗe ha kala nodduki; holli daliilaji kalluɗum
-- Play bana ko woni ha wakkere, backdo, restart, keep move notation, review games e save haa 20 games ha nder browser
-- Fulaaki chess maɓɓitol CC0 Lichess Masters Opening Explorer be 1 s timeout, caching e silent fallback
-- Mouse wheel ina ɓuuɓna hello ngoo no woorunoo e dow alluwal; ko Ctrl/⌘+ɓalndu tan (75%–150%). Xiangqi huutortoo ko alluwal leɗɗe e sprites pecce boɗeeje/ɓaleeje gonɗe e nder mum
+- Moftal dookaaji je wakkere ɗon tabbitina kala yahde be darnde keerol; AI footi suɓa daga yahde lawol tan nden wala fuɗɗoode goonga
+- Njannginugo jaɓɓorgo kujeji/jaɓɓorgo misaalu je ɗon huuwa, ɓuri yiɗugo dabareji je mari daliilaji je lesdi be huwtinol dooka 90 sekonɗe; holli daliilaji kalluɗum
+- Play bana ko'e ɗiɗi, ummina, fuɗɗita, aynugo nootasiyool yahde, laarugo fijirle be hisna fijirle 20 ha nder browser
+- Ballal maɓɓitol chess diga CC0 Lichess Masters Opening Explorer be 1 s timeout, caching e silent fallback
+- Mouse wheel scrolls the page normally over the board; only Ctrl/ ⁇ +wheel zooms (75% ⁇ 150%). Xiangqi ɗon naftirta wood board be embedded red/black piece sprites
 
 ## Fedde fuɗɗam
 
@@ -28,16 +28,16 @@ Lartolji: `pnpm typecheck && pnpm test`.
 
 ## Kootol
 
-DeepSeek Harness desktop be model je ɗon no hauti; Node.js e pnpm ngam jahol yeeso.
+DeepSeek Harness desktoop be model je ɗum waɗi; Node.js e pnpm ngam ɓamtaare.
 
 ## Nootaaji
 
-- AI naftoree tan ngam suɓugo lawolji be wurtinugo ekkitolji; jaɓɓoowo man ɗon hawta bee limtol lawol-lawol gal gal yeeso fijirde.
-- Pijirlooji kisnaaɗi ina moofta tan sifaa pijirlooji, yahdu, bannge, njeñtudi e tammborde waktu — alaa kuutorɗe walla nate alluwal.
+- AI naftiree tan ngam suɓugo lawolji e' wurtinugo bayanu ekkitinki; jaɓɓoowo man hawti be limtol lawol-lawol gal gal yeeso fijirde.
+- Fijirdeji je ɗum resani ɗon taska iri fijirde man tan, yahugo, dabare, jahol yeeso be wakkati ⁇ wala maɓɓol mala foto'en.
 
 ## License & Credits
 
-GPL-3.0-ko ɓawo. Rule engines: chess.js (BSD-2-Clause), elephantops (GPL-3.0 ko ɓaawo), @johnmorrisdotca/narabe (MIT); ndaaru THIRD-PARTY-NOTICES.md.
+GPL-3.0-ko ɓaawo. Rule engines: chess.js (BSD-2-Clause), elephantops (GPL-3.0 ko ɓaawo), @johnmorrisdotca/narabe (MIT); ndaaru THIRD-PARTY-NOTICES.md.
 
 ---
 

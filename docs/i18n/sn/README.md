@@ -2,15 +2,15 @@
 
 # DSH Board Club
 
-An rakavhurika-tsime bhodhi mutambo tsika plugin nokuda DeepSeek Harness (DSH) kufukidza Chess, Xiangqi (Chinese chess) uye Gomoku. Vhura Board Club sidebar kutamba pamusoro configured DSH yokutevedzera, rokudzima, restart uye kukumbira mutambo wongororo.
+An rakavhurika-tsime bhodhi mutambo tsika plugin nokuda DeepSeek Harness (DSH) kufukidza Chess, Xiangqi (Chinese chess) uye Gomoku. Vhura Board Club sidebar kutamba pamusoro configured DSH yokutevedzera, rokudzorera, restart uye kukumbira mutambo wongororo.
 
 ## Zvinhu
 
-- Local rules engine inoongorora kufamba kwose uye mamiriro ekupedzisira; AI inosarudza chete kubva kune zviri pamutemo uye haisi iyo inobva chokwadi
-- Anoverenga vanoshingaira Provider / womuenzaniso katarogu, anofarira yakaderera kufunga nesimba uye anoshandisa 90 s paminiti kudanwa muganhu; anoratidza pfupi kukundikana zvikonzero
-- Tamba seimwe divi, bvisa, tangazve, chengeta kufamba kunyorera, ongorora mitambo uye chengetedza kusvika kumitambo makumi maviri munharaunda mubrowser
+- Local rules engine inosimbisa kufamba kwose uye mamiriro ekupedzisira; AI inongosarudza kubva pamitemo yepamutemo uye haisi iyo inobva muchokwadi
+- Anoverenga vanoshingaira Provider / womuenzaniso katarogu, anofarira yakaderera kufunga nesimba uye anoshandisa 90 masekonzi paminiti kudanwa muganhu; anoratidza pfupi kukundikana zvikonzero
+- Tamba semativi ose, bvisa, tangazve, chengeta kufamba kwekunyora, ongorora mitambo uye chengetedza kusvika kumitambo makumi maviri munharaunda mubrowser
 - Chess kuvhura reference kubva kuCC0 Lichess Masters Opening Explorer ine 1 s timeout, caching uye yakanyarara fallback
-- Mouse vhiri rinokwenya peji kazhinji pamusoro pebhodhi; chete Ctrl/⌘+gumbo zooms (75%–150%). Xiangqi anoshandisa bhodhi rehuni uye akaiswa dzvuku/dema chidimbu sprites
+- Mouse vhiri scrolls peji anowanzoita pamusoro bhodhi; chete Ctrl / ⁇ + vhiri zooms (75% ⁇ 150%). Xiangqi anoshandisa huni puranga uye midzi tsvuku / dema chidimbu sprites
 
 ## Kutanga Nokukurumidza
 
@@ -18,7 +18,7 @@ Gadza kubva ku npm:
 ```sh
 dsh plugin --profile desktop add dsh-board-club
 ```
-Kuvandudza kubva kunobva:
+Kuvandudza kubva panobva:
 ```sh
 git clone https://github.com/ZTOLH/dsh-board-club.git && cd dsh-board-club
 pnpm install --config.node-linker=hoisted && pnpm build
@@ -32,8 +32,8 @@ DeepSeek Harness desktop ine modhi yakagadziriswa; Node.js uye pnpm yekusimudzir
 
 ## Mashoko
 
-- AI inoshandiswa chete kusarudza kufamba kwepamutemo uye kugadzira tsananguro dzekudzidzisa; mutengi anowirirana nemunharaunda yemutemo-famba runyorwa usati watamba.
-- Mitambo yakachengetwa inongochengeta mhando yemutambo, mafambiro, divi, mhedzisiro uye chitambi chenguva - hapana makiyi kana zvidhori zvebhodhi.
+- AI inoshandiswa chete kusarudza kufamba kwepamutemo uye kugadzira tsananguro dzekudzidzisa; mutengi anoenderana nerunyorwa rwemuno rwekufamba zviri pamutemo asati atamba.
+- Mitambo yakachengetedzwa inochengeta chete mhando yemutambo, inofamba, divi, mhedzisiro uye timestamp ⁇ hapana makiyi kana bhodhi mapikicha.
 
 ## Zviremera & Credits
 

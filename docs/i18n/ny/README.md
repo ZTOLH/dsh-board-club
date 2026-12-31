@@ -2,15 +2,15 @@
 
 # DSH Board Club
 
-A lotseguka gwero bolodi masewera-mchitidwe yowonjezera kwa DeepSeek Harness (DSH) kuphimba Chess, Xiangqi (Chinese chess) ndi Gomoku. Tsegulani gululi Club sidebar kusewera motsutsana configured DSH zitsanzo, undo, kuyambiransoko ndi kuitanitsa masewera ndemanga.
+A lotseguka gwero bolodi masewera-zochita pulogalamu yowonjezera kwa DeepSeek Harness (DSH) chophimba Chess, Xiangqi (Chinese chess) ndi Gomoku. Tsegulani Board Club sidebar kusewera motsutsana kukhazikitsidwa DSH zitsanzo, undo, kuyambiransoko ndi kupempha masewera ndemanga.
 
 ## Zinthu Zake
 
-- Malamulo injini m'dera amatsimikizira aliyense kusuntha ndi boma osachiritsika; ndi AI yekha amasankha kwa malamulo amayenda ndipo si gwero la choonadi
+- Local malamulo injini amatsimikizira aliyense kusuntha ndi osachiritsika boma; ndi AI yekha amasankha mwa malamulo amayenda ndipo si gwero la choonadi
 - Amawerenga yogwira wosamalira / chitsanzo m'ndandanda, amakonda otsika kulingalira khama ndi ntchito 90 masekondi pa kuitana malire; limasonyeza mwachidule zifukwa kulephera
-- Sewerani ngati mbali iliyonse, bwererani, yambitsaninso, sungani kusuntha notation, onaninso masewera ndikusunga mpaka masewera 20 kwanuko mu msakatuli
-- Chess kutsegula umboni kuchokera CC0 Lichess Masters Kutsegula Explorer ndi 1 s timeout, caching ndi chete fallback
-- Magudumu a mbewa amapukuta tsamba nthawi zambiri pa bolodi; Ctrl/⌘+makulitsa magudumu okha (75%–150%). Xiangqi amagwiritsa ntchito bolodi lamatabwa ndi sprites zofiira / zakuda
+- Sewerani ngati mbali iliyonse, sinthani, yambitsaninso, sungani kusuntha kwa notation, onaninso masewera ndikusunga mpaka masewera 20 kwanuko mu msakatuli
+- Chess kutsegula Buku kuchokera CC0 Lichess Masters Kutsegula Explorer ndi 1 s timeout, caching ndi chete fallback
+- Gudumu la mbewa limayendetsa tsamba mwachizolowezi pa bolodi; Ctrl / ⁇ + gudumu lokha limakulitsa (75% ⁇ 150%). Xiangqi amagwiritsa ntchito bolodi lamatabwa ndi zidutswa zofiira / zakuda
 
 ## Yambani Mwamsanga
 
@@ -24,16 +24,16 @@ git clone https://github.com/ZTOLH/dsh-board-club.git && cd dsh-board-club
 pnpm install --config.node-linker=hoisted && pnpm build
 dsh plugin --profile desktop add "link:<absolute path to clone>"
 ```
-Zotsimikizira: `pnpm typecheck && pnpm test`.
+Kufufuza: `pnpm typecheck && pnpm test`.
 
 ## Zofunika
 
-DeepSeek Harness desktop ndi chitsanzo kukhazikitsidwa; Node.js ndi pnpm chitukuko.
+DeepSeek Harness kompyuta ndi chitsanzo kukhazikitsidwa; Node.js ndi pnpm kwa chitukuko.
 
 ## Zosonyeza
 
-- AI imagwiritsidwa ntchito kokha kusankha kusuntha kwalamulo ndikupanga mafotokozedwe ophunzitsira; kasitomala amafanana ndi mndandanda wamalo osunthira malamulo asanayambe kusewera.
-- Masewera osungidwa amangosunga mtundu wamasewera okha, kusuntha, mbali, zotsatira ndi sitampu yanthawi - palibe makiyi kapena zithunzi za board.
+- AI imagwiritsidwa ntchito posankha mayendedwe ovomerezeka ndikupanga malongosoledwe ophunzitsira; kasitomala amafanana ndi mndandanda wamayendedwe am'deralo asanayambe kusewera.
+- Masewera opulumutsidwa amasunga mtundu wamasewera okha, kusuntha, mbali, zotsatira ndi timestamp ⁇ palibe makiyi kapena zithunzi za bolodi.
 
 ## Chilolezo & Zopatsidwa
 

@@ -1,24 +1,24 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-# DSH Board Club
+# Ikigo cy'ubuyobozi cya DSH
 
-Porogaramu ya open-source yo gukina umukino wo kwitoza wa DeepSeek Harness (DSH) ikora kuri Chess, Xiangqi (Chess y'Abashinwa) na Gomoku. Fungura uruhande rw'urubuga rwa Board Club kugirango ukine n'ibipimo bya DSH byashyizweho, gusiba, kongera gutangira no gusaba gusuzuma imikino.
+Porogaramu ya open-source yo gukina umukino wo kwitoza wa DeepSeek Harness (DSH) ikora kuri Chess, Xiangqi (Chess y'Abashinwa) na Gomoku. Fungura uruhande rwa Board Club kugirango ukine n'ibipimo bya DSH byashyizweho, gusiba, kongera gutangira no gusaba gusuzuma imikino.
 
 ## Imirimo
 
-- Moteri y'amategeko yo mu karere yemeje buri gikorwa cyose n'imiterere ya terminal; AI ihitamo gusa kuva mu bikorwa byemewe kandi ntabwo ari isoko y'ukuri
-- Isoma kataloge y'abatanga serivisi/moderi ikora, ihitamo gukoresha ibitekerezo bike kandi igashyiraho imipaka ya 90 s kuri buri guhamagara; yerekana mu buryo bwumvikana impamvu z'icyuho
-- Gukina nk'uruhande urwo arirwo rwose, gusubiramo, gutangira bundi bushya, gukomeza kwerekana ingendo, gusuzuma imikino no kubika imikino igera kuri 20 muburyo bwabushakisha
-- Gufungura guhererekanya guhera kuri CC0 Lichess Masters Opening Explorer hamwe n'igihe cy'isaha imwe, kubika no guhagarika ijwi
-- Mu gihe cy'iminota itanu, igipimo cy'ibiro by'ibiro bya Xiangqi kigenda gitangazwa n'abantu benshi.
+- Moteri y'amategeko yo mu karere yemeje buri ntambwe n'imiterere ya terminal; AI ihitamo gusa kuva mu bikorwa byemewe kandi ntabwo ari isoko y'ukuri
+- Isoma urutonde rw'abatanga serivisi / imiterere ikora, ihitamo imbaraga nke zo gutekereza kandi igashyiraho imipaka yamasegonda 90 kuri buri guhamagara; yerekana mu buryo bwumvikana impamvu zituma habaho kunanirwa
+- Gukina nk'uruhande urwo arirwo rwose, gusiba, gutangira bundi bushya, gukomeza kwerekana ingendo, gusubiramo imikino no kubika imikino igera kuri 20 muburyo bwabushakisha
+- Igishushanyo cyo gufungura umukino wa chess kivuye muri CC0 Lichess Masters Opening Explorer hamwe n'igihe cy'isaha imwe, guhisha no kugaruka mu mutuzo
+- Uruziga rw'imbeba ruzenguruka urupapuro bisanzwe hejuru y'urwego; gusa Ctrl / ⁇ + uruziga rwagutse (75% ⁇ 150%). Xiangqi ikoresha urwego rw'ibiti kandi yashyizwemo amabara atukura / umukara
 
 ## Gutangira vuba
 
-Gushyiraho uhereye kuri npm:
+Gushyiraho kuva npm:
 ```sh
 dsh plugin --profile desktop add dsh-board-club
 ```
-Gukura uhereye ku isoko:
+Gutegura uhereye ku isoko:
 ```sh
 git clone https://github.com/ZTOLH/dsh-board-club.git && cd dsh-board-club
 pnpm install --config.node-linker=hoisted && pnpm build
@@ -33,11 +33,11 @@ DeepSeek Harness desktop hamwe na moderi yashyizweho; Node.js na pnpm yo guteza 
 ## Ibimenyetso
 
 - AI ikoreshwa gusa muguhitamo kwimuka byemewe no gukora ibisobanuro byo kwigisha; umukiriya ahuza na lisiti yimikorere yemewe mbere yo gukina.
-- Imikino yakijijwe ibika ubwoko bwimikino gusa, kwimuka, kuruhande, ibisubizo na timestamp - nta mfunguzo cyangwa ifoto yerekana.
+- Imikino ibitswe ibika gusa ubwoko bwimikino, kwimuka, uruhande, ibisubizo n'igihe ⁇ nta mfunguzo cyangwa amafoto y'urwego.
 
 ## Imirimo y'ubucuruzi
 
-GPL-3.0-cyangwa nyuma. Ingingo z'amategeko: chess.js (BSD-2-Icyemezo), elephanttops (GPL-3.0 cyangwa nyuma), @johnmorrisdotca/narabe (MIT); reba THIRD-PARTY-NOTICES.md.
+GPL-3.0-cyangwa nyuma. Ingingo z'amategeko: chess.js (BSD-2-Clause), elephantops (GPL-3.0 cyangwa nyuma), @johnmorrisdotca/narabe (MIT); reba THIRD-PARTY-NOTICES.md.
 
 ---
 

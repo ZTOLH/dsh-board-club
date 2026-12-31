@@ -2,42 +2,42 @@
 
 # DSH Board Club
 
-Yon Plugin pratik pou DeepSeek Harness (DSH) ki kouvri Echèk, Xiangqi (Chinwa echèk) ak Gomoku. Louvri ankadreman Board Club la pou jwe kont modèl DSH konfigirasyon, defèt, rekòmanse epi mande revizyon jwèt.
+Plugin ouvèt pou pratik ak jwenn pou DeepSeek Harness (DSH) ki kapab jou Chess, Xiangqi (chess kòt) ak Gomoku. Ouvre kote Board Club pou jou kontra modèl konfigye nan DSH, annale, reanm, ak demande review pou jwenn.
 
 ## Karakteristik
 
-- Motè règ lokal yo valide chak mouvman ak eta tèminal; AI a sèlman chwazi nan mouvman legal epi li pa janm sous la nan verite
-- Li katalòg founisè aktif/modèl la, prefere efò rezònman ki ba epi aplike yon limit 90 s pou chak apèl; montre rezon echèk kout
-- Jwe kòm chak bò, defèt, rekòmanse, kenbe notasyon mouvman, revize jwèt epi sove jiska 20 jwèt lokalman nan navigatè a.
-- Referans ouvèti echèk soti nan CC0 Lichess Masters Opening Explorer a ak delè 1 s, kachèt ak repli silans
-- Wou sourit woule paj la nòmalman sou tablo a; sèlman Ctrl/⌘+wou zoom (75%–150%). Xiangqi sèvi ak yon tablo bwa ak embedded wouj/nwa moso luten
+- Mekanizm lokal pou validye tout mwa ak etat terminal; AI se genyen pou chwazi mwa lèt ak pa genyen kote sòt
+- Lit nivo aktif pou provider/modèl, prèfere nivo ki genyen pase fòs ak limit 90 s pou kote, ak mèt konpren ak fèt konpren
+- Jou ak lòt kote, annale, reanm, kote notasyon mwa, review jwenn ak genyen jwenn pou 20 jwenn nan navigasyon
+- Referans pou ouverture Chess nan Lichess Masters Opening Explorer (CC0) ak timeout 1 s, kach pou fèt ak fèt silan
+- Kòm kote mwa se genyen pou scroll page ak mwa nan jwenn; se kote Ctrl/⌘+mwa pou zoom (75%–150%). Xiangqi genyen pèmèt kote ak sprite kote red/black
 
 ## Kòmanse rapid
 
-Enstale soti nan npm:
+Instale nan npm:
 ```sh
 dsh plugin --profile desktop add dsh-board-club
 ```
-Devlope soti nan sous:
+Dévelopman nan sòs:
 ```sh
 git clone https://github.com/ZTOLH/dsh-board-club.git && cd dsh-board-club
 pnpm install --config.node-linker=hoisted && pnpm build
 dsh plugin --profile desktop add "link:<absolute path to clone>"
 ```
-Chèk: `pnpm typecheck && pnpm test`.
+Kote: `pnpm typecheck && pnpm test`.
 
 ## Rechèch
 
-DeepSeek Harness Desktop ak yon modèl configuré; Node.js ak pnpm pou devlopman.
+DeepSeek Harness desktop ak yon modele konfigye; Node.js ak pnpm pou developman.
 
 ## Nòt
 
-- AI yo itilize sèlman pou chwazi mouvman legal epi pwodui eksplikasyon ansèyman; kliyan an matche ak lis lokal legal-deplase anvan jwe.
-- Jwèt ki sove yo magazen sèlman kalite jwèt, mouvman, bò, rezilta ak timestamp - pa gen kle oswa snapshots tablo.
+- AI te fèt pou seleksyonn mwa lègal ak prodwòs eksplanasyon pou ensi; klèyen kote te match ak liste mwa lègal lokal avan jwenn.
+- Jèk mwa genyen se tip, mwa, kote, rezilta ak tèmpan — pase kòt oswa ekran.
 
 ## Lisans & Kredi
 
-GPL-3.0-oswa-pita. Motè règ: chess.js (BSD-2-Clause), elephantops (GPL-3.0-or-later), @johnmorrisdotca/narabe (MIT); gade TWAZI-PATI-AVI.md.
+GPL-3.0 oswa plus. Sèl kote: chess.js (BSD-2-Clause), elephantops (GPL-3.0 oswa plus), @johnmorrisdotca/narabe (MIT); vèye THIRD-PARTY-NOTICES.md.
 
 ---
 

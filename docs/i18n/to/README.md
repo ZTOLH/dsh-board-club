@@ -1,43 +1,43 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-# DSH Board Club
+#  ⁇ ⁇ ⁇ 
 
-Ko ha fakangatangata-fakataua 'o e ngaahi plugin ki he DeepSeek Harness (DSH) ke taki ai e Chess, Xiangqi (Chinese chess) mo e Gomoku. Fakatupu e Board Club sidebar ke tataki'i 'a e DSH configurated models, undo, restart and request game reviews.
+ ⁇ Open-source board-game practice plugin for DeepSeek Harness (DSH) covering Chess, Xiangqi (Chinese chess) and Gomoku. ⁇ Open the Board Club sidebar to play against configured DSH models, undo, restart and request game reviews.
 
 ## Faka'aonga'i
 
-- Ko e me'angaue 'o e ngaahi tu'utu'uni paeoni ko ia kuo fakakau mai ki he moʻui kotoa pē pea mo e fonua terminal; ʻoku fili ia ʻe he AI mei he mo‘ui lahi taha pe, ka ʻikai te ne hoko ko e pūngaanga o e poto
-- Faka'osi 'a e provider/model catalog, fakangatangata ki he ngaahi founga fakafuofua mo e fokotu'u ha 90 s per-call limit; ʻoku vakaiʻi ai hono faifai peá ne hoko
-- Play hange ko e taha pe, faka'aonga'i, restart, ke tau 'a e ngaahi me'a fekau'aki mo e liliu, vakai ki he ngaahi tataki pea tuku atu ki ha 20 ngaahi tataka 'o e browser
-- Ko e fakamatala faka'osi 'o e tataki mei he CC0 Lichess Masters Opening Explorer mo ha taimi 1 s, caching pea mo e ngaahi me'a faka'aonga'i pe
-- Ko e ʻuhila ʻo e kau taʻofi ko ha ngaahi meʻa ia ke fakasi'isi'i ai e paeá ki he fuʻu tuʻunga lelei; Ctrl/⌘+ʻuhila pē te ne fakasiʻisiʻi (75%–150%).
+-  ⁇ Local rules engine validates every move and terminal state; the AI only chooses from legal moves and is never the source of truth
+-  ⁇ ️ ⁇ ️ ⁇ 🏻 ⁇ ️ ⁇ 🏼 ⁇ ️ ⁇ ♀️ ⁇ ♂️ ⁇ ♀♀️ ⁇ 
+-  ⁇ ️ ⁇ ️ ⁇ ⁇ ️ ⁇ Play as either side, undo, restart, keep move notation, review games and save up to 20 games locally in the browser
+-  ⁇ Reference from the CC0 Lichess Masters Opening Explorer with 1 s timeout, caching and silent fallback
+-  ⁇ ⁇ 150% Xiangqi uses a wood board and embedded red/black piece sprites
 
 ## Fakahingoa ʻo e Faʻahinga
 
-Faka'aonga'i mei he npm:
+ ⁇ Install from npm:
 ```sh
 dsh plugin --profile desktop add dsh-board-club
 ```
-Faka'aonga'i mei he ngaahi fakangatangata:
+ ⁇ ⁇ ⁇ 
 ```sh
 git clone https://github.com/ZTOLH/dsh-board-club.git && cd dsh-board-club
 pnpm install --config.node-linker=hoisted && pnpm build
 dsh plugin --profile desktop add "link:<absolute path to clone>"
 ```
-Faka'aonga'i: `pnpm typecheck && pnpm test`.
+ ⁇: `pnpm typecheck && pnpm test`
 
 ## Requirements
 
-DeepSeek Harness desktop mo ha ngaahi founga kuo fokotu'u; Node.js pea mo pnpm ki he ngaue 'aki.
+ ⁇ DeepSeek Harness desktop with a configured model; Node.js and pnpm for development.
 
 ## Fakahinohino
 
-- Ko e AI ko ha founga ia ke fili ai mo faka'aonga'i 'a e ngaahi tu'unga tatau pea ma'u ai ha fakamatala ki he ako; ʻoku tau'ataina 'e he kau faifekau ki he lisi 'o e tu'utu'uni-fakatautolu paʻanga mua peá ne tataki.
-- Ko e ngaahi taʻu 'oku tau faka'aonga'i ai ha ngaahi meʻa lahi, ko e taha ia ʻo e ngaahi tuʻunga mo e taimi.
+-  ⁇ ️ AI is used only to select legal moves and produce teaching explanations; the client matches against the local legal-move list before playing.
+-  ⁇ no keys or board snapshots.
 
 ## Laiseni mo e ngaahi totongi
 
-GPL-3.0 pe kuo hili ange. Me'a fakakau: chess.js (BSD-2-Clause), elephantops (GPL- 3. 0 pe ko hono tuʻuaki, @johnmorrisdotca/narabe (MIT); vakai ki he TIITII-PARTY-NOTICES.md
+ ⁇ GPL-3.0-or-later. Rule engines: chess.js (BSD-2-Clause), elephantops (GPL-3.0 -or-later), @johnmorrisdotca/narabe (MIT); see THIRD-PARTY-NOTICES.md.
 
 ---
 

@@ -2,19 +2,19 @@
 
 # DSH Board Club
 
-Enkola ya pulagiini ey'omuzannyo oguyitibwa board-game practice plugin for DeepSeek Harness (DSH) ekwata ku Chess, Xiangqi (Chinese chess) ne Gomoku. Ggulawo ekipande ky'ebbali ekya Board Club okuzannya n'ebifaananyi bya DSH ebyateekebwateekebwa, okusazaamu, okutandikawo era noonya ebiragibwa mu mizannyo.
+Enkola ya pulagiini ey'omuzannyo gw'ebikonde ku DeepSeek Harness (DSH) ekwata ku Chess, Xiangqi (Chess y'omu China) ne Gomoku. Ggulawo ekipande ku ludda lw'ekifo kya Board Club okuzannya n'ebifaananyi bya DSH ebyateekebwateekebwa, okusazaamu, okuddamu okutandika n'okusaba okwekenneenya emizannyo.
 
 ## Ebintu
 
-- Enkola y'amateeka ag'omu kitundu ekakasa buli kikolwa n'embeera ey'enkomerero; AI esalawo ku bikolwa eby'obutemu kyokka nga si nsibuko ya mazima
-- Asoma katatoloogi y'omutunzi/omuze gw'empuliziganya, ayagala nnyo okuteesa obutono era n'ateekawo ekkomo lya ssaawa 90 buli kuyita; alaga ensonga ezireetedde obuzibu mu ngeri ennyangu
-- Zannya nga buli ludda, ggyamu, ddamu okuzannya, weekuume mu kutambuza obubonero, zikoleko emizannyo era osalewo emizannyo 20 mu browser
-- Ekisooka kya CC0 Lichess Masters Opening Explorer nga kiyimirizaawo eddakiika 1, okuteeka mu buyinike (caching) n'okuddaabiriza okw'ekyama
-- Namuziga ya mouse etambuza olupapula mu ngeri eya bulijjo ku lubaawo; Ctrl/⌘+wheel zooms yokka (75%–150%). Xiangqi akozesa olubaawo lw’embaawo ne sprites ez’ebitundu ebimyufu/ebiddugavu ebiteekeddwamu
+- Enkola y'amateeka ag'omu kitundu ekakasa buli ntambula n'embeera ey'enkomerero; AI esalawo okuva mu ntambuza eziri mu mateeka era si nsibuko ya mazima
+- Asoma katabo ka provider/model akolerawo, ayagalira ddala enkola y'okulowooza entonotono era n'ateeka ekkomo ku ssekonda 90 buli kuyita; alaga ensonga z'okulemererwa mu bufunze
+- Play as either side, undo, restart, keep move notation, review games and save up to 20 games locally in the browser (Zannya ng'oludda olumu, buusaayo, ddamu okuzannya, nyweza obubonero bw'entambula, weekenneenye emizannyo era osale emizannyo nga 20 mu kifo kyo mu browser)
+- Okuggula kw'ebikonde okuva mu CC0 Lichess Masters Opening Explorer nga n'ekiseera kya ssaawa emu, okuteeka mu kasirise era n'okuddaabiriza okw'ekyama
+- Omupiira gw'empologoma gukyusa olupapula mu ngeri eya bulijjo ku kipande; Ctrl/ ⁇ +wheel zooms (75% ⁇ 150%) yokka. Xiangqi akozesa ekipande ky'omuti n'ebitundu ebikubiddwa eby'obumyufu n'ekizungu
 
 ## Okutandika Amangu
 
-Yassaako okuva mu npm:
+Okussa mu npm:
 ```sh
 dsh plugin --profile desktop add dsh-board-club
 ```
@@ -24,20 +24,20 @@ git clone https://github.com/ZTOLH/dsh-board-club.git && cd dsh-board-club
 pnpm install --config.node-linker=hoisted && pnpm build
 dsh plugin --profile desktop add "link:<absolute path to clone>"
 ```
-Akakebera: `pnpm typecheck && pnpm test`.
+Okukebera: `pnpm typecheck && pnpm test`.
 
 ## Ebisaanyizo
 
-DeepSeek Harness desktop ng'eriko empandiika; Node.js ne pnpm okuyiiya.
+DeepSeek Harness desktop ng'eriko ekitundu ekyateekebwateekebwa; Node.js ne pnpm okuyiiya.
 
 ## Ebimu ku byo
 
-- AI ekozesebwa okulonda ebikolwa eby'obwenkanya n'okufulumya okunnyonnyola okw'enjigiriza; omuguzi akola emizannyo ku lukalala lw'ebikolwa eby'obuwenkanya mu kitundu nga tannalinnya.
-- Emizannyo egyaterekeddwa gitereka ekika ky’omuzannyo gwokka, entambula, oludda, ebyavaamu ne timestamp — tewali bisumuluzo oba bifaananyi bya bboodi.
+- AI ekozesebwa okulonda ebikolwa by'amateeka n'okufulumya okunnyonnyola okw'enjigiriza; kasitoma akola emizannyo ku lukalala lw'ebikolwa eby'amateeka mu kitundu nga tannaba kuzannya.
+- Emizannyo gy'okutereka gitereka omuzannyo gwokka, ekidduka, oluuyi, ekivaamu n'ekisanja ky'ekiseera ⁇ tewali bubonero oba ebifaananyi by'omupiira.
 
 ## License & Credits
 
-GPL-3.0-oba oluvanyuma. Rule engines: chess.js (BSD-2-Clause), elephantops (GPL-3.0 -oba oluvvannyuma), @johnmorrisdotca/narabe (MIT); laba THIRD-PARTY-NOTICES.md.
+GPL-3.0-or-later. Rule engines: chess.js (BSD-2-Clause), elephantops (GPL-3.0 -or-later), @johnmorrisdotca/narabe (MIT); laba THIRD-PARTY-NOTICES.md.
 
 ---
 

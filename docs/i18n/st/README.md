@@ -1,16 +1,16 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-# Mokhatlo oa DSH Board
+# DSH Board Club
 
-Plugin ea papali e bulehileng ea papali ea boto bakeng sa DeepSeek Harness (DSH) e koahelang Chess, Xiangqi (Chess ea China) le Gomoku. Bula lehlakore la lehlakoreng la Club ho bapala khahlanong le mefuta ea DSH e hlophisitsoeng, hlakola, qala bocha le ho kopa litlhahlobo tsa papali.
+Plugin e bulehileng ea papali ea boto bakeng sa DeepSeek Harness (DSH) e koahelang Chess, Xiangqi (Chess ea Chaena) le Gomoku. Bula lehlakore la lehlakoreng la Board Club ho bapala khahlanong le mefuta ea DSH e hlophisitsoeng, hlakola, qala bocha 'me u kope litlhahlobo tsa papali.
 
 ## Likarolo
 
 - Enjene ea melao ea lehae e netefatsa motsamao o mong le o mong le boemo ba ho qetela; AI e khetha feela ho tloha metsamaong ea molao mme ha ho mohla e leng mohloli oa 'nete
-- Bala e sebetsang mofani wa thepa / ea mohlala thathamisang boitsebiso, o khetha ho tlaase mabaka boiteko le e sebelisa 90 metsotsoana ka pitso moedi; bontša khutšoanyane hloleha mabaka a
-- Bapala ka lehlakoreng le leng, hlakola, qala bocha, boloka notation ea motsamao, hlahloba lipapali 'me u boloke ho fihlela lipapali tse 20 sebakeng sa heno ho sebatli
-- Ho bula chess ho tsoa CC0 Lichess Masters Opening Explorer ka 1 s timeout, caching le silent fallback
-- Lebili la toeba le tsamaisa leqephe ka tloaelo holim'a boto; feela Ctrl/⌘+zoom mabili (75%–150%). Xiangqi o sebelisa boto ea patsi le likotoana tse kentsoeng tse khubelu/tse ntšo
+- E bala lethathamo le sebetsang la mofani/mohlala, e khetha boiteko bo fokolang ba ho beha mabaka 'me e sebelisa moeli oa metsotsoana e 90 ka mohala; e bonts'a mabaka a hlakileng a ho hloleha
+- Bapala ka lehlakoreng le leng, hlakola, qala bocha, boloka notation ea motsamao, hlahloba lipapali 'me u boloke lipapali tse fihlang ho 20 sebakeng sa heno ho sebatli
+- Chess bula ya referense ho tloha CC0 Lichess Masters Opening Explorer le 1 s nako, caching le se khutsitseng fallback
+- Mouse wheel e phetla leqephe ka mokhoa o tloaelehileng holim'a boto; ke Ctrl / ⁇ + li-zoom tsa lebili feela (75% ⁇ 150%). Xiangqi o sebelisa boto ea lehong mme a kenya likotoana tse khubelu / tse ntšo
 
 ## Qala ka Potlako
 
@@ -32,12 +32,12 @@ DeepSeek Harness desktop e nang le mohlala o hlophisitsoeng; Node.js le pnpm bak
 
 ## Litokomane
 
-- AI e sebelisoa feela ho khetha mehato ea molao le ho hlahisa litlhaloso tsa thuto; moreki o bapisa khahlanong le lenane la sebaka sa molao pele a bapala.
-- Lipapali tse bolokiloeng li boloka feela mofuta oa papali, metsamao, lehlakore, sephetho le setempe sa nako — ha ho linotlolo kapa linepe tsa boto.
+- AI e sebelisetsoa feela ho khetha mehato ea molao le ho hlahisa litlhaloso tsa thuto; moreki o bapisa khahlanong le lenane la lehae la ho tsamaea ka molao pele a bapala.
+- Lipapali tse bolokiloeng li boloka feela mofuta oa papali, motsamao, lehlakore, sephetho le setempe sa nako ⁇ ha ho na linotlolo kapa litšoantšo tsa boto.
 
 ## Laesense & Likoloto
 
-GPL-3.0-kapa hamorao. Melao ea melao: chess.js (BSD-2-Clause), elephantops (GPL-3.0 kapa hamorao), @johnmorrisdotca/narabe (MIT); bona THIRD-PARTY-NOTICES.md.
+GPL-3.0-or-later. Rule engines: chess.js (BSD-2-Clause), elephantops (GPL-3.0 -or-later), @johnmorrisdotca/narabe (MIT); bona THIRD-PARTY-NOTICES.md.
 
 ---
 

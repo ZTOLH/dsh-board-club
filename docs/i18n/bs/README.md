@@ -2,42 +2,42 @@
 
 # DSH Board Club
 
-Plugin za vježbanje društvenih igara otvorenog koda za DeepSeek Harness (DSH) koji pokriva šah, Xiangqi (kineski šah) i Gomoku. Otvorite bočnu traku Board Cluba da igrate protiv konfigurisanih DSH modela, poništite, ponovo pokrenite i zatražite pregled igre.
+Otvorena biblioteka za praksu igara šahovskih igara za DeepSeek Harness (DSH) koja uključuje šah, Xiangqi (kineski šah) i Gomoku. Otvorite stranu Board Club da igrate protiv konfiguriranih modela DSH, povratite potez, ponovite igru i zahtijevate pregled igre.
 
 ## Karakteristike
 
-- Motor lokalnih pravila potvrđuje svaki potez i stanje terminala; AI bira samo između legalnih poteza i nikada nije izvor istine
-- Čita aktivni provajder/model katalog, preferira nizak napor u zaključivanju i primjenjuje ograničenje od 90 s po pozivu; prikazuje sažete razloge neuspjeha
-- Igrajte sa bilo koje strane, poništite, ponovo pokrenite, zadržite zapis kretanja, pregledajte igre i spremite do 20 igara lokalno u pregledniku
-- Referenca otvaranja šaha iz CC0 Lichess Masters Opening Explorera sa timeoutom od 1 s, keširanjem i tihim vraćanjem
-- Točak miša normalno skroluje stranicu preko ploče; samo Ctrl/⌘+točkić zumira (75%–150%). Xiangqi koristi drvenu ploču i ugrađene crvene/crne komade sprite-a
+- Lokalni sistem pravila provjerava svaki potez i konačni stanje; AI samo izabire legalne poteze i nikad nije izvor istine
+- čita katalog aktivnog poslužitelja/modela, preferira manji rad za razmišljanje i primjenjuje ograničenje od 90 sekundi po pozivu; prikazuje kratke razloge neuspeha
+- Igrajte kao bilo koja strana, povratite potez, ponovite igru, održavajte notaciju poteza, pregledajte igre i sačuvajte do 20 lokalnih igara u pretraživaču
+- Reference za početne poteze iz CC0 Lichess Masters Opening Explorer s ograničenjem od 1 sekunde, cache i tihom zamjenom
+- Kolo miša scrolluje stranicu normalno nad igrom; samo Ctrl/⌘+kolo miša omogućava povećanje (75%–150%). Xiangqi koristi drevnu tablu i ugrađene crvene i crne figure
 
 ## Brz početak
 
-Instaliraj sa npm-a:
+Instalirajte preko npm:
 ```sh
 dsh plugin --profile desktop add dsh-board-club
 ```
-Razviti iz izvora:
+Razvijajte iz izvornog koda:
 ```sh
 git clone https://github.com/ZTOLH/dsh-board-club.git && cd dsh-board-club
 pnpm install --config.node-linker=hoisted && pnpm build
 dsh plugin --profile desktop add "link:<absolute path to clone>"
 ```
-Provjere: `pnpm typecheck && pnpm test`.
+Provera: `pnpm typecheck && pnpm test`.
 
 ## Zahtjevi
 
-DeepSeek Harness desktop sa konfigurisanim modelom; Node.js i pnpm za razvoj.
+DeepSeek Harness desktop sa konfiguriranim modelom; Node.js i pnpm za razvoj.
 
 ## Uznake
 
-- AI se koristi samo za odabir pravnih poteza i izradu nastavnih objašnjenja; klijent se poklapa sa lokalnom listom legalnih poteza prije igranja.
-- Sačuvane igre pohranjuju samo tip igre, poteze, stranu, rezultat i vremensku oznaku — bez ključeva ili snimaka ploče.
+- AI se koristi samo za odabir legalnih poteza i generisanje objašnjenja za obuku; klijent se uspoređuje s lokalnom listom legalnih poteza pre nego što igra.
+- Sačuvane igre čuvaraju samo tip igre, poteze, stranu, rezultat i vremenski oznak – bez ključeva ili snimaka ploče.
 
 ## Licencje i krediti
 
-GPL-3.0 ili noviji. Mehanizmi pravila: chess.js (BSD-2-klauzula), elephantops (GPL-3.0-ili noviji), @johnmorrisdotca/narabe (MIT); vidi TREĆA-OBAVJEŠTENJE.md.
+GPL-3.0-or-later. Sistemi pravila: chess.js (BSD-2-Clause), elephantops (GPL-3.0-or-later), @johnmorrisdotca/narabe (MIT); vidi THIRD-PARTY-NOTICES.md.
 
 ---
 
